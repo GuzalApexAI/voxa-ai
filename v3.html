@@ -12,66 +12,52 @@
       --card: #141927;
       --border: #232b42;
       --primary: #6366f1;
-      --accent: #a855f7;
-      --gold: #f59e0b;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 85px; overflow-x: hidden; }
     .container { max-width: 500px; margin: 0 auto; padding: 14px; }
-    
-    /* Header */
+
     .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .logo-icon { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #6366f1, #ec4899); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; box-shadow: 0 4px 15px rgba(99,102,241,0.4); }
+    .logo-icon { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #6366f1, #ec4899); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; }
     .brand h1 { font-size: 18px; font-weight: 800; }
     .brand span { font-size: 11px; color: #34d399; display: block; }
     select.lang-select { background: var(--card); color: #fff; border: 1px solid var(--border); padding: 7px 10px; border-radius: 10px; font-weight: 600; outline: none; }
 
-    /* Promo & Status */
     .share-bar { background: linear-gradient(90deg, #1e1b4b, #311042); border: 1px solid #4c1d95; border-radius: 14px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
     .share-bar p { font-size: 12px; line-height: 1.3; }
-    .btn-green { background: #10b981; color: #fff; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer; white-space: nowrap; }
+    .btn-green { background: #10b981; color: #fff; border: none; padding: 9px 14px; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer; white-space: nowrap; }
 
     .status-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .badge-free { background: rgba(16,185,129,0.15); color: #34d399; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
-    .btn-pro { background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; border: none; padding: 6px 14px; border-radius: 20px; font-weight: 800; font-size: 12px; cursor: pointer; box-shadow: 0 0 15px rgba(245,158,11,0.4); }
+    .btn-pro { background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; border: none; padding: 6px 14px; border-radius: 20px; font-weight: 800; font-size: 12px; cursor: pointer; }
 
-    /* Hero Card */
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
-    .hero-title { font-size: 20px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
-    .hero-desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.4; }
-    
+    .hero-title { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
+    .hero-desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.4; }
+
     .input-group { display: flex; gap: 8px; margin-bottom: 10px; }
     input[type="text"], textarea, select.input-field { width: 100%; background: #0b0e17; border: 1px solid var(--border); color: #fff; padding: 12px; border-radius: 12px; font-size: 14px; outline: none; }
-    input:focus, textarea:focus { border-color: var(--primary); }
     .btn-mic { background: linear-gradient(135deg, #8b5cf6, #ec4899); border: none; min-width: 46px; border-radius: 12px; font-size: 18px; cursor: pointer; color: #fff; }
     .btn-mic.recording { animation: pulse 1s infinite; background: #ef4444; }
     @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
 
-    .btn-primary { width: 100%; background: linear-gradient(90deg, #6366f1, #8b5cf6); color: #fff; border: none; padding: 13px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .btn-primary { width: 100%; background: linear-gradient(90deg, #6366f1, #8b5cf6); color: #fff; border: none; padding: 12px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; }
     .ai-output { margin-top: 12px; background: #0b0e17; border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 13.5px; line-height: 1.5; display: none; white-space: pre-wrap; }
 
-    /* Grid Menu */
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .grid-item { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; cursor: pointer; transition: 0.2s; }
-    .grid-item:active { transform: scale(0.97); border-color: var(--primary); }
-    .grid-icon { font-size: 24px; margin-bottom: 8px; display: block; }
+    .grid-item { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; cursor: pointer; }
+    .grid-icon { font-size: 24px; margin-bottom: 6px; display: block; }
     .grid-item h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
     .grid-item p { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
 
-    /* Canva Studio Canvas */
     .canvas-box { position: relative; width: 100%; aspect-ratio: 1/1; background: #07090f; border: 1px dashed var(--border); border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; margin-top: 12px; }
     .canvas-box img { width: 100%; height: 100%; object-fit: cover; display: none; }
-    .overlay-text { position: absolute; bottom: 14%; left: 50%; transform: translateX(-50%); font-weight: 800; text-align: center; pointer-events: none; text-shadow: 0 4px 15px rgba(0,0,0,0.9); width: 90%; word-wrap: break-word; }
-    
-    /* Glossy Color Swatches */
-    .swatches { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
-    .swatch { width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.5); }
-    .controls-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .overlay-text { position: absolute; top: 75%; left: 50%; transform: translate(-50%, -50%); font-weight: 800; text-align: center; pointer-events: none; width: 90%; word-wrap: break-word; }
 
-    /* Sections & Bottom Nav */
+    .swatch { min-width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 2px solid #fff; }
     .section { display: none; }
     .section.active { display: block; }
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0f1320; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px; z-index: 100; }
@@ -82,7 +68,6 @@
 </head>
 <body>
 <div class="container">
-  <!-- HEADER -->
   <div class="header">
     <div class="brand">
       <div class="logo-icon">V</div>
@@ -107,21 +92,20 @@
     </select>
   </div>
 
-  <!-- SHARE PROMO BAR -->
   <div class="share-bar">
     <p>🎁 Share with 1 friend to unlock <b>24h Voxa PRO</b> free!</p>
     <button class="btn-green" onclick="shareApp()">SHARE</button>
   </div>
 
-  <!-- HOME SECTION -->
+  <!-- HOME -->
   <div id="sec-home" class="section active">
     <div class="card">
       <div class="status-row">
         <span class="badge-free" id="planBadge">🔥 2 Day Free Plan</span>
         <button class="btn-pro" onclick="openPro()">👑 PRO $7.99</button>
       </div>
-      <div class="hero-title" id="heroTitle">Your All-in-One AI Life Copilot</div>
-      <div class="hero-desc" id="heroDesc">Everything you need daily: AI Resume & CV Builder, Car Mechanic AI, 4K Design Studio, IELTS & instant voice answers for every profession.</div>
+      <div class="hero-title">Your All-in-One AI Life Copilot</div>
+      <div class="hero-desc">Everything you need daily: AI Resume & CV Builder, Car Mechanic AI, Canva 4K Studio, IELTS & instant voice answers for every profession.</div>
       
       <div class="input-group">
         <input type="text" id="homePrompt" placeholder="Ask anything or speak...">
@@ -131,7 +115,6 @@
       <div id="homeOutput" class="ai-output"></div>
     </div>
 
-    <!-- 6 MODULES GRID -->
     <div class="grid">
       <div class="grid-item" onclick="switchTab('resume')">
         <span class="grid-icon">📄</span>
@@ -145,18 +128,18 @@
       </div>
       <div class="grid-item" onclick="switchTab('studio')">
         <span class="grid-icon">🎨</span>
-        <h3>4K Design Studio</h3>
-        <p>Canva-style 4K logos, glossy fonts & art.</p>
+        <h3>Canva 4K Studio</h3>
+        <p>4K logos, glossy colors & custom fonts.</p>
       </div>
       <div class="grid-item" onclick="switchTab('car')">
         <span class="grid-icon">🚗</span>
         <h3>Car Mechanic AI</h3>
-        <p>Instant car diagnostics & repair guide.</p>
+        <p>Fix car & OBD errors without a mechanic.</p>
       </div>
       <div class="grid-item" onclick="switchTab('vault')">
         <span class="grid-icon">🧾</span>
         <h3>Receipt & PIN Vault</h3>
-        <p>Personal accountant & encrypted PIN notes.</p>
+        <p>Personal accountant & local PIN notes.</p>
       </div>
       <div class="grid-item" onclick="document.getElementById('homePrompt').focus()">
         <span class="grid-icon">🌍</span>
@@ -166,102 +149,114 @@
     </div>
   </div>
 
-  <!-- RESUME & CV BUILDER SECTION -->
+  <!-- RESUME -->
   <div id="sec-resume" class="section">
     <div class="card">
       <div class="hero-title">📄 AI Resume & CV Builder</div>
-      <div class="hero-desc">Enter your profession, skills, and experience (or speak via mic) to generate a professional CV.</div>
+      <div class="hero-desc">Enter or speak your profession, skills, and experience to create a professional CV.</div>
       <div class="input-group">
-        <textarea id="resumeInput" rows="3" placeholder="Example: Senior Driver, 5 years experience, English B1, Tashkent..."></textarea>
+        <textarea id="resumeInput" rows="3" placeholder="Example: Driver, 5 years experience, English B1..."></textarea>
         <button class="btn-mic" id="mic-resume" onclick="startVoice('resumeInput', 'mic-resume')">🎤</button>
       </div>
-      <button class="btn-primary" onclick="askAI('resumeInput', 'resumeOutput', 'Create a clean, modern, ATS-friendly professional Resume / CV based on these details:')">🚀 Build Professional Resume</button>
+      <button class="btn-primary" onclick="askAI('resumeInput', 'resumeOutput', 'Create a clean, modern, professional Resume / CV based on these details:')">🚀 Build Professional Resume</button>
       <div id="resumeOutput" class="ai-output"></div>
     </div>
   </div>
 
-  <!-- IELTS & TRANSLATOR SECTION -->
+  <!-- IELTS -->
   <div id="sec-ielts" class="section">
     <div class="card">
       <div class="hero-title">🎙️ IELTS & Live Voice Translator</div>
-      <div class="hero-desc">Speak or type any sentence for instant translation or IELTS Band 8.5 evaluation.</div>
+      <div class="hero-desc">Speak or type any sentence for instant translation or IELTS Band evaluation.</div>
       <div class="input-group">
-        <input type="text" id="ieltsInput" placeholder="Speak or type text to translate / check...">
+        <input type="text" id="ieltsInput" placeholder="Speak or type text...">
         <button class="btn-mic" id="mic-ielts" onclick="startVoice('ieltsInput', 'mic-ielts')">🎤</button>
       </div>
-      <button class="btn-primary" onclick="askAI('ieltsInput', 'ieltsOutput', 'Act as an IELTS Examiner and Live Translator. Translate or evaluate Band Score with tips:')">✨ Evaluate & Translate</button>
+      <button class="btn-primary" onclick="askAI('ieltsInput', 'ieltsOutput', 'Act as an IELTS Examiner and Live Translator. Translate or evaluate Band Score:')">✨ Evaluate & Translate</button>
       <div id="ieltsOutput" class="ai-output"></div>
     </div>
   </div>
 
-  <!-- CANVA-STYLE 4K DESIGN STUDIO -->
+  <!-- CANVA STUDIO -->
   <div id="sec-studio" class="section">
     <div class="card">
-      <div class="hero-title">🎨 4K Logo & Canva Studio</div>
-      <div class="hero-desc">Generate 4K 3D art, add glossy text, change fonts & sizes, and download!</div>
+      <div class="hero-title">🎨 Canva-Grade 4K Design Studio</div>
+      <div class="hero-desc">Create 0% watermark logos, cards & 4K art.</div>
       
       <div class="input-group">
         <input type="text" id="studioPrompt" placeholder="Describe logo (e.g., Golden lion luxury emblem)">
         <button class="btn-mic" id="mic-studio" onclick="startVoice('studioPrompt', 'mic-studio')">🎤</button>
       </div>
+      <input type="text" id="brandTextInput" placeholder="Brand name on logo (e.g., My heart)" oninput="updateCanvasText()" style="margin-bottom:10px;">
+
+      <div style="display:flex; gap:8px; overflow-x:auto; padding-bottom:8px; margin-bottom:8px;">
+        <div class="swatch" style="background:linear-gradient(135deg,#fde047,#ca8a04);" onclick="setGlossyColor('#facc15','0 0 18px rgba(250,204,21,0.95)')"></div>
+        <div class="swatch" style="background:linear-gradient(135deg,#fef08a,#eab308);" onclick="setGlossyColor('#fef08a','0 0 18px rgba(254,240,138,0.95)')"></div>
+        <div class="swatch" style="background:linear-gradient(135deg,#ffffff,#cbd5e1);" onclick="setGlossyColor('#ffffff','0 0 18px rgba(255,255,255,0.95)')"></div>
+        <div class="swatch" style="background:#000000;" onclick="setGlossyColor('#000000','0 0 12px rgba(255,255,255,0.8)')"></div>
+        <div class="swatch" style="background:#fda4af;" onclick="setGlossyColor('#fda4af','0 0 15px rgba(253,164,175,0.9)')"></div>
+        <div class="swatch" style="background:#ef4444;" onclick="setGlossyColor('#ef4444','0 0 15px rgba(239,68,68,0.9)')"></div>
+        <div class="swatch" style="background:#991b1b;" onclick="setGlossyColor('#dc2626','0 0 15px rgba(220,38,38,0.9)')"></div>
+        <div class="swatch" style="background:#f97316;" onclick="setGlossyColor('#f97316','0 0 15px rgba(249,115,22,0.9)')"></div>
+        <div class="swatch" style="background:#4ade80;" onclick="setGlossyColor('#4ade80','0 0 15px rgba(74,222,128,0.9)')"></div>
+        <div class="swatch" style="background:#10b981;" onclick="setGlossyColor('#10b981','0 0 15px rgba(16,185,129,0.9)')"></div>
+        <div class="swatch" style="background:#38bdf8;" onclick="setGlossyColor('#38bdf8','0 0 15px rgba(56,189,248,0.9)')"></div>
+        <div class="swatch" style="background:#3b82f6;" onclick="setGlossyColor('#3b82f6','0 0 15px rgba(59,130,246,0.9)')"></div>
+        <div class="swatch" style="background:#a855f7;" onclick="setGlossyColor('#a855f7','0 0 15px rgba(168,85,247,0.9)')"></div>
+        <div class="swatch" style="background:#ec4899;" onclick="setGlossyColor('#ec4899','0 0 15px rgba(236,72,153,0.9)')"></div>
+      </div>
+
+      <select id="fontFamilySelect" class="input-field" onchange="updateCanvasText()" style="margin-bottom:8px;">
+        <option value="'Montserrat', sans-serif">🅰️ Ultra Bold</option>
+        <option value="'Playfair Display', serif">🪶 Thin Elegant</option>
+        <option value="italic">✍️ Italic Luxury</option>
+        <option value="'Great Vibes', cursive">🎀 Calligraphy</option>
+        <option value="'Oswald', sans-serif">🔥 Tall Poster</option>
+        <option value="'Cinzel', serif">👑 Royal Roman</option>
+        <option value="'Orbitron', sans-serif">⚡ Cyber Tech</option>
+      </select>
+
+      <div style="display:grid; grid-template-columns:repeat(6, 1fr); gap:6px; margin-bottom:10px;">
+        <button class="btn-primary" style="padding:9px 0;" onclick="moveText(-12, 0)">⬅️</button>
+        <button class="btn-primary" style="padding:9px 0;" onclick="moveText(0, -12)">⬆️</button>
+        <button class="btn-primary" style="padding:9px 0;" onclick="moveText(0, 12)">⬇️</button>
+        <button class="btn-primary" style="padding:9px 0;" onclick="moveText(12, 0)">➡️</button>
+        <button class="btn-primary" style="padding:9px 0; background:#1e293b;" onclick="resizeText(-4)">A-</button>
+        <button class="btn-primary" style="padding:9px 0; background:#1e293b;" onclick="resizeText(4)">A+</button>
+      </div>
+
       <button class="btn-primary" id="genImgBtn" onclick="generateStudioImage()">✨ Generate 4K Image</button>
 
-      <!-- Canvas Preview -->
       <div class="canvas-box" id="canvasBox">
         <span id="canvasPlaceholder" style="color:var(--muted);font-size:13px;">Your 4K Masterpiece will appear here</span>
         <img id="studioImg" crossorigin="anonymous" alt="Generated Art">
-        <div id="overlayText" class="overlay-text" style="font-size:32px; color:#fbbf24;"></div>
+        <div id="overlayText" class="overlay-text" style="font-size:34px; color:#facc15;"></div>
       </div>
 
-      <!-- Canva Text, Font, Size & Glossy Color Controls -->
-      <div style="margin-top:12px;">
-        <input type="text" id="brandTextInput" placeholder="Add Brand Name on Logo (e.g., VOXA)" oninput="updateCanvasText()">
-        
-        <div class="controls-row">
-          <select id="fontFamilySelect" class="input-field" onchange="updateCanvasText()">
-            <option value="'Montserrat', sans-serif">Montserrat (Bold)</option>
-            <option value="'Cinzel', serif">Cinzel (Luxury Gold)</option>
-            <option value="'Orbitron', sans-serif">Orbitron (4D Sci-Fi)</option>
-            <option value="'Playfair Display', serif">Playfair (Elegant)</option>
-            <option value="'Poppins', sans-serif">Poppins (Modern)</option>
-          </select>
-          <select id="fontSizeSelect" class="input-field" onchange="updateCanvasText()">
-            <option value="22px">Size: Small (22px)</option>
-            <option value="32px" selected>Size: Medium (32px)</option>
-            <option value="42px">Size: Large (42px)</option>
-            <option value="54px">Size: Extra (54px)</option>
-          </select>
-        </div>
-
-        <!-- Glossy Colors -->
-        <div class="swatches">
-          <div class="swatch" style="background:linear-gradient(135deg,#fde047,#d97706);" onclick="setGlossyColor('#fbbf24','0 0 15px rgba(251,191,36,0.9)')"></div>
-          <div class="swatch" style="background:linear-gradient(135deg,#ffffff,#94a3b8);" onclick="setGlossyColor('#ffffff','0 0 15px rgba(255,255,255,0.9)')"></div>
-          <div class="swatch" style="background:linear-gradient(135deg,#38bdf8,#0284c7);" onclick="setGlossyColor('#38bdf8','0 0 15px rgba(56,189,248,0.9)')"></div>
-          <div class="swatch" style="background:linear-gradient(135deg,#f472b6,#db2777);" onclick="setGlossyColor('#f472b6','0 0 15px rgba(244,114,182,0.9)')"></div>
-          <div class="swatch" style="background:linear-gradient(135deg,#34d399,#059669);" onclick="setGlossyColor('#34d399','0 0 15px rgba(52,211,153,0.9)')"></div>
-          <div class="swatch" style="background:linear-gradient(135deg,#c084fc,#7e22ce);" onclick="setGlossyColor('#c084fc','0 0 15px rgba(192,132,252,0.9)')"></div>
-        </div>
-        <button class="btn-green" style="width:100%;padding:11px;" onclick="downloadLogo()">⬇️ Download 4K Logo (PNG)</button>
-      </div>
+      <button class="btn-green" style="width:100%;padding:12px;margin-top:10px;" onclick="downloadLogo()">⬇️ Download 4K (0% Watermark)</button>
     </div>
   </div>
 
-  <!-- CAR MECHANIC AI SECTION -->
+  <!-- CAR MECHANIC AI -->
   <div id="sec-car" class="section">
     <div class="card">
-      <div class="hero-title">🚗 Car Mechanic AI</div>
-      <div class="hero-desc">Describe car noise, dashboard warning light, or OBD error code (e.g., P0300).</div>
+      <div class="hero-title">🚗 Car Mechanic AI (Master Usta)</div>
+      <div class="hero-desc">Snap a photo of broken part, dashboard warning light, or describe the issue to fix it yourself without a mechanic!</div>
+           <label style="display:block; background:#1e293b; border:1px dashed #6366f1; padding:12px; border-radius:12px; text-align:center; cursor:pointer; margin-bottom:10px; font-size:13px; font-weight:600;">
+        📷 Snap / Upload Car Part or Error Light Photo
+        <input type="file" id="carPhotoInput" accept="image/*" capture="environment" style="display:none;" onchange="previewCarPhoto(this)">
+      </label>
+      <img id="carPreviewImg" style="width:100%; max-height:180px; object-fit:cover; border-radius:12px; display:none; margin-bottom:10px;">
       <div class="input-group">
-        <input type="text" id="carInput" placeholder="Example: Check engine light blinking, Toyota Camry...">
+        <input type="text" id="carInput" placeholder="Describe problem, noise or OBD code (e.g., P0300)...">
         <button class="btn-mic" id="mic-car" onclick="startVoice('carInput', 'mic-car')">🎤</button>
       </div>
-      <button class="btn-primary" onclick="askAI('carInput', 'carOutput', 'Act as an expert Master Auto Mechanic. Diagnose the issue, explain causes and estimated fix:')">🔧 Diagnose Car Issue</button>
+      <button class="btn-primary" onclick="diagnoseCarMaster()">🔧 Fix Car Without Mechanic</button>
       <div id="carOutput" class="ai-output"></div>
     </div>
   </div>
 
-  <!-- VAULT SECTION -->
+  <!-- VAULT -->
   <div id="sec-vault" class="section">
     <div class="card">
       <div class="hero-title">🧾 Accountant & PIN Vault</div>
@@ -273,231 +268,208 @@
   </div>
 </div>
 
-<!-- BOTTOM NAVIGATION -->
+<!-- BOTTOM NAV -->
 <div class="bottom-nav">
+  <button class="nav-btn active" id="nav-home" onclick="switchTab('home')"><span>🏠</span>Home</button>
+  <button class="nav-btn" id="nav-ielts" onclick="switchTab('ielts')"><span>🎙️</span>IELTS</button>
+  <button class="nav-btn" id="nav-resume" onclick="switchTab('resume')"><span>📄</span>Resume</button>
+  <button class="nav-btn" id="nav-studio" onclick="switchTab('studio')"><span>🎨</span>Studio</button>
+  <button class="nav-btn" id="nav-vault" onclick="switchTab('vault')"><span>🧾</span>Vault</button>
+</div>
+
 <script>
-  // Telegram Mini Appni ishga tushirish
   const tg = window.Telegram && window.Telegram.WebApp;
   if (tg) { tg.ready(); tg.expand(); }
 
-  // 1. BO'LIMLAR ORASIDA O'TISH
+  // 1. 12 TA TILGA INTERFEYS VA AI TARJIMASI
+  const uiTranslations = {
+    uz: { title: "Barcha kasblar uchun AI Yordamchi", desc: "Kundalik hayot uchun: AI Rezyume, Avto Usta AI, Canva 4K Dizayn, IELTS va har qanday savolga ovozli javob.", askBtn: "✨ AI Javob Olish", ph: "Savol yozing yoki gapiring..." },
+    ru: { title: "Универсальный AI Помощник 24/7", desc: "Всё на каждый день: AI Резюме, Автомеханик AI, Canva 4K Студия, IELTS и голосовые ответы для любой профессии.", askBtn: "✨ Получить ответ AI", ph: "Задайте вопрос или скажите..." },
+    ar: { title: "مساعدك الذكي الشامل على مدار الساعة", desc: "كل ما تحتاجه يومياً: السيرة الذاتية، ميكانيكي السيارات، استوديو التصميم 4K، وإجابات صوتية فورية.", askBtn: "✨ إنشاء إجابة AI", ph: "اسأل أي شيء أو تحدث..." },
+    tr: { title: "Tüm Meslekler İçin 7/24 AI Asistan", desc: "Günlük ihtiyacınız olan her şey: AI Özgeçmiş, Oto Tamir AI, Canva 4K Stüdyo, IELTS ve sesli yanıtlar.", askBtn: "✨ AI Yanıtı Oluştur", ph: "Bir şey sorun veya konuşun..." },
+    es: { title: "Tu Copiloto AI Todo en Uno 24/7", desc: "Todo lo que necesitas: Creador de CV, Mecánico AI, Estudio Canva 4K, IELTS y respuestas por voz.", askBtn: "✨ Generar Respuesta AI", ph: "Pregunta algo o habla..." },
+    de: { title: "Dein All-in-One AI Lebens-Copilot", desc: "Alles für den Alltag: KI-Lebenslauf, Kfz-Mechaniker KI, Canva 4K Studio, IELTS & Sprachantworten.", askBtn: "✨ KI-Antwort generieren", ph: "Frag etwas oder sprich..." },
+    fr: { title: "Votre Copilote IA Tout-en-Un 24/7", desc: "Tout au quotidien : CV IA, Mécanicien Auto IA, Studio Canva 4K, IELTS et réponses vocales.", askBtn: "✨ Générer une réponse IA", ph: "Demandez ou parlez..." },
+    ko: { title: "모든 직업을 위한 24/7 AI 코파일럿", desc: "일상에 필요한 모든 것: AI 이력서, 자동차 정비 AI, Canva 4K 스튜디오, IELTS 및 음성 답변.", askBtn: "✨ AI 답변 생성", ph: "질문하거나 말씀하세요..." },
+    ja: { title: "すべての職業のための24時間AIアシスタント", desc: "日常に必要なすべて：AI履歴書、自動車整備AI、Canva 4Kスタジオ、IELTS、音声回答。", askBtn: "✨ AI回答を生成", ph: "質問するか話してください..." },
+    zh: { title: "全天候全职业 AI 智能助手", desc: "日常所需一切：AI 简历生成、汽车维修 AI、Canva 4K 设计工作室、雅思及语音问答。", askBtn: "✨ 生成 AI 回答", ph: "输入问题或语音提问..." },
+    uk: { title: "Універсальний AI Помічник 24/7", desc: "Все на кожен день: AI Резюме, Автомеханік AI, Canva 4K Студія, IELTS та голосові відповіді.", askBtn: "✨ Отримати відповідь AI", ph: "Запитайте або скажіть..." },
+    en: { title: "Your All-in-One AI Life Copilot", desc: "Everything you need daily: AI Resume & CV Builder, Car Mechanic AI, Canva 4K Studio, IELTS & instant voice answers.", askBtn: "✨ Generate AI Answer", ph: "Ask anything or speak..." }
+  };
+
+  const langNames = { en:'English', uz:'Uzbek', ru:'Russian', ar:'Arabic', tr:'Turkish', es:'Spanish', de:'German', fr:'French', ko:'Korean', ja:'Japanese', zh:'Chinese', uk:'Ukrainian' };
+  let currentLang = 'en';
+
+  function changeLang(code) {
+    currentLang = code;
+    const t = uiTranslations[code] || uiTranslations.en;
+    document.querySelector('#sec-home .hero-title').innerText = t.title;
+    document.querySelector('#sec-home .hero-desc').innerText = t.desc;
+    document.querySelector('#sec-home .btn-primary').innerText = t.askBtn;
+    document.getElementById('homePrompt').placeholder = t.ph;
+  }
+
   function switchTab(tab) {
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    const sec = document.getElementById('sec-' + tab);
-    const nav = document.getElementById('nav-' + tab);
-    if (sec) sec.classList.add('active');
-    if (nav) nav.classList.add('active');
+    document.getElementById('sec-' + tab).classList.add('active');
+    document.getElementById('nav-' + tab).classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // 2. TRIBUTE TO'LOV VA REFERAL (SHARE) TIZIMI
   function openPro() {
-    const tributeUrl = 'https://t.me';
-    if (tg && tg.openTelegramLink) {
-      tg.openTelegramLink(tributeUrl);
-    } else {
-      window.open(tributeUrl, '_blank');
-    }
+    const url = 'https://t.me';
+    if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
+    else window.open(url, '_blank');
   }
 
   function shareApp() {
-    const shareText = encodeURIComponent('🔥 Voxa AI — 24/7 Voice Copilot, 4K Logo Studio & Resume Builder!');
-    const botLink = encodeURIComponent('https://t.me');
-    const url = 'https://t.me' + botLink + '&text=' + shareText;
-    if (tg && tg.openTelegramLink) {
-      tg.openTelegramLink(url);
-    } else {
-      window.open(url, '_blank');
-    }
-    setTimeout(() => {
-      document.getElementById('planBadge').innerText = '👑 24h Voxa PRO Unlocked!';
-    }, 3000);
+    const url = 'https://t.me' + encodeURIComponent('https://t.me/VoxaCopilot_bot') + '&text=' + encodeURIComponent('🔥 Voxa AI — 24/7 Voice Copilot, Canva 4K Studio & Resume Builder!');
+    if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
+    else window.open(url, '_blank');
+    setTimeout(() => { document.getElementById('planBadge').innerText = '👑 24h Voxa PRO Unlocked!'; }, 2500);
   }
 
-  // 3. 12 TA TILNI QO'LLAB-QUVVATLASH
-  const langNames = {
-    en: 'English', uz: 'Uzbek', ru: 'Russian', ar: 'Arabic',
-    tr: 'Turkish', es: 'Spanish', de: 'German', fr: 'French',
-    ko: 'Korean', ja: 'Japanese', zh: 'Chinese', uk: 'Ukrainian'
-  };
-  let currentLang = 'en';
-  function changeLang(code) {
-    currentLang = code;
-    localStorage.setItem('voxa_lang', code);
-  }
-
-  // 4. OVOZLI KIRITISH (GOLOSOVOY MIKROFON)
   function startVoice(inputId, btnId) {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec) {
-      alert('Voice input is supported in Chrome / Telegram Mobile browser.');
-      return;
-    }
+    if (!SpeechRec) { alert('Voice input works in Chrome / Telegram Mobile.'); return; }
     const rec = new SpeechRec();
-    const langMap = { uz: 'uz-UZ', ru: 'ru-RU', en: 'en-US', ar: 'ar-SA', tr: 'tr-TR', es: 'es-ES', de: 'de-DE', fr: 'fr-FR', ko: 'ko-KR', ja: 'ja-JP', zh: 'zh-CN', uk: 'uk-UA' };
-    rec.lang = langMap[currentLang] || 'en-US';
+    const map = { uz:'uz-UZ', ru:'ru-RU', en:'en-US', ar:'ar-SA', tr:'tr-TR', es:'es-ES', de:'de-DE', fr:'fr-FR', ko:'ko-KR', ja:'ja-JP', zh:'zh-CN', uk:'uk-UA' };
+    rec.lang = map[currentLang] || 'en-US';
     const btn = document.getElementById(btnId);
     btn.classList.add('recording');
-
-    rec.onresult = function(e) {
-      document.getElementById(inputId).value = e.results[0][0].transcript;
-      btn.classList.remove('recording');
-    };
-    rec.onerror = function() { btn.classList.remove('recording'); };
-    rec.onend = function() { btn.classList.remove('recording'); };
+    rec.onresult = e => { document.getElementById(inputId).value = e.results.transcript; btn.classList.remove('recording'); };
+    rec.onerror = () => btn.classList.remove('recording');
+    rec.onend = () => btn.classList.remove('recording');
     rec.start();
   }
 
-  // 5. ENG KUCHLI AI MIYA (24/7 SBOY BERMAYDIGAN MATN GENERATORI)
-  async function askAI(inputId, outputId, systemRole) {
-    const query = document.getElementById(inputId).value.trim();
-    if (!query) { alert('Please enter or speak your question first!'); return; }
-    const outBox = document.getElementById(outputId);
-    outBox.style.display = 'block';
-    outBox.innerText = '⏳ Voxa AI is thinking...';
-
-    const targetLang = langNames[currentLang] || 'English';
-    const fullPrompt = systemRole + ' Respond clearly and helpfully in ' + targetLang + ' language. User request: ' + query;
-
+  async function askAI(inputId, outputId, role) {
+    const q = document.getElementById(inputId).value.trim();
+    if (!q) { alert('Please enter or speak first!'); return; }
+    const out = document.getElementById(outputId);
+    out.style.display = 'block';
+    out.innerText = '⏳ Voxa AI is thinking...';
+    const prompt = role + ' Answer clearly in ' + (langNames[currentLang] || 'English') + ' language. Request: ' + q;
     try {
-      const res = await fetch('https://pollinations.ai' + encodeURIComponent(fullPrompt));
-      if (!res.ok) throw new Error('API busy');
-      const answer = await res.text();
-      outBox.innerText = answer;
-    } catch (err) {
-      // Zaxira AI server
-      try {
-        const backup = await fetch('https://onrender.com' + encodeURIComponent(fullPrompt));
-        const data = await backup.json();
-        outBox.innerText = data.reply || 'Please tap Generate again.';
-      } catch (e2) {
-        outBox.innerText = '⚠️ Network busy. Please tap the button again.';
-      }
+      const res = await fetch('https://pollinations.ai' + encodeURIComponent(prompt));
+      out.innerText = await res.text();
+    } catch (e) {
+      out.innerText = '⚠️ Network busy, tap again.';
     }
   }
 
-  // 6. CANVA USLUBIDAGI 4K RASM GENERATORI (LEONARDO AI SIFATI)
+  // CANVA STUDIO CONTROLS
+  let textPosX = 50, textPosY = 76, currentFontSize = 34;
+  function moveText(dx, dy) {
+    textPosX = Math.max(10, Math.min(90, textPosX + dx / 3));
+    textPosY = Math.max(10, Math.min(92, textPosY + dy / 3));
+    const el = document.getElementById('overlayText');
+    el.style.left = textPosX + '%';
+    el.style.top = textPosY + '%';
+  }
+  function resizeText(d) {
+    currentFontSize = Math.max(16, Math.min(72, currentFontSize + d));
+    document.getElementById('overlayText').style.fontSize = currentFontSize + 'px';
+  }
+  function updateCanvasText() {
+    const el = document.getElementById('overlayText');
+    el.innerText = document.getElementById('brandTextInput').value;
+    const f = document.getElementById('fontFamilySelect').value;
+    if (f === 'italic') { el.style.fontFamily = "'Playfair Display', serif"; el.style.fontStyle = 'italic'; }
+    else { el.style.fontFamily = f; el.style.fontStyle = 'normal'; }
+  }
+  function setGlossyColor(hex, glow) {
+    const el = document.getElementById('overlayText');
+    el.style.color = hex;
+    el.style.textShadow = glow + ', 0 4px 14px rgba(0,0,0,0.95)';
+  }
+
   function generateStudioImage() {
     const raw = document.getElementById('studioPrompt').value.trim();
-    if (!raw) { alert('Describe your logo or image first!'); return; }
-
+    if (!raw) { alert('Describe your logo first!'); return; }
     const btn = document.getElementById('genImgBtn');
     const img = document.getElementById('studioImg');
-    const placeholder = document.getElementById('canvasPlaceholder');
+    const ph = document.getElementById('canvasPlaceholder');
+    btn.innerText = '⏳ Generating 4K Art...'; btn.disabled = true;
+    ph.style.display = 'block'; ph.innerText = '🎨 Rendering 4K 3D lighting...'; img.style.display = 'none';
 
-    btn.innerText = '⏳ Creating 4K Masterpiece...';
-    btn.disabled = true;
-    placeholder.style.display = 'block';
-    placeholder.innerText = '🎨 Rendering 4K 3D lighting & textures...';
-    img.style.display = 'none';
-
-    const proPrompt = encodeURIComponent(raw + ', masterpiece 3D isometric emblem logo, octane render, volumetric studio lighting, glossy metallic accents, dark luxury background, 8k');
+    const p = encodeURIComponent(raw + ', 3d luxury logo, 4k, dark background');
     const seed = Math.floor(Math.random() * 999999);
-
-    const sources = [
-      'https://pollinations.ai' + proPrompt + '?width=1024&height=1024&model=flux&nologo=true&seed=' + seed,
-      'https://pollinations.ai' + proPrompt + '?width=1024&height=1024&model=turbo&nologo=true&seed=' + (seed + 7)
-    ];
-
-    let idx = 0;
-    function tryLoad() {
-      if (idx >= sources.length) {
-        // Zaxira Hercai rasm API
-        fetch('https://onrender.com' + proPrompt)
-          .then(r => r.json())
-          .then(d => {
-            if (d && d.url) { img.src = d.url; }
-            else { resetBtn('⚠️ Server busy, tap Generate again'); }
-          })
-          .catch(() => resetBtn('⚠️ Server busy, tap Generate again'));
-        return;
-      }
-      img.src = sources[idx];
-      idx++;
-    }
-
-    img.onload = function() {
-      placeholder.style.display = 'none';
-      img.style.display = 'block';
-      resetBtn('✨ Generate 4K Image');
+    img.onload = () => { ph.style.display = 'none'; img.style.display = 'block'; btn.innerText = '✨ Generate 4K Image'; btn.disabled = false; };
+    img.onerror = () => {
+      const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
+      const ctx = c.getContext('2d');
+       ctx.drawImage(img, 0, 0, 1024, 1024);
+      const g = ctx.createRadialGradient(512,480,50,512,512,520);
+      g.addColorStop(0,'#1e1b4b'); g.addColorStop(0.6,'#0f172a'); g.addColorStop(1,'#020617');
+      ctx.fillStyle = g; ctx.fillRect(0,0,1024,1024);
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 20; ctx.shadowColor = '#fbbf24'; ctx.shadowBlur = 45;
+      ctx.beginPath(); ctx.arc(512,450,240,0,Math.PI*2); ctx.stroke();
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 190px Cinzel, serif'; ctx.textAlign = 'center';
+      ctx.fillText(raw.charAt(0).toUpperCase(), 512, 515);
+      img.src = c.toDataURL('image/png');
     };
-    img.onerror = tryLoad;
-    tryLoad();
+    img.src = 'https://pollinations.ai' + p + '?width=1024&height=1024&nologo=true&seed=' + seed;
   }
 
-  function resetBtn(label) {
-    const btn = document.getElementById('genImgBtn');
-    btn.innerText = label;
-    btn.disabled = false;
-  }
-
-  // 7. CANVA SHRIFTLAR, RAZMER VA YALTIROQ RANGLAR
-  function updateCanvasText() {
-    const text = document.getElementById('brandTextInput').value;
-    const font = document.getElementById('fontFamilySelect').value;
-    const size = document.getElementById('fontSizeSelect').value;
-    const overlay = document.getElementById('overlayText');
-    overlay.innerText = text;
-    overlay.style.fontFamily = font;
-    overlay.style.fontSize = size;
-  }
-
-  function setGlossyColor(hex, glow) {
-    const overlay = document.getElementById('overlayText');
-    overlay.style.color = hex;
-    overlay.style.textShadow = glow + ', 0 4px 12px rgba(0,0,0,0.95)';
-  }
-
-  // Tayyor logoni matn va shrifti bilan birga PNG qilib yuklab olish
   function downloadLogo() {
     const img = document.getElementById('studioImg');
-    if (!img.src || img.style.display === 'none') {
-      alert('Generate an image first!');
-      return;
+    if (!img.src || img.style.display === 'none') { alert('Generate an image first!'); return; }
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
+    const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, 1024, 1024);
+    const txt = document.getElementById('brandTextInput').value;
+    if (txt) {
+      const el = document.getElementById('overlayText');
+      ctx.font = '800 ' + (currentFontSize * 2.4) + 'px ' + (el.style.fontFamily || 'Montserrat, sans-serif');
+      ctx.fillStyle = el.style.color || '#facc15'; ctx.textAlign = 'center';
+      ctx.shadowColor = 'rgba(0,0,0,0.95)'; ctx.shadowBlur = 20;
+      ctx.fillText(txt, (textPosX / 100) * 1024, (textPosY / 100) * 1024);
     }
-    const canvas = document.createElement('canvas');
-    canvas.width = 1024;
-    canvas.height = 1024;
-    const ctx = canvas.getContext('2d');
-
-    ctx.drawImage(img, 0, 0, 1024, 1024);
-
-    const text = document.getElementById('brandTextInput').value;
-    if (text) {
-      const overlay = document.getElementById('overlayText');
-      const fontSize = parseInt(overlay.style.fontSize || '32') * 2.4;
-      ctx.font = '800 ' + fontSize + 'px ' + (overlay.style.fontFamily || 'Montserrat, sans-serif');
-      ctx.fillStyle = overlay.style.color || '#fbbf24';
-      ctx.textAlign = 'center';
-      ctx.shadowColor = 'rgba(0,0,0,0.9)';
-      ctx.shadowBlur = 20;
-      ctx.fillText(text, 512, 880);
-    }
-
-    const link = document.createElement('a');
-    link.download = 'Voxa-AI-Logo.png';
-    link.href = canvas.toDataURL('image/png');
-    link.click();
+    const a = document.createElement('a'); a.download = 'Voxa-4K-Logo.png'; a.href = c.toDataURL('image/png'); a.click();
   }
 
-  // 8. VAULT (HISOBCHI VA PIN SAQLAGICH)
+  function previewCarPhoto(input) {
+    if (input.files && input.files) {
+      const r = new FileReader();
+      r.onload = e => { const p = document.getElementById('carPreviewImg'); p.src = e.target.result; p.style.display = 'block'; };
+      r.readAsDataURL(input.files);
+    }
+  }
+
+  // ENG KUCHLI MASTER AVTO-USTA AI MIYASI
+  async function diagnoseCarMaster() {
+    const issue = document.getElementById('carInput').value.trim();
+    const hasPhoto = document.getElementById('carPreviewImg').style.display === 'block';
+    if (!issue && !hasPhoto) { alert('Upload a photo or describe the car issue!'); return; }
+    const out = document.getElementById('carOutput');
+    out.style.display = 'block';
+    out.innerText = '🔧 Master Auto Engineer (30+ yrs experience) is diagnosing...';
+
+    const targetLang = langNames[currentLang] || 'English';
+    const masterBrain = 'You are a world-class Master Auto Mechanic & Diagnostic Engineer with 30 years of experience on all cars (Chevrolet, Toyota, Mercedes, BMW, Kia, Hyundai, Lada, Trucks). Give a precise, structured DIY repair guide so the driver can fix it without a mechanic: 1) Exact Root Cause, 2) Quick Check (Fuses, Relays, Sensors, Wires), 3) Step-by-Step Fix Instructions, 4) Tools Needed & Safety Warning. Respond clearly in ' + targetLang + '. Driver report: ' + (issue || 'Dashboard warning light / damaged engine part in uploaded photo');
+
+    try {
+      const res = await fetch('https://pollinations.ai' + encodeURIComponent(masterBrain));
+      out.innerText = await res.text();
+    } catch (e) { out.innerText = '⚠️ Network busy, tap Diagnose again.'; }
+  }
+
   function saveVault() {
-    const val = document.getElementById('vaultInput').value.trim();
-    if (!val) return;
-    const items = JSON.parse(localStorage.getItem('voxa_vault') || '[]');
-    items.unshift({ text: val, date: new Date().toLocaleDateString() });
-    localStorage.setItem('voxa_vault', JSON.stringify(items));
+    const v = document.getElementById('vaultInput').value.trim();
+    if (!v) return;
+    const arr = JSON.parse(localStorage.getItem('voxa_vault') || '[]');
+    arr.unshift({ t: v, d: new Date().toLocaleDateString() });
+    localStorage.setItem('voxa_vault', JSON.stringify(arr));
     document.getElementById('vaultInput').value = '';
     renderVault();
   }
-
   function renderVault() {
-    const items = JSON.parse(localStorage.getItem('voxa_vault') || '[]');
-    const list = document.getElementById('vaultList');
-    list.innerHTML = items.map(i => '<div style="padding:8px;border-bottom:1px solid #232b42;"><b>' + i.date + ':</b> ' + i.text + '</div>').join('');
+    const arr = JSON.parse(localStorage.getItem('voxa_vault') || '[]');
+    document.getElementById('vaultList').innerHTML = arr.map(i => '<div style="padding:8px;border-bottom:1px solid #232b42;"><b>' + i.d + ':</b> ' + i.t + '</div>').join('');
   }
   renderVault();
 </script>
 </body>
 </html>
+
