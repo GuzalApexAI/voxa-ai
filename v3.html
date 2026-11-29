@@ -671,6 +671,79 @@ function saveNote(){
   });
 })();
 </script>
+<script>
+(function() {
+  // 1. NARXNI $29 DAN $7.99 GA AVTOMATIK O'ZGARTIRISH
+  function updatePriceTo799() {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let node;
+    while (node = walker.nextNode()) {
+      if (node.nodeValue.includes('$29') || node.nodeValue.includes('29$')) {
+        node.nodeValue = node.nodeValue.replace(/\$29|29\$/g, '$7.99');
+      }
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    updatePriceTo799();
+    // Sahifa dinamik yangilanganda ham narx o'zgarib qolmasligi uchun kuzatuvchi
+    const observer = new MutationObserver(updatePriceTo799);
+    observer.observe(document.body, { childList: true, subtree: true });
+  });
+
+  // 2. LEONARDO AI DARAJASIDAGI 3D/4D RASM GENERATORI
+  const originalSrcDescriptor = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+
+  function enhanceToLeonardoStyle(userPrompt) {
+    const clean = userPrompt.replace(/4k|3d|logo|design|high quality/gi, '').trim();
+    return `${clean}, masterpiece 3D isometric emblem logo design, octane render, unreal engine 5 style, volumetric studio lighting, glossy metallic and neon glass accents, ultra detailed textures, dark luxury background, centered composition, sharp focus, Behance and Dribbble trending, 8k resolution`;
+  }
+
+  Object.defineProperty(HTMLImageElement.prototype, 'src', {
+    set: function(url) {
+      if (typeof url === 'string' && (url.includes('pollinations') || url.includes('airforce'))) {
+        try {
+          let rawPrompt = "futuristic lion";
+          if (url.includes('/prompt/')) {
+            rawPrompt = decodeURIComponent(url.split('/prompt/')[1].split('?')[0]);
+          } else if (url.includes('prompt=')) {
+            rawPrompt = new URL(url).searchParams.get('prompt') || rawPrompt;
+          }
+
+          const proPrompt = encodeURIComponent(enhanceToLeonardoStyle(rawPrompt));
+          const seed = Math.floor(Math.random() * 1000000);
+
+          const providers = [
+            `https://pollinations.ai{proPrompt}?width=1024&height=1024&model=flux&nologo=true&enhance=true&seed=${seed}`,
+            `https://api.airforce{proPrompt}`,
+            `https://pollinations.ai{proPrompt}?width=1024&height=1024&model=turbo&nologo=true&seed=${seed + 5}`
+          ];
+
+          let attempt = 0;
+          const imgElement = this;
+
+          const tryNext = () => {
+            if (attempt < providers.length) {
+              originalSrcDescriptor.set.call(imgElement, providers[attempt]);
+              attempt++;
+            }
+          };
+
+          imgElement.onerror = tryNext;
+          tryNext();
+          return;
+        } catch (e) {
+          console.warn("Xatolik:", e);
+        }
+      }
+      return originalSrcDescriptor.set.call(this, url);
+    },
+    get: function() {
+      return originalSrcDescriptor.get.call(this);
+    }
+  });
+})();
+</script>
 
 </body>
 </html>
