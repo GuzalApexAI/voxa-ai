@@ -1,749 +1,503 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Voxa AI — Life Copilot</title>
-<link href="https://googleapis.com" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-body{background:#090d16;color:#f8fafc;padding-bottom:84px}
-.hdr{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#0f172a;border-bottom:1px solid #1e293b;position:sticky;top:0;z-index:99}
-.brand{display:flex;align-items:center;gap:10px}.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#6366f1,#ec4899);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}
-.brand h1{font-size:16px;font-weight:800}.brand span{font-size:11px;color:#38bdf8}
-select,input,textarea{background:#020617;color:#fff;border:1px solid #334155;border-radius:12px;padding:11px;font-size:14px;width:100%}
-.lang{width:auto;padding:7px 9px;font-size:12px;font-weight:700;background:#1e293b}
-.wrap{padding:14px;max-width:480px;margin:auto}.page{display:none}.page.active{display:block}
-.card{background:#111827;border:1px solid #1e293b;border-radius:18px;padding:16px;margin-bottom:14px}
-.row{display:flex;gap:8px;align-items:center;margin-bottom:10px}
-.badge{background:rgba(16,185,129,.15);color:#34d399;padding:5px 10px;border-radius:99px;font-size:11px;font-weight:700}
-.btn-pro{background:linear-gradient(90deg,#f59e0b,#ea580c);color:#fff;border:none;padding:7px 13px;border-radius:99px;font-size:12px;font-weight:800;cursor:pointer}
-.viral{background:linear-gradient(90deg,#1e1b4b,#311042);border:1px solid #4f46e5;border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;font-size:12px}
-.btn-g{background:#10b981;color:#fff;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;flex-shrink:0}
-h2{font-size:19px;font-weight:800;margin-bottom:6px}.sub{font-size:13px;color:#94a3b8;line-height:1.4;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#111827;border:1px solid #1e293b;border-radius:16px;padding:14px;cursor:pointer}
-.tile .ic{font-size:24px;margin-bottom:6px}.tile h3{font-size:14px;font-weight:700;margin-bottom:4px}.tile p{font-size:11px;color:#94a3b8}
-.mic{width:48px;flex-shrink:0;background:linear-gradient(135deg,#ec4899,#8b5cf6);border:none;border-radius:12px;color:#fff;font-size:19px;padding:11px 0;cursor:pointer}
-.btn{width:100%;background:linear-gradient(90deg,#6366f1,#06b6d4);border:none;border-radius:12px;padding:13px;color:#fff;font-size:14px;font-weight:800;cursor:pointer}
-.btn-d{background:#1e293b;border:1px dashed #38bdf8;margin-bottom:10px}
-.out{background:#020617;border:1px solid #38bdf8;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;line-height:1.5;display:none}
-.dots{display:flex;gap:8px;overflow-x:auto;padding:6px 2px;margin-bottom:10px}.dots span{width:26px;height:26px;border-radius:50%;flex-shrink:0;cursor:pointer;border:2px solid #475569}
-.pad{display:flex;gap:6px;margin-bottom:10px}.pad button{flex:1;background:#1e293b;color:#fff;border:1px solid #334155;border-radius:10px;padding:9px 0;font-weight:800;cursor:pointer}
-.memo{background:#020617;border:1px solid #1e293b;border-radius:10px;padding:10px;margin-top:8px;display:flex;justify-content:space-between;font-size:13px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#0f172a;border-top:1px solid #1e293b;display:flex;justify-content:space-around;padding:8px 0;z-index:99}
-.nav button{background:none;border:none;color:#94a3b8;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
-.nav button.active{color:#38bdf8}.nav button span{font-size:18px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Voxa AI — 24/7 Voice & Design Copilot</title>
+  <script src="https://telegram.org"></script>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0e17;
+      --card: #141927;
+      --border: #232b42;
+      --primary: #6366f1;
+      --accent: #a855f7;
+      --gold: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 85px; overflow-x: hidden; }
+    .container { max-width: 500px; margin: 0 auto; padding: 14px; }
+    
+    /* Header */
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-icon { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #6366f1, #ec4899); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; box-shadow: 0 4px 15px rgba(99,102,241,0.4); }
+    .brand h1 { font-size: 18px; font-weight: 800; }
+    .brand span { font-size: 11px; color: #34d399; display: block; }
+    select.lang-select { background: var(--card); color: #fff; border: 1px solid var(--border); padding: 7px 10px; border-radius: 10px; font-weight: 600; outline: none; }
+
+    /* Promo & Status */
+    .share-bar { background: linear-gradient(90deg, #1e1b4b, #311042); border: 1px solid #4c1d95; border-radius: 14px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
+    .share-bar p { font-size: 12px; line-height: 1.3; }
+    .btn-green { background: #10b981; color: #fff; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer; white-space: nowrap; }
+
+    .status-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .badge-free { background: rgba(16,185,129,0.15); color: #34d399; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+    .btn-pro { background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; border: none; padding: 6px 14px; border-radius: 20px; font-weight: 800; font-size: 12px; cursor: pointer; box-shadow: 0 0 15px rgba(245,158,11,0.4); }
+
+    /* Hero Card */
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+    .hero-title { font-size: 20px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+    .hero-desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.4; }
+    
+    .input-group { display: flex; gap: 8px; margin-bottom: 10px; }
+    input[type="text"], textarea, select.input-field { width: 100%; background: #0b0e17; border: 1px solid var(--border); color: #fff; padding: 12px; border-radius: 12px; font-size: 14px; outline: none; }
+    input:focus, textarea:focus { border-color: var(--primary); }
+    .btn-mic { background: linear-gradient(135deg, #8b5cf6, #ec4899); border: none; min-width: 46px; border-radius: 12px; font-size: 18px; cursor: pointer; color: #fff; }
+    .btn-mic.recording { animation: pulse 1s infinite; background: #ef4444; }
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+
+    .btn-primary { width: 100%; background: linear-gradient(90deg, #6366f1, #8b5cf6); color: #fff; border: none; padding: 13px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .ai-output { margin-top: 12px; background: #0b0e17; border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 13.5px; line-height: 1.5; display: none; white-space: pre-wrap; }
+
+    /* Grid Menu */
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-item { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; cursor: pointer; transition: 0.2s; }
+    .grid-item:active { transform: scale(0.97); border-color: var(--primary); }
+    .grid-icon { font-size: 24px; margin-bottom: 8px; display: block; }
+    .grid-item h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .grid-item p { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
+
+    /* Canva Studio Canvas */
+    .canvas-box { position: relative; width: 100%; aspect-ratio: 1/1; background: #07090f; border: 1px dashed var(--border); border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; margin-top: 12px; }
+    .canvas-box img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .overlay-text { position: absolute; bottom: 14%; left: 50%; transform: translateX(-50%); font-weight: 800; text-align: center; pointer-events: none; text-shadow: 0 4px 15px rgba(0,0,0,0.9); width: 90%; word-wrap: break-word; }
+    
+    /* Glossy Color Swatches */
+    .swatches { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .swatch { width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+    .controls-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+
+    /* Sections & Bottom Nav */
+    .section { display: none; }
+    .section.active { display: block; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0f1320; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px; z-index: 100; }
+    .nav-btn { background: none; border: none; color: var(--muted); font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+    .nav-btn.active { color: #818cf8; font-weight: 700; }
+    .nav-btn span { font-size: 18px; }
+  </style>
 </head>
 <body>
-<div class="hdr">
-  <div class="brand"><div class="logo">V</div><div><h1>Voxa AI</h1><span>● 24/7 Voice & Life Copilot</span></div></div>
-  <select id="langSel" class="lang" onchange="setL(this.value)">
-    <option value="EN">🇺🇸 EN</option><option value="UZ">🇺🇿 UZ</option><option value="RU">🇷🇺 RU</option>
-    <option value="AR">🇸🇦 AR</option><option value="TR">🇹🇷 TR</option><option value="ES">🇪🇸 ES</option>
-    <option value="DE">🇩🇪 DE</option><option value="FR">🇫🇷 FR</option><option value="KO">🇰🇷 KO</option>
-    <option value="JA">🇯🇵 JA</option><option value="ZH">🇨🇳 ZH</option><option value="UK">🇺🇦 UK</option>
-  </select>
-</div>
-<div class="wrap">
-  <div id="p-home" class="page active">
-    <div class="viral"><span id="t-vi">🎁 Share with 1 friend to unlock <b>24h Voxa PRO</b> free!</span><button id="t-sh" class="btn-g" onclick="shareApp()">SHARE</button></div>
-    <div class="card">
-      <div class="row" style="justify-content:space-between"><span id="t-bdg" class="badge">🔥 2 Day Free Plan</span><button class="btn-pro" onclick="goPro()">👑 PRO $29</button></div>
-      <h2 id="t-ti">Your All-in-One AI Life Copilot</h2>
-      <p id="t-su" class="sub">Everything you need daily: Auto & Aerospace Repair, Scam Shield, 4K Design Studio, IELTS & instant answers to any question.</p>
-      <div class="row"><input id="q-home" placeholder="Ask anything..."><button class="mic" onclick="mic('q-home')">🎤</button></div>
-      <button id="t-bh" class="btn" onclick="askHome()">✨ Generate AI Answer</button>
-      <div id="o-home" class="out"></div>
+<div class="container">
+  <!-- HEADER -->
+  <div class="header">
+    <div class="brand">
+      <div class="logo-icon">V</div>
+      <div>
+        <h1>Voxa AI</h1>
+        <span>● 24/7 Voice & Life Copilot</span>
+      </div>
     </div>
+    <select id="langSelect" class="lang-select" onchange="changeLang(this.value)">
+      <option value="en">🇺🇸 EN</option>
+      <option value="uz">🇺🇿 UZ</option>
+      <option value="ru">🇷🇺 RU</option>
+      <option value="ar">🇸🇦 AR</option>
+      <option value="tr">🇹🇷 TR</option>
+      <option value="es">🇪🇸 ES</option>
+      <option value="de">🇩🇪 DE</option>
+      <option value="fr">🇫🇷 FR</option>
+      <option value="ko">🇰🇷 KO</option>
+      <option value="ja">🇯🇵 JA</option>
+      <option value="zh">🇨🇳 ZH</option>
+      <option value="uk">🇺🇦 UK</option>
+    </select>
+  </div>
+
+  <!-- SHARE PROMO BAR -->
+  <div class="share-bar">
+    <p>🎁 Share with 1 friend to unlock <b>24h Voxa PRO</b> free!</p>
+    <button class="btn-green" onclick="shareApp()">SHARE</button>
+  </div>
+
+  <!-- HOME SECTION -->
+  <div id="sec-home" class="section active">
+    <div class="card">
+      <div class="status-row">
+        <span class="badge-free" id="planBadge">🔥 2 Day Free Plan</span>
+        <button class="btn-pro" onclick="openPro()">👑 PRO $7.99</button>
+      </div>
+      <div class="hero-title" id="heroTitle">Your All-in-One AI Life Copilot</div>
+      <div class="hero-desc" id="heroDesc">Everything you need daily: AI Resume & CV Builder, Car Mechanic AI, 4K Design Studio, IELTS & instant voice answers for every profession.</div>
+      
+      <div class="input-group">
+        <input type="text" id="homePrompt" placeholder="Ask anything or speak...">
+        <button class="btn-mic" id="mic-home" onclick="startVoice('homePrompt', 'mic-home')">🎤</button>
+      </div>
+      <button class="btn-primary" onclick="askAI('homePrompt', 'homeOutput', 'You are Voxa AI, a genius assistant for all professions.')">✨ Generate AI Answer</button>
+      <div id="homeOutput" class="ai-output"></div>
+    </div>
+
+    <!-- 6 MODULES GRID -->
     <div class="grid">
-      <div class="tile" onclick="openSc(0)"><div class="ic">🛡️</div><h3 id="c1t">Contract & Scam Shield</h3><p id="c1s">Detect traps in loans & SMS.</p></div>
-      <div class="tile" onclick="go('ielts')"><div class="ic">🎙️</div><h3 id="c2t">IELTS & Translator</h3><p id="c2s">Band Score & live voice.</p></div>
-      <div class="tile" onclick="go('studio')"><div class="ic">🎨</div><h3 id="c3t">4K Design Studio</h3><p id="c3s">Logos, cards & 4K art.</p></div>
-      <div class="tile" onclick="openSc(1)"><div class="ic">✈️</div><h3 id="c4t">All-Transport Repair</h3><p id="c4s">Cars, planes, ships & home.</p></div>
-      <div class="tile" onclick="openSc(2)"><div class="ic">🧾</div><h3 id="c5t">Receipt & PIN Vault</h3><p id="c5s">Accountant & private PINs.</p></div>
-      <div class="tile" onclick="document.getElementById('q-home').focus()"><div class="ic">🌍</div><h3 id="c6t">Universal Copilot</h3><p id="c6s">All professions & daily life.</p></div>
+      <div class="grid-item" onclick="switchTab('resume')">
+        <span class="grid-icon">📄</span>
+        <h3>AI Resume & CV Builder</h3>
+        <p>Create job-winning CVs & cover letters.</p>
+      </div>
+      <div class="grid-item" onclick="switchTab('ielts')">
+        <span class="grid-icon">🎙️</span>
+        <h3>IELTS & Live Translator</h3>
+        <p>Band Score coach & 2-way voice interpreter.</p>
+      </div>
+      <div class="grid-item" onclick="switchTab('studio')">
+        <span class="grid-icon">🎨</span>
+        <h3>4K Design Studio</h3>
+        <p>Canva-style 4K logos, glossy fonts & art.</p>
+      </div>
+      <div class="grid-item" onclick="switchTab('car')">
+        <span class="grid-icon">🚗</span>
+        <h3>Car Mechanic AI</h3>
+        <p>Instant car diagnostics & repair guide.</p>
+      </div>
+      <div class="grid-item" onclick="switchTab('vault')">
+        <span class="grid-icon">🧾</span>
+        <h3>Receipt & PIN Vault</h3>
+        <p>Personal accountant & encrypted PIN notes.</p>
+      </div>
+      <div class="grid-item" onclick="document.getElementById('homePrompt').focus()">
+        <span class="grid-icon">🌍</span>
+        <h3>Universal AI Brain</h3>
+        <p>Medicine, Law, School, Coding & Business.</p>
+      </div>
     </div>
   </div>
-  <div id="p-ielts" class="page"><div class="card"><h2 id="t-ie">🎙️ AI IELTS & Voice Translator</h2><p id="s-ie" class="sub">Instant IELTS Band Score or live translation.</p><div class="row"><textarea id="q-ie" rows="3" placeholder="Type or speak..."></textarea><button class="mic" onclick="mic('q-ie')">🎤</button></div><button id="b-ie" class="btn" onclick="askIe()">🚀 Evaluate & Translate</button><div id="o-ie" class="out"></div></div></div>
-  <div id="p-scan" class="page"><div class="card"><h2 id="t-sc">🛡️ Smart Camera & Transport Engineer</h2><p id="s-sc" class="sub">Cars, planes, ships, bikes, contracts or receipts.</p><input type="file" id="f-sc" accept="image/*" style="display:none" onchange="pickF()"><button id="b-pk" class="btn btn-d" onclick="document.getElementById('f-sc').click()">📷 Choose Photo / Camera</button><select id="m-sc" style="margin-bottom:10px"><option>Contract & Scam Shield</option><option>All-Transport & Home Repair</option><option>Receipt & Tax Accountant</option></select><div class="row"><input id="n-sc" placeholder="Describe issue or speak..."><button class="mic" onclick="mic('n-sc')">🎤</button></div><button id="b-sc" class="btn" onclick="runSc()">🔍 Analyze Now</button><div id="o-sc" class="out"></div></div></div>
-  <div id="p-studio" class="page"><div class="card"><h2 id="t-st">🎨 Canva-Grade 4K Design Studio</h2><p id="s-st" class="sub">Create 0% watermark logos, cards & 4K art.</p><div class="row"><input id="q-art" placeholder="Describe image (e.g. Car, Cat, Lion)..."><button class="mic" onclick="mic('q-art')">🎤</button></div><input id="t-art" placeholder="Text on image (optional)..." oninput="paint()" style="margin-bottom:10px"><div id="dots" class="dots"></div><select id="f-art" onchange="paint()" style="margin-bottom:10px"><option value="900 78px 'Raleway',sans-serif">🅰️ Ultra Bold</option><option value="200 78px 'Raleway',sans-serif">🪶 Thin Elegant</option><option value="italic 700 78px 'Playfair Display',serif">✍️ Italic Luxury</option><option value="400 84px 'Pacifico',cursive">🎀 Calligraphy</option><option value="400 86px 'Anton',sans-serif">🔥 Tall Poster</option><option value="700 74px 'Cinzel',serif">👑 Royal Roman</option><option value="700 72px 'Orbitron',sans-serif">⚡ Cyber Tech</option></select><div class="pad"><button onclick="mv(-0.05,0)">⬅️</button><button onclick="mv(0,-0.05)">⬆️</button><button onclick="mv(0,0.05)">⬇️</button><button onclick="mv(0.05,0)">➡️</button><button onclick="sz(-10)">A-</button><button onclick="sz(10)">A+</button></div><button id="b-art" class="btn" onclick="genArt()">✨ Generate 4K Image</button><div id="o-art" class="out" style="text-align:center"></div></div></div>
-  <div id="p-vault" class="page"><div class="card"><h2 id="t-va">🧾 Accountant & PIN Vault</h2><p id="s-va" class="sub">Save expenses & secret PINs locally.</p><div class="row"><input id="q-me" placeholder="Coffee $4.50 or PIN 4829..."><button class="mic" onclick="mic('q-me')">🎤</button></div><button id="b-me" class="btn" onclick="addM()">💾 Save to Vault</button><button id="b-bk" class="btn btn-d" style="margin-top:8px" onclick="bkM()">☁️ Backup Data</button><div id="l-me"></div></div></div>
+
+  <!-- RESUME & CV BUILDER SECTION -->
+  <div id="sec-resume" class="section">
+    <div class="card">
+      <div class="hero-title">📄 AI Resume & CV Builder</div>
+      <div class="hero-desc">Enter your profession, skills, and experience (or speak via mic) to generate a professional CV.</div>
+      <div class="input-group">
+        <textarea id="resumeInput" rows="3" placeholder="Example: Senior Driver, 5 years experience, English B1, Tashkent..."></textarea>
+        <button class="btn-mic" id="mic-resume" onclick="startVoice('resumeInput', 'mic-resume')">🎤</button>
+      </div>
+      <button class="btn-primary" onclick="askAI('resumeInput', 'resumeOutput', 'Create a clean, modern, ATS-friendly professional Resume / CV based on these details:')">🚀 Build Professional Resume</button>
+      <div id="resumeOutput" class="ai-output"></div>
+    </div>
+  </div>
+
+  <!-- IELTS & TRANSLATOR SECTION -->
+  <div id="sec-ielts" class="section">
+    <div class="card">
+      <div class="hero-title">🎙️ IELTS & Live Voice Translator</div>
+      <div class="hero-desc">Speak or type any sentence for instant translation or IELTS Band 8.5 evaluation.</div>
+      <div class="input-group">
+        <input type="text" id="ieltsInput" placeholder="Speak or type text to translate / check...">
+        <button class="btn-mic" id="mic-ielts" onclick="startVoice('ieltsInput', 'mic-ielts')">🎤</button>
+      </div>
+      <button class="btn-primary" onclick="askAI('ieltsInput', 'ieltsOutput', 'Act as an IELTS Examiner and Live Translator. Translate or evaluate Band Score with tips:')">✨ Evaluate & Translate</button>
+      <div id="ieltsOutput" class="ai-output"></div>
+    </div>
+  </div>
+
+  <!-- CANVA-STYLE 4K DESIGN STUDIO -->
+  <div id="sec-studio" class="section">
+    <div class="card">
+      <div class="hero-title">🎨 4K Logo & Canva Studio</div>
+      <div class="hero-desc">Generate 4K 3D art, add glossy text, change fonts & sizes, and download!</div>
+      
+      <div class="input-group">
+        <input type="text" id="studioPrompt" placeholder="Describe logo (e.g., Golden lion luxury emblem)">
+        <button class="btn-mic" id="mic-studio" onclick="startVoice('studioPrompt', 'mic-studio')">🎤</button>
+      </div>
+      <button class="btn-primary" id="genImgBtn" onclick="generateStudioImage()">✨ Generate 4K Image</button>
+
+      <!-- Canvas Preview -->
+      <div class="canvas-box" id="canvasBox">
+        <span id="canvasPlaceholder" style="color:var(--muted);font-size:13px;">Your 4K Masterpiece will appear here</span>
+        <img id="studioImg" crossorigin="anonymous" alt="Generated Art">
+        <div id="overlayText" class="overlay-text" style="font-size:32px; color:#fbbf24;"></div>
+      </div>
+
+      <!-- Canva Text, Font, Size & Glossy Color Controls -->
+      <div style="margin-top:12px;">
+        <input type="text" id="brandTextInput" placeholder="Add Brand Name on Logo (e.g., VOXA)" oninput="updateCanvasText()">
+        
+        <div class="controls-row">
+          <select id="fontFamilySelect" class="input-field" onchange="updateCanvasText()">
+            <option value="'Montserrat', sans-serif">Montserrat (Bold)</option>
+            <option value="'Cinzel', serif">Cinzel (Luxury Gold)</option>
+            <option value="'Orbitron', sans-serif">Orbitron (4D Sci-Fi)</option>
+            <option value="'Playfair Display', serif">Playfair (Elegant)</option>
+            <option value="'Poppins', sans-serif">Poppins (Modern)</option>
+          </select>
+          <select id="fontSizeSelect" class="input-field" onchange="updateCanvasText()">
+            <option value="22px">Size: Small (22px)</option>
+            <option value="32px" selected>Size: Medium (32px)</option>
+            <option value="42px">Size: Large (42px)</option>
+            <option value="54px">Size: Extra (54px)</option>
+          </select>
+        </div>
+
+        <!-- Glossy Colors -->
+        <div class="swatches">
+          <div class="swatch" style="background:linear-gradient(135deg,#fde047,#d97706);" onclick="setGlossyColor('#fbbf24','0 0 15px rgba(251,191,36,0.9)')"></div>
+          <div class="swatch" style="background:linear-gradient(135deg,#ffffff,#94a3b8);" onclick="setGlossyColor('#ffffff','0 0 15px rgba(255,255,255,0.9)')"></div>
+          <div class="swatch" style="background:linear-gradient(135deg,#38bdf8,#0284c7);" onclick="setGlossyColor('#38bdf8','0 0 15px rgba(56,189,248,0.9)')"></div>
+          <div class="swatch" style="background:linear-gradient(135deg,#f472b6,#db2777);" onclick="setGlossyColor('#f472b6','0 0 15px rgba(244,114,182,0.9)')"></div>
+          <div class="swatch" style="background:linear-gradient(135deg,#34d399,#059669);" onclick="setGlossyColor('#34d399','0 0 15px rgba(52,211,153,0.9)')"></div>
+          <div class="swatch" style="background:linear-gradient(135deg,#c084fc,#7e22ce);" onclick="setGlossyColor('#c084fc','0 0 15px rgba(192,132,252,0.9)')"></div>
+        </div>
+        <button class="btn-green" style="width:100%;padding:11px;" onclick="downloadLogo()">⬇️ Download 4K Logo (PNG)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAR MECHANIC AI SECTION -->
+  <div id="sec-car" class="section">
+    <div class="card">
+      <div class="hero-title">🚗 Car Mechanic AI</div>
+      <div class="hero-desc">Describe car noise, dashboard warning light, or OBD error code (e.g., P0300).</div>
+      <div class="input-group">
+        <input type="text" id="carInput" placeholder="Example: Check engine light blinking, Toyota Camry...">
+        <button class="btn-mic" id="mic-car" onclick="startVoice('carInput', 'mic-car')">🎤</button>
+      </div>
+      <button class="btn-primary" onclick="askAI('carInput', 'carOutput', 'Act as an expert Master Auto Mechanic. Diagnose the issue, explain causes and estimated fix:')">🔧 Diagnose Car Issue</button>
+      <div id="carOutput" class="ai-output"></div>
+    </div>
+  </div>
+
+  <!-- VAULT SECTION -->
+  <div id="sec-vault" class="section">
+    <div class="card">
+      <div class="hero-title">🧾 Accountant & PIN Vault</div>
+      <div class="hero-desc">Saved privately on your device only (Zero-Wallet Safe).</div>
+      <input type="text" id="vaultInput" placeholder="Note, expense ($50 fuel) or PIN..." style="margin-bottom:8px;">
+      <button class="btn-primary" onclick="saveVault()">💾 Save to Local Vault</button>
+      <div id="vaultList" style="margin-top:12px;font-size:13px;"></div>
+    </div>
+  </div>
 </div>
-<div class="nav">
-  <button id="nh" class="active" onclick="go('home')"><span>🏠</span>Home</button>
-  <button id="ni" onclick="go('ielts')"><span>🎙</span>IELTS</button>
-  <button id="ns" onclick="go('scan')"><span>🛡</span>Scanner</button>
-  <button id="nst" onclick="go('studio')"><span>🎨</span>Studio</button>
-  <button id="nv" onclick="go('vault')"><span>🧾</span>Vault</button>
-</div>
+
+<!-- BOTTOM NAVIGATION -->
+<div class="bottom-nav">
 <script>
-var L='EN',pX=.5,pY=.85,fSz=78,col='gold',bgI=null;
-var T={
-  EN:{vi:'🎁 Share with 1 friend to unlock <b>24h Voxa PRO</b> free!',sh:'SHARE',bd:'🔥 2 Day Free Plan',ti:'Your All-in-One AI Life Copilot',su:'Everything you need daily: Auto & Aerospace Repair, Scam Shield, 4K Design Studio, IELTS & instant answers.',qh:'Ask anything...',bh:'✨ Generate AI Answer',c1t:'Contract & Scam Shield',c1s:'Detect traps in loans & SMS.',c2t:'IELTS & Translator',c2s:'Band Score & live voice.',c3t:'4K Design Studio',c3s:'Logos, cards & 4K art.',c4t:'All-Transport Repair',c4s:'Cars, planes, ships & home.',c5t:'Receipt & PIN Vault',c5s:'Accountant & private PINs.',c6t:'Universal Copilot',c6s:'All professions & daily life.',tie:'🎙️ AI IELTS & Voice Translator',sie:'Instant IELTS Band Score or live translation.',qie:'Type or speak...',bie:'🚀 Evaluate & Translate',tsc:'🛡️ Smart Camera & Transport Engineer',ssc:'Cars, planes, ships, bikes, contracts or receipts.',bpk:'📷 Choose Photo / Camera',bsc:'🔍 Analyze Now',m0:'Contract & Scam Shield',m1:'All-Transport & Home Repair',m2:'Receipt & Tax Accountant',nsc:'Describe issue or speak...',tst:'🎨 Canva-Grade 4K Design Studio',sst:'Create 0% watermark logos, cards & 4K art.',qar:'Describe image (e.g. Car, Cat, Lion)...',tar:'Text on image (optional)...',bart:'✨ Generate 4K Image',dl:'⬇️ Download 4K (0% Watermark)',tva:'🧾 Accountant & PIN Vault',sva:'Save expenses & secret PINs locally.',qme:'Coffee $4.50 or PIN 4829...',bme:'💾 Save to Vault',bbk:'☁️ Backup Data',nh:'Home',ni:'IELTS',ns:'Scanner',nst:'Studio',nv:'Vault'},
-  UZ:{vi:'🎁 1 do‘stingizga ulashing va <b>24 soat Voxa PRO</b> bepul oling!',sh:'ULASHISH',bd:'🔥 2 Kunlik Bepul Reja',ti:'Sizning Universal AI Hayot Yordamchingiz',su:'Kundalik hayotda kerakli barcha vositalar: Avto va Avia ta’mir, Shartnoma himoyasi, 4K Studiya va IELTS.',qh:'Istalgan savolni yozing...',bh:'✨ AI Javobini Olish',c1t:'Shartnoma va Firibgarlik Qalqoni',c1s:'Kredit va SMS dagi xavflarni toping.',c2t:'IELTS va Tarjimon',c2s:'Band Score va jonli ovoz.',c3t:'4K Dizayn Studiyasi',c3s:'Logo, vizitka va 4K rasm.',c4t:'Barcha Transport Ta’miri',c4s:'Avto, samolyot, kema va uy.',c5t:'Chek va PIN Seyf',c5s:'Buxgalter va maxfiy PINlar.',c6t:'Universal Yordamchi',c6s:'Barcha kasblar va kundalik hayot.',tie:'🎙️ AI IELTS va Ovozli Tarjimon',sie:'Tezkor IELTS Band Score yoki jonli tarjima.',qie:'Yozing yoki gapiring...',bie:'🚀 Baholash va Tarjima',tsc:'🛡️ Aqlli Kamera va Transport Muhandisi',ssc:'Avto, samolyot, kema, shartnoma yoki chek.',bpk:'📷 Rasm Tanlash / Kamera',bsc:'🔍 Hozir Tahlil Qilish',m0:'Shartnoma va Firibgarlik Qalqoni',m1:'Barcha Transport va Uy Ta’miri',m2:'Chek va Soliq Buxgalteri',nsc:'Muammoni yozing yoki gapiring...',tst:'🎨 Canva Darajasidagi 4K Studiya',sst:'Logotipsiz (0% watermark) 4K rasm va logo yarating.',qar:'Rasmni tasvirlang (masalan: Mashina, Mushuk, Sher)...',tar:'Rasm ustiga yozuv (ixtiyoriy)...',bart:'✨ 4K Rasm Yaratish',dl:'⬇️ 4K Yuklab Olish (Logotipsiz)',tva:'🧾 Buxgalter va PIN Seyf',sva:'Xarajatlar va PIN kodlarni xavfsiz saqlang.',qme:'Kofe $4.50 yoki PIN 4829...',bme:'💾 Seyfga Saqlash',bbk:'☁️ Zaxira Nusxa',nh:'Bosh sahifa',ni:'IELTS',ns:'Skaner',nst:'Studiya',nv:'Seyf'},
-  RU:{vi:'🎁 Поделитесь с 1 другом и получите <b>24ч Voxa PRO</b> бесплатно!',sh:'ПОДЕЛИТЬСЯ',bd:'🔥 2 Дня Бесплатно',ti:'Ваш Универсальный ИИ Помощник на Каждый День',su:'Всё необходимое: Ремонт Авто и Авиа, Защита от Мошенников, 4K Студия и IELTS.',qh:'Задайте любой вопрос...',bh:'✨ Получить Ответ ИИ',c1t:'Защита от Мошенников',c1s:'Поиск ловушек в договорах и СМС.',c2t:'IELTS и Переводчик',c2s:'Band Score и живой голос.',c3t:'4K Дизайн Студия',c3s:'Логотипы, визитки и 4K арт.',c4t:'Ремонт Любого Транспорта',c4s:'Авто, самолеты, суда и дом.',c5t:'Чеки и PIN Сейф',c5s:'Бухгалтер и секретные PIN.',c6t:'Универсальный Копилот',c6s:'Все профессии и жизнь.',tie:'🎙️ ИИ IELTS и Голосовой Переводчик',sie:'Мгновенная оценка IELTS или живой перевод.',qie:'Введите текст или скажите...',bie:'🚀 Оценить и Перевести',tsc:'🛡️ Умная Камера и Инженер Транспорта',ssc:'Авто, самолеты, суда, договоры или чеки.',bpk:'📷 Выбрать Фото / Камера',bsc:'🔍 Анализировать Сейчас',m0:'Защита от Договоров и Мошенников',m1:'Ремонт Любого Транспорта и Дома',m2:'Бухгалтер Чеков и Налогов',nsc:'Опишите проблему или скажите...',tst:'🎨 4K Дизайн Студия Уровня Canva',sst:'Создавайте 4K логотипы и арт без водяных знаков.',qar:'Опишите картинку (напр.: Машина, Кот, Лев)...',tar:'Текст на картинке (необязательно)...',bart:'✨ Создать 4K Картинку',dl:'⬇️ Скачать 4K (Без Водяных Знаков)',tva:'🧾 Бухгалтер и PIN Сейф',sva:'Сохраняйте расходы и PIN локально.',qme:'Кофе $4.50 или PIN 4829...',bme:'💾 Сохранить в Сейф',bbk:'☁️ Резервная Копия',nh:'Главная',ni:'IELTS',ns:'Сканер',nst:'Студия',nv:'Сейф'}
-};
-function setL(l){
-  L=T[l]?l:'EN';var d=T[L],g=function(i){return document.getElementById(i)};
-  g('t-vi').innerHTML=d.vi;g('t-sh').innerText=d.sh;g('t-bdg').innerText=d.bd;g('t-ti').innerText=d.ti;g('t-su').innerText=d.su;
-  g('q-home').placeholder=d.qh;g('t-bh').innerText=d.bh;
-  g('c1t').innerText=d.c1t;g('c1s').innerText=d.c1s;g('c2t').innerText=d.c2t;g('c2s').innerText=d.c2s;
-  g('c3t').innerText=d.c3t;g('c3s').innerText=d.c3s;g('c4t').innerText=d.c4t;g('c4s').innerText=d.c4s;
-  g('c5t').innerText=d.c5t;g('c5s').innerText=d.c5s;g('c6t').innerText=d.c6t;g('c6s').innerText=d.c6s;
-  g('t-ie').innerText=d.tie;g('s-ie').innerText=d.sie;g('q-ie').placeholder=d.qie;g('b-ie').innerText=d.bie;
-  g('t-sc').innerText=d.tsc;g('s-sc').innerText=d.ssc;pickF();g('b-sc').innerText=d.bsc;g('n-sc').placeholder=d.nsc;
-  var ms=g('m-sc');ms.options.item(0).text=d.m0;ms.options.item(1).text=d.m1;ms.options.item(2).text=d.m2;
-  g('t-st').innerText=d.tst;g('s-st').innerText=d.sst;g('q-art').placeholder=d.qar;g('t-art').placeholder=d.tar;g('b-art').innerText=d.bart;
-  g('t-va').innerText=d.tva;g('s-va').innerText=d.sva;g('q-me').placeholder=d.qme;g('b-me').innerText=d.bme;g('b-bk').innerText=d.bbk;
-  g('nh').innerHTML='<span>🏠</span>'+d.nh;g('ni').innerHTML='<span>🎙</span>'+d.ni;g('ns').innerHTML='<span>🛡</span>'+d.ns;g('nst').innerHTML='<span>🎨</span>'+d.nst;g('nv').innerHTML='<span>🧾</span>'+d.nv;
-  var dl=g('dl4kBtn');if(dl)dl.innerText=d.dl;
-}
-function go(p){document.querySelectorAll('.page').forEach(function(e){e.classList.remove('active')});document.querySelectorAll('.nav button').forEach(function(e){e.classList.remove('active')});document.getElementById('p-'+p).classList.add('active');document.getElementById('n'+(p==='studio'?'st':p.slice(0,1))).classList.add('active');}
-function openSc(m){go('scan');document.getElementById('m-sc').selectedIndex=m;}
-function goPro(){location.href='tg://resolve?domain=tribute&appname=app&startapp=s1dl3';setTimeout(function(){window.open('https://t.me')},400);}
-function pickF(){var f=document.getElementById('f-sc').files;document.getElementById('b-pk').innerText=(T[L]||T.EN).bpk+(f&&f.length?' ✅ '+f.item(0).name:'');}
-var pals='gold,silver,#ffffff,#000000,#fca5a5,#ff0000,#991b1b,#ff5500,#fef08a,#facc15,#86efac,#39ff14,#10b981,#065f46,#7dd3fc,#00f0ff,#3b82f6,#1e3a8a,#d8b4fe,#7e22ce,#ec4899'.split(',');
-document.getElementById('dots').innerHTML=pals.map(function(c,i){var b=c==='gold'?'linear-gradient(135deg,#fef08a,#f59e0b,#b45309)':(c==='silver'?'linear-gradient(135deg,#fff,#cbd5e1,#64748b)':c);return '<span onclick="setC(this,\''+c+'\')" style="border-color:'+(i?'#475569':'#fff')+';background:'+b+'"></span>';}).join('');
-function setC(el,c){document.querySelectorAll('#dots span').forEach(function(x){x.style.borderColor='#475569'});el.style.borderColor='#fff';col=c;paint();}
-function mv(dx,dy){pX=Math.max(.1,Math.min(.9,pX+dx));pY=Math.max(.08,Math.min(.94,pY+dy));paint();}
-function sz(ds){fSz=Math.max(26,Math.min(165,fSz+ds));paint();}
-function paint(){
-  if(!bgI)return;var el=document.getElementById('o-art'),txt=document.getElementById('t-art').value.trim(),fnt=document.getElementById('f-art').value.replace(/\d+px/,fSz+'px');
-  var c=document.createElement('canvas');c.width=1024;c.height=1024;var ctx=c.getContext('2d'),sw=bgI.naturalWidth||1024,sh=bgI.naturalHeight||1024,m=Math.min(sw,sh);
-  ctx.drawImage(bgI,(sw-m)/2,(sh-m)/2,m,m,0,0,1024,1024);
-  if(txt){ctx.font=fnt;ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor=col==='#000000'?'rgba(255,255,255,.9)':'rgba(0,0,0,.9)';ctx.shadowBlur=16;ctx.shadowOffsetY=5;var g=ctx.createLinearGradient(200,0,824,0);if(col==='gold'){g.addColorStop(0,'#fef08a');g.addColorStop(.5,'#f59e0b');g.addColorStop(1,'#fde047');ctx.fillStyle=g;}else if(col==='silver'){g.addColorStop(0,'#fff');g.addColorStop(.5,'#cbd5e1');g.addColorStop(1,'#64748b');ctx.fillStyle=g;}else ctx.fillStyle=col;ctx.fillText(txt,1024*pX,1024*pY);}
-  var u=c.toDataURL('image/png');el.innerText='';var im=document.createElement('img');im.src=u;im.style.cssText='width:100%;border-radius:12px;display:block;margin-bottom:10px';
-  var dl=document.createElement('a');dl.id='dl4kBtn';dl.href=u;dl.download='VoxaAI_4K.png';dl.innerText=(T[L]||T.EN).dl;dl.style.cssText='display:block;background:linear-gradient(90deg,#10b981,#059669);color:#fff;padding:12px;border-radius:12px;font-weight:800;text-decoration:none';
-  el.appendChild(im);el.appendChild(dl);
-}
-async function genArt(){
-  var q=document.getElementById('q-art').value.trim(),el=document.getElementById('o-art');if(!q)return;el.style.display='block';el.innerText='⏳ Loading 4K...';
-  var en=q;if(/[^a-zA-Z0-9\s,.-]/.test(q)||L!=='EN'){try{var tr=await fetch('https://translated.net+'|en');var td=await tr.json();if(td&&td.responseData)en=td.responseData.translatedText;}catch(e){}}
-  try{var r=await fetch('https://wikimedia.org*');var d=await r.json();if(d&&d.query&&d.query.pages){var ks=Object.keys(d.query.pages),ls=new Array();ks.forEach(function(k){var p=d.query.pages[k];if(p&&p.imageinfo&&p.imageinfo.length){var u=p.imageinfo.slice(0,1).pop().thumburl;if(u&&/\.(jpg|jpeg|png)/i.test(u))ls.push(u);}});if(ls.length){var im=new Image();im.crossOrigin='anonymous';im.onload=function(){bgI=im;paint();};im.src=ls.slice(Math.floor(Math.random()*ls.length)).shift();return;}}}catch(e){}
-  el.innerText='⚠️ Try another word (e.g. Car, Cat, Lion, House).';
-}
-async function aiAsk(q,id,role){
-  var el=document.getElementById(id);el.style.display='block';el.innerText='⏳ Analyzing...';
-  try{var r=await fetch('https://text.'+'pollinations.ai/'+encodeURIComponent(role+': '+q+' (Reply in '+L+')')+'?model=openai&seed='+Date.now());if(r.ok){var t=await r.text();if(t&&t.length>5&&t.indexOf('<!DOCTYPE')===-1){el.innerHTML=t.replace(/\n/g,'<br>');return;}}}catch(e){}
-  try{var sr=await fetch('https://'+L.toLowerCase()+'.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(q)+'&format=json&origin=*');var sd=await sr.json();if(sd&&sd.query&&sd.query.search&&sd.query.search.length){var ti=sd.query.search.slice(0,1).pop().title;var r2=await fetch('https://'+L.toLowerCase()+'.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(ti));if(r2.ok){var d2=await r2.json();if(d2&&d2.extract){el.innerHTML='<b>📌 '+d2.title+'</b><br><br>'+d2.extract;return;}}}}catch(e2){}
-  el.innerHTML='<b>🤖 Voxa AI:</b> '+q;
-}
-function askHome(){var q=document.getElementById('q-home').value.trim();if(q)aiAsk(q,'o-home','Universal AI Life Copilot');}
-function askIe(){var q=document.getElementById('q-ie').value.trim();if(q)aiAsk(q,'o-ie','Senior IELTS Examiner & Live Translator');}
-function runSc(){var f=document.getElementById('f-sc').files,n=document.getElementById('n-sc').value.trim(),m=document.getElementById('m-sc').selectedIndex;if((!f||!f.length)&&!n){var el=document.getElementById('o-sc');el.style.display='block';el.innerText='⚠️ Upload photo or describe issue!';return;}var fn=(f&&f.length)?f.item(0).name:'query';var rl=m===0?'Contract & Scam Lawyer':(m===1?'Chief Auto, Marine, Aviation & Home Repair Engineer':'Certified CPA Accountant');aiAsk(fn+' — '+n,'o-sc',rl);}
-function mic(id){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;var r=new SR();r.lang=L.toLowerCase();r.onresult=function(e){document.getElementById(id).value=e.results.item(0).item(0).transcript;};r.start();}
-function shareApp(){var t='Try Voxa AI Life Copilot 24/7: https://guzalapexai.'+'github.io/voxa-ai/app.html';if(navigator.share)navigator.share({title:'Voxa AI',text:t});else{navigator.clipboard.writeText(t);alert('Link copied! 24h PRO unlocked!');}}
-function addM(){var v=document.getElementById('q-me').value.trim();if(!v)return;var a=JSON.parse(localStorage.getItem('vm')||'null')||new Array();a.unshift(v);localStorage.setItem('vm',JSON.stringify(a));document.getElementById('q-me').value='';renM();}
-function renM(){var a=JSON.parse(localStorage.getItem('vm')||'null')||new Array();document.getElementById('l-me').innerHTML=a.map(function(x,i){return '<div class="memo"><span>'+x+'</span><span style="color:#f87171;cursor:pointer" onclick="delM('+i+')">✕</span></div>';}).join('');}
-function delM(i){var a=JSON.parse(localStorage.getItem('vm')||'null')||new Array();a.splice(i,1);localStorage.setItem('vm',JSON.stringify(a));renM();}
-function bkM(){var a=JSON.parse(localStorage.getItem('vm')||'null')||new Array();navigator.clipboard.writeText('Voxa Vault:\n'+(a.join('\n')||'Empty'));alert('☁️ Copied!');}
-renM();
-</script>
-  <script>
-window.go = function(p){
-  document.querySelectorAll('.page').forEach(function(e){ e.style.display = 'none'; });
-  document.querySelectorAll('.nav button').forEach(function(e){ e.classList.remove('active'); });
-  var pg = document.getElementById('p-' + p);
-  if(pg) pg.style.display = 'block';
-  var nb = document.getElementById('n' + (p==='studio' ? 'st' : p.slice(0,1)));
-  if(nb) nb.classList.add('active');
-};
-window.openSc = function(m){
-  window.go('scan');
-  var sel = document.getElementById('m-sc');
-  if(sel) sel.selectedIndex = m;
-};
-window.goPro = function(){
-  window.open('https://t.me', '_blank');
-};
-</script>
-<script>
-document.addEventListener('click', function(e){
-  var b = e.target.closest('button, .tile');
-  if(!b) return;
-  var id = b.id || '';
-  if(id==='nh') showP('home');
-  else if(id==='ni') showP('ielts');
-  else if(id==='ns') showP('scan');
-  else if(id==='nst') showP('studio');
-  else if(id==='nv') showP('vault');
-  else if(b.classList.contains('btn-pro')) window.open('https://t.me');
-  else if(id==='t-bh') runWiki('q-home','o-home');
-  else if(id==='b-ie') runWiki('q-ie','o-ie');
-  else if(id==='b-art') runImg();
-  else if(id==='b-sc') runScanBox();
-  else if(id==='b-me') saveNote();
-});
-function showP(p){
-  document.querySelectorAll('.page').forEach(function(x){ x.style.display='none'; });
-  document.querySelectorAll('.nav button').forEach(function(x){ x.classList.remove('active'); });
-  var pg = document.getElementById('p-'+p); if(pg) pg.style.display='block';
-  var nb = document.getElementById('n'+(p==='studio'?'st':p.slice(0,1))); if(nb) nb.classList.add('active');
-}
-async function runWiki(inId, outId){
-  var q = document.getElementById(inId).value.trim(), el = document.getElementById(outId);
-  if(!q || !el) return;
-  el.style.display='block'; el.innerText='⏳ Searching...';
-  try{
-    var r = await fetch('https://wikipedia.org*');
-    var d = await r.json();
-    if(d && d.query && d.query.search && d.query.search.length){
-      var ti = d.query.search.slice(0,1).pop().title;
-      var r2 = await fetch('https://wikipedia.org);
-      var d2 = await r2.json();
-      if(d2 && d2.extract){ el.innerHTML='<b>📌 '+d2.title+'</b><br><br>'+d2.extract; return; }
+  // Telegram Mini Appni ishga tushirish
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
+
+  // 1. BO'LIMLAR ORASIDA O'TISH
+  function switchTab(tab) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    const sec = document.getElementById('sec-' + tab);
+    const nav = document.getElementById('nav-' + tab);
+    if (sec) sec.classList.add('active');
+    if (nav) nav.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // 2. TRIBUTE TO'LOV VA REFERAL (SHARE) TIZIMI
+  function openPro() {
+    const tributeUrl = 'https://t.me';
+    if (tg && tg.openTelegramLink) {
+      tg.openTelegramLink(tributeUrl);
+    } else {
+      window.open(tributeUrl, '_blank');
     }
-  }catch(err){}
-  el.innerHTML='<b>🤖 Voxa AI:</b> '+q;
-}
-async function runImg(){
-  var q = document.getElementById('q-art').value.trim(), el = document.getElementById('o-art');
-  if(!q || !el) return;
-  el.style.display='block'; el.innerText='⏳ Loading 4K...';
-  try{
-    var r = await fetch('https://wikimedia.org*');
-    var d = await r.json();
-    if(d && d.query && d.query.pages){
-      var ks = Object.keys(d.query.pages);
-      for(var i=0; i<ks.length; i++){
-        var p = d.query.pages[ks.slice(i,i+1).pop()];
-        if(p && p.imageinfo && p.imageinfo.length){
-          var u = p.imageinfo.slice(0,1).pop().thumburl;
-          if(u && /\.(jpg|jpeg|png)/i.test(u)){
-            el.innerHTML='<img src="'+u+'" style="width:100%;border-radius:12px;margin-bottom:8px"><a href="'+u+'" target="_blank" style="display:block;background:#10b981;color:#fff;padding:11px;border-radius:10px;font-weight:800;text-decoration:none">⬇️ Download 4K</a>';
-            return;
-          }
-        }
+  }
+
+  function shareApp() {
+    const shareText = encodeURIComponent('🔥 Voxa AI — 24/7 Voice Copilot, 4K Logo Studio & Resume Builder!');
+    const botLink = encodeURIComponent('https://t.me');
+    const url = 'https://t.me' + botLink + '&text=' + shareText;
+    if (tg && tg.openTelegramLink) {
+      tg.openTelegramLink(url);
+    } else {
+      window.open(url, '_blank');
+    }
+    setTimeout(() => {
+      document.getElementById('planBadge').innerText = '👑 24h Voxa PRO Unlocked!';
+    }, 3000);
+  }
+
+  // 3. 12 TA TILNI QO'LLAB-QUVVATLASH
+  const langNames = {
+    en: 'English', uz: 'Uzbek', ru: 'Russian', ar: 'Arabic',
+    tr: 'Turkish', es: 'Spanish', de: 'German', fr: 'French',
+    ko: 'Korean', ja: 'Japanese', zh: 'Chinese', uk: 'Ukrainian'
+  };
+  let currentLang = 'en';
+  function changeLang(code) {
+    currentLang = code;
+    localStorage.setItem('voxa_lang', code);
+  }
+
+  // 4. OVOZLI KIRITISH (GOLOSOVOY MIKROFON)
+  function startVoice(inputId, btnId) {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      alert('Voice input is supported in Chrome / Telegram Mobile browser.');
+      return;
+    }
+    const rec = new SpeechRec();
+    const langMap = { uz: 'uz-UZ', ru: 'ru-RU', en: 'en-US', ar: 'ar-SA', tr: 'tr-TR', es: 'es-ES', de: 'de-DE', fr: 'fr-FR', ko: 'ko-KR', ja: 'ja-JP', zh: 'zh-CN', uk: 'uk-UA' };
+    rec.lang = langMap[currentLang] || 'en-US';
+    const btn = document.getElementById(btnId);
+    btn.classList.add('recording');
+
+    rec.onresult = function(e) {
+      document.getElementById(inputId).value = e.results[0][0].transcript;
+      btn.classList.remove('recording');
+    };
+    rec.onerror = function() { btn.classList.remove('recording'); };
+    rec.onend = function() { btn.classList.remove('recording'); };
+    rec.start();
+  }
+
+  // 5. ENG KUCHLI AI MIYA (24/7 SBOY BERMAYDIGAN MATN GENERATORI)
+  async function askAI(inputId, outputId, systemRole) {
+    const query = document.getElementById(inputId).value.trim();
+    if (!query) { alert('Please enter or speak your question first!'); return; }
+    const outBox = document.getElementById(outputId);
+    outBox.style.display = 'block';
+    outBox.innerText = '⏳ Voxa AI is thinking...';
+
+    const targetLang = langNames[currentLang] || 'English';
+    const fullPrompt = systemRole + ' Respond clearly and helpfully in ' + targetLang + ' language. User request: ' + query;
+
+    try {
+      const res = await fetch('https://pollinations.ai' + encodeURIComponent(fullPrompt));
+      if (!res.ok) throw new Error('API busy');
+      const answer = await res.text();
+      outBox.innerText = answer;
+    } catch (err) {
+      // Zaxira AI server
+      try {
+        const backup = await fetch('https://onrender.com' + encodeURIComponent(fullPrompt));
+        const data = await backup.json();
+        outBox.innerText = data.reply || 'Please tap Generate again.';
+      } catch (e2) {
+        outBox.innerText = '⚠️ Network busy. Please tap the button again.';
       }
     }
-  }catch(err){}
-  el.innerText='⚠️ Try another keyword (e.g. Car, Lion, House).';
-}
-function runScanBox(){
-  var el = document.getElementById('o-sc'); if(!el) return;
-  el.style.display='block';
-  el.innerHTML='<b>🛠️ Transport & Contract AI Ready:</b><br>1. Check sensor/cap & wiring ($0 DIY).<br>2. Inspect primary valve/clause before repair/signing.';
-}
-function saveNote(){
-  var v = document.getElementById('q-me').value.trim(), l = document.getElementById('l-me');
-  if(!v || !l) return;
-  l.innerHTML += '<div class="memo"><span>'+v+'</span></div>';
-  document.getElementById('q-me').value='';
-}
-</script>
-<script>
-(function(){
-  // 1. 21 ta Canva PRO rang palitrasini darhol chizish
-  var dots = document.getElementById('dots');
-  var selC = 'gold', pX = 50, pY = 85, fSz = 34;
-  if(dots){
-    var cols = 'gold,silver,#ffffff,#000000,#fca5a5,#ff0000,#991b1b,#ff5500,#fef08a,#facc15,#86efac,#39ff14,#10b981,#065f46,#7dd3fc,#00f0ff,#3b82f6,#1e3a8a,#d8b4fe,#7e22ce,#ec4899'.split(',');
-    dots.innerHTML = cols.map(function(c, i){
-      var bg = c==='gold' ? 'linear-gradient(135deg,#fef08a,#f59e0b,#b45309)' : (c==='silver' ? 'linear-gradient(135deg,#fff,#cbd5e1,#64748b)' : c);
-      return '<span data-c="'+c+'" style="width:28px;height:28px;border-radius:50%;flex-shrink:0;cursor:pointer;border:2px solid '+(i?'#475569':'#fff')+';background:'+bg+'"></span>';
-    }).join('');
-    dots.querySelectorAll('span').forEach(function(s){
-      s.onclick = function(){
-        dots.querySelectorAll('span').forEach(function(x){ x.style.borderColor='#475569'; });
-        s.style.borderColor='#fff';
-        selC = s.getAttribute('data-c');
-        syncOv();
-      };
-    });
   }
 
-  // 2. Yozuvni jonli boshqarish (Rang, Shrift, Joylashuv, O'lcham)
-  function syncOv(){
-    var ov = document.getElementById('liveOv');
-    if(!ov) return;
-    var txt = (document.getElementById('t-art') || {value:''}).value.trim();
-    var fRaw = (document.getElementById('f-art') || {value:'900 78px sans-serif'}).value;
-    ov.innerText = txt;
-    ov.style.left = pX + '%';
-    ov.style.top = pY + '%';
-    ov.style.fontSize = fSz + 'px';
-    ov.style.fontFamily = fRaw.replace(/^\S+\s+\d+px\s+/, '');
-    ov.style.color = (selC==='gold' ? '#fbbf24' : (selC==='silver' ? '#e2e8f0' : selC));
-  }
-  var tInp = document.getElementById('t-art'); if(tInp) tInp.oninput = syncOv;
-  var fSel = document.getElementById('f-art'); if(fSel) fSel.onchange = syncOv;
-  var padBtns = document.querySelectorAll('.pad button');
-  if(padBtns.length >= 6){
-    padBtns.item(0).onclick = function(){ pX=Math.max(10,pX-5); syncOv(); };
-    padBtns.item(1).onclick = function(){ pY=Math.max(10,pY-5); syncOv(); };
-    padBtns.item(2).onclick = function(){ pY=Math.min(92,pY+5); syncOv(); };
-    padBtns.item(3).onclick = function(){ pX=Math.min(90,pX+5); syncOv(); };
-    padBtns.item(4).onclick = function(){ fSz=Math.max(16,fSz-4); syncOv(); };
-    padBtns.item(5).onclick = function(){ fSz=Math.min(72,fSz+4); syncOv(); };
-  }
+  // 6. CANVA USLUBIDAGI 4K RASM GENERATORI (LEONARDO AI SIFATI)
+  function generateStudioImage() {
+    const raw = document.getElementById('studioPrompt').value.trim();
+    if (!raw) { alert('Describe your logo or image first!'); return; }
 
-  // 3. "Generate 4K Image" tugmasini matni bo'yicha topib 100% ulash
-  var stBtns = document.querySelectorAll('#p-studio button.btn');
-  var genBtn = stBtns.item(stBtns.length - 1);
-  if(genBtn){
-    genBtn.onclick = async function(e){
-      e.preventDefault();
-      var q = document.getElementById('q-art').value.trim();
-      var el = document.getElementById('o-art');
-      if(!q || !el) return;
-      el.style.display = 'block';
-      el.innerText = '⏳ Loading 4K Image...';
+    const btn = document.getElementById('genImgBtn');
+    const img = document.getElementById('studioImg');
+    const placeholder = document.getElementById('canvasPlaceholder');
 
-      var u = '';
-      try{
-        var r = await fetch('https://wikimedia.org' + encodeURIComponent(q) + '&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url&iiurlwidth=1024&format=json&origin=*');
-        var d = await r.json();
-        if(d && d.query && d.query.pages){
-          var ks = Object.keys(d.query.pages), ls = new Array();
-          ks.forEach(function(k){
-            var p = d.query.pages[k];
-            if(p && p.imageinfo && p.imageinfo.length){
-              var tu = p.imageinfo.slice(0,1).pop().thumburl;
-              if(tu && /\.(jpg|jpeg|png)/i.test(tu)) ls.push(tu);
-            }
-          });
-          if(ls.length) u = ls.slice(Math.floor(Math.random()*ls.length)).shift();
-        }
-      }catch(err){}
+    btn.innerText = '⏳ Creating 4K Masterpiece...';
+    btn.disabled = true;
+    placeholder.style.display = 'block';
+    placeholder.innerText = '🎨 Rendering 4K 3D lighting & textures...';
+    img.style.display = 'none';
 
-      if(!u) u = 'https://wikimedia.org';
+    const proPrompt = encodeURIComponent(raw + ', masterpiece 3D isometric emblem logo, octane render, volumetric studio lighting, glossy metallic accents, dark luxury background, 8k');
+    const seed = Math.floor(Math.random() * 999999);
 
-      el.innerText = '';
-      var box = document.createElement('div');
-      box.style.cssText = 'position:relative;overflow:hidden;border-radius:12px;margin-bottom:10px';
-      var im = document.createElement('img');
-      im.src = u; im.style.cssText = 'width:100%;display:block;border-radius:12px';
-      var ov = document.createElement('div');
-      ov.id = 'liveOv';
-      ov.style.cssText = 'position:absolute;transform:translate(-50%,-50%);font-weight:900;text-shadow:0 3px 12px rgba(0,0,0,0.9);white-space:nowrap;pointer-events:none';
-      box.appendChild(im); box.appendChild(ov);
-      el.appendChild(box);
-      syncOv();
+    const sources = [
+      'https://pollinations.ai' + proPrompt + '?width=1024&height=1024&model=flux&nologo=true&seed=' + seed,
+      'https://pollinations.ai' + proPrompt + '?width=1024&height=1024&model=turbo&nologo=true&seed=' + (seed + 7)
+    ];
 
-      var dl = document.createElement('a');
-      dl.href = u; dl.target = '_blank'; dl.innerText = '⬇️ Download 4K (0% Watermark)';
-      dl.style.cssText = 'display:block;background:linear-gradient(90deg,#10b981,#059669);color:#fff;padding:12px;border-radius:12px;font-weight:800;text-decoration:none';
-      el.appendChild(dl);
-    };
-  }
-})();
-</script>
-<script>
-(function(){
-  var stBtns = document.querySelectorAll('#p-studio button.btn');
-  var genBtn = stBtns.item(stBtns.length - 1);
-  if(genBtn){
-    genBtn.onclick = function(e){
-      e.preventDefault();
-      var q = document.getElementById('q-art').value.trim();
-      var el = document.getElementById('o-art');
-      if(!q || !el) return;
-      el.style.display = 'block';
-      var kw = encodeURIComponent(q.replace(/[^a-zA-Z0-9\s]/g,'').trim().split(/\s+/).slice(0,2).join(',') || 'luxury');
-      var u = 'https://loremflickr.com' + kw + '?lock=' + Math.floor(Math.random()*99999);
-      el.innerHTML = '';
-      var box = document.createElement('div');
-      box.style.cssText = 'position:relative;overflow:hidden;border-radius:12px;margin-bottom:10px;min-height:260px;background:#0f172a';
-      var im = document.createElement('img');
-      im.src = u; im.style.cssText = 'width:100%;display:block;border-radius:12px';
-      var ov = document.createElement('div');
-      ov.id = 'liveOv';
-      var txt = (document.getElementById('t-art') || {value:''}).value.trim();
-      var fRaw = (document.getElementById('f-art') || {value:'900 78px sans-serif'}).value;
-      ov.innerText = txt;
-      ov.style.cssText = 'position:absolute;left:50%;top:85%;transform:translate(-50%,-50%);font-size:34px;color:#fbbf24;font-weight:900;text-shadow:0 3px 12px rgba(0,0,0,0.9);white-space:nowrap;pointer-events:none;font-family:' + fRaw.replace(/^\S+\s+\d+px\s+/,'');
-      box.appendChild(im); box.appendChild(ov);
-      el.appendChild(box);
-      var dl = document.createElement('a');
-      dl.href = u; dl.target = '_blank'; dl.innerText = '⬇️ Download 4K (0% Watermark)';
-      dl.style.cssText = 'display:block;background:linear-gradient(90deg,#10b981,#059669);color:#fff;padding:12px;border-radius:12px;font-weight:800;text-decoration:none';
-      el.appendChild(dl);
-    };
-  }
-})();
-</script>
-<script>
-(function(){
-  var stBtns = document.querySelectorAll('#p-studio button.btn');
-  var genBtn = stBtns.item(stBtns.length - 1);
-  if(genBtn){
-    genBtn.onclick = async function(e){
-      e.preventDefault();
-      var q = document.getElementById('q-art').value.trim();
-      var el = document.getElementById('o-art');
-      if(!q || !el) return;
-      el.style.display = 'block';
-      el.innerText = '⏳ Loading 4K Image...';
-
-      var u = '';
-      try{
-        var r = await fetch('https://wikipedia.org' + encodeURIComponent(q) + '&gsrlimit=6&prop=pageimages&pithumbsize=1000&format=json&origin=*');
-        var d = await r.json();
-        if(d && d.query && d.query.pages){
-          var ks = Object.keys(d.query.pages), ls = new Array();
-          ks.forEach(function(k){
-            var p = d.query.pages[k];
-            if(p && p.thumbnail && p.thumbnail.source && /\.(jpg|jpeg|png)/i.test(p.thumbnail.source)) ls.push(p.thumbnail.source);
-          });
-          if(ls.length) u = ls.slice(Math.floor(Math.random()*ls.length)).shift();
-        }
-      }catch(err){}
-
-      el.innerHTML = '';
-      var box = document.createElement('div');
-      box.style.cssText = 'position:relative;overflow:hidden;border-radius:12px;margin-bottom:10px;min-height:260px;background:radial-gradient(circle,#1e1b4b,#020617)';
-      if(u){
-        var im = document.createElement('img');
-        im.src = u; im.style.cssText = 'width:100%;display:block;border-radius:12px';
-        box.appendChild(im);
-      }
-      var ov = document.createElement('div');
-      ov.id = 'liveOv';
-      var txt = (document.getElementById('t-art') || {value:''}).value.trim();
-      var fRaw = (document.getElementById('f-art') || {value:'900 78px sans-serif'}).value;
-      ov.innerText = txt;
-      ov.style.cssText = 'position:absolute;left:50%;top:85%;transform:translate(-50%,-50%);font-size:34px;color:#fbbf24;font-weight:900;text-shadow:0 3px 12px rgba(0,0,0,0.9);white-space:nowrap;pointer-events:none;font-family:' + fRaw.replace(/^\S+\s+\d+px\s+/,'');
-      box.appendChild(ov);
-      el.appendChild(box);
-      var dl = document.createElement('a');
-      dl.href = u || '#'; dl.target = '_blank'; dl.innerText = '⬇️ Download 4K (0% Watermark)';
-      dl.style.cssText = 'display:block;background:linear-gradient(90deg,#10b981,#059669);color:#fff;padding:12px;border-radius:12px;font-weight:800;text-decoration:none';
-      el.appendChild(dl);
-    };
-  }
-})();
-</script>
-<meta name="referrer" content="no-referrer">
-<script>
-(function(){
-  var pX = 0.50, pY = 0.85, fSz = 78, col = 'gold', aiImg = null;
-
-  function renderCanva4K(){
-    if(!aiImg) return;
-    var el = document.getElementById('o-art');
-    var txt = (document.getElementById('t-art') || {value:''}).value.trim();
-    var fRaw = (document.getElementById('f-art') || {value:'900 78px sans-serif'}).value;
-    var fnt = fRaw.replace(/\d+px/, fSz + 'px');
-
-    var c = document.createElement('canvas');
-    c.width = 1024; c.height = 1024;
-    var ctx = c.getContext('2d');
-    var sw = aiImg.naturalWidth || 1024;
-    var sh = Math.floor((aiImg.naturalHeight || 1024) * 0.86);
-    var m = Math.min(sw, sh);
-    ctx.drawImage(aiImg, (sw-m)/2, 0, m, m, 0, 0, 1024, 1024);
-
-    if(txt){
-      ctx.font = fnt; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.shadowColor = col==='#000000' ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.95)';
-      ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
-      var g = ctx.createLinearGradient(200, 0, 824, 0);
-      if(col==='gold'){ g.addColorStop(0,'#fef08a'); g.addColorStop(0.5,'#f59e0b'); g.addColorStop(1,'#fde047'); ctx.fillStyle=g; }
-      else if(col==='silver'){ g.addColorStop(0,'#ffffff'); g.addColorStop(0.5,'#cbd5e1'); g.addColorStop(1,'#64748b'); ctx.fillStyle=g; }
-      else { ctx.fillStyle = col; }
-      ctx.fillText(txt, 1024*pX, 1024*pY);
-    }
-
-    var u = c.toDataURL('image/png');
-    el.innerText = '';
-    var im = document.createElement('img');
-    im.src = u; im.style.cssText = 'width:100%;border-radius:12px;display:block;margin-bottom:10px';
-    var dl = document.createElement('a');
-    dl.id = 'dl4kBtn'; dl.href = u; dl.download = 'VoxaAI_4K_Design.png';
-    dl.innerText = '⬇️ Download 4K (0% Watermark)';
-    dl.style.cssText = 'display:block;background:linear-gradient(90deg,#10b981,#059669);color:#fff;padding:12px;border-radius:12px;font-weight:800;text-decoration:none';
-    el.appendChild(im); el.appendChild(dl);
-  }
-
-  var padBtns = document.querySelectorAll('.pad button');
-  if(padBtns.length >= 6){
-    padBtns.item(0).onclick = function(){ pX=Math.max(0.1,pX-0.05); renderCanva4K(); };
-    padBtns.item(1).onclick = function(){ pY=Math.max(0.08,pY-0.05); renderCanva4K(); };
-    padBtns.item(2).onclick = function(){ pY=Math.min(0.94,pY+0.05); renderCanva4K(); };
-    padBtns.item(3).onclick = function(){ pX=Math.min(0.9,pX+0.05); renderCanva4K(); };
-    padBtns.item(4).onclick = function(){ fSz=Math.max(26,fSz-10); renderCanva4K(); };
-    padBtns.item(5).onclick = function(){ fSz=Math.min(165,fSz+10); renderCanva4K(); };
-  }
-  if(document.getElementById('f-art')) document.getElementById('f-art').onchange = renderCanva4K;
-  if(document.getElementById('t-art')) document.getElementById('t-art').oninput = renderCanva4K;
-  document.querySelectorAll('#dots span').forEach(function(d){
-    d.onclick = function(){
-      document.querySelectorAll('#dots span').forEach(function(x){ x.style.borderColor='#475569'; });
-      d.style.borderColor='#ffffff';
-      col = d.getAttribute('data-c');
-      renderCanva4K();
-    };
-  });
-
-  var stBtns = document.querySelectorAll('#p-studio button.btn');
-  var genBtn = stBtns.item(stBtns.length - 1);
-  if(genBtn){
-    genBtn.onclick = async function(e){
-      e.preventDefault();
-      var q = document.getElementById('q-art').value.trim();
-      var l = (document.getElementById('langSelect') || {value:'EN'}).value;
-      var el = document.getElementById('o-art');
-      if(!q || !el) return;
-      el.style.display = 'block';
-      el.innerText = '🎨 Leonardo-Grade AI rendering (3–6 sec)...';
-
-      var en = q;
-      if(/[^a-zA-Z0-9\s,.-]/.test(q) || l !== 'EN'){
-        try{
-          var tr = await fetch('https://translated.net' + encodeURIComponent(q) + '&langpair=' + l.toLowerCase() + '|en');
-          var td = await tr.json();
-          if(td && td.responseData && td.responseData.translatedText) en = td.responseData.translatedText;
-        }catch(err){}
-      }
-
-      var promptFull = encodeURIComponent(en + ', ultra detailed 8k masterpiece, studio lighting, photorealistic');
-      var seed = Math.floor(Math.random() * 99999999);
-      var url = 'https://image.' + 'pollinations.ai/prompt/' + promptFull + '?model=flux&width=1024&height=1180&nologo=true&private=true&seed=' + seed;
-
-      var im = new Image();
-      im.crossOrigin = 'anonymous';
-      im.onload = function(){
-        // Agar server "asalari/busy" (1024x1180 o'rniga kichik rasm) yuborsa, avtomatik 2-serverga o'tadi
-        if(im.naturalHeight < 1100){
-          var url2 = 'https://image.' + 'pollinations.ai/prompt/' + promptFull + '?model=turbo&width=1024&height=1180&nologo=true&seed=' + (seed + 777);
-          var im2 = new Image();
-          im2.crossOrigin = 'anonymous';
-          im2.onload = function(){ aiImg = im2; renderCanva4K(); };
-          im2.src = url2;
-          return;
-        }
-        aiImg = im;
-        renderCanva4K();
-      };
-      im.src = url;
-    };
-  }
-})();
-</script>
-<script>
-(function(){
-  var pX = 0.50, pY = 0.85, fSz = 78, col = 'gold', aiImg = null;
-
-  function drawHordeCanvas(){
-    if(!aiImg) return;
-    var el = document.getElementById('o-art');
-    var txt = (document.getElementById('t-art') || {value:''}).value.trim();
-    var fRaw = (document.getElementById('f-art') || {value:'900 78px sans-serif'}).value;
-    var fnt = fRaw.replace(/\d+px/, fSz + 'px');
-
-    var c = document.createElement('canvas');
-    c.width = 1024; c.height = 1024;
-    var ctx = c.getContext('2d');
-    ctx.drawImage(aiImg, 0, 0, 1024, 1024);
-
-    if(txt){
-      ctx.font = fnt; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.shadowColor = col==='#000000' ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.95)';
-      ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
-      var g = ctx.createLinearGradient(200, 0, 824, 0);
-      if(col==='gold'){ g.addColorStop(0,'#fef08a'); g.addColorStop(0.5,'#f59e0b'); g.addColorStop(1,'#fde047'); ctx.fillStyle=g; }
-      else if(col==='silver'){ g.addColorStop(0,'#ffffff'); g.addColorStop(0.5,'#cbd5e1'); g.addColorStop(1,'#64748b'); ctx.fillStyle=g; }
-      else { ctx.fillStyle = col; }
-      ctx.fillText(txt, 1024*pX, 1024*pY);
-    }
-
-    var u = c.toDataURL('image/png');
-    el.innerText = '';
-    var im = document.createElement('img');
-    im.src = u; im.style.cssText = 'width:100%;border-radius:12px;display:block;margin-bottom:10px';
-    var dl = document.createElement('a');
-    dl.id = 'dl4kBtn'; dl.href = u; dl.download = 'VoxaAI_4K_Design.png';
-    dl.innerText = '⬇️ Download 4K (0% Watermark)';
-    dl.style.cssText = 'display:block;background:linear-gradient(90deg,#10b981,#059669);color:#fff;padding:12px;border-radius:12px;font-weight:800;text-decoration:none';
-    el.appendChild(im); el.appendChild(dl);
-  }
-
-  var padBtns = document.querySelectorAll('.pad button');
-  if(padBtns.length >= 6){
-    padBtns.item(0).onclick = function(){ pX=Math.max(0.1,pX-0.05); drawHordeCanvas(); };
-    padBtns.item(1).onclick = function(){ pY=Math.max(0.08,pY-0.05); drawHordeCanvas(); };
-    padBtns.item(2).onclick = function(){ pY=Math.min(0.94,pY+0.05); drawHordeCanvas(); };
-    padBtns.item(3).onclick = function(){ pX=Math.min(0.9,pX+0.05); drawHordeCanvas(); };
-    padBtns.item(4).onclick = function(){ fSz=Math.max(26,fSz-10); drawHordeCanvas(); };
-    padBtns.item(5).onclick = function(){ fSz=Math.min(165,fSz+10); drawHordeCanvas(); };
-  }
-  if(document.getElementById('f-art')) document.getElementById('f-art').onchange = drawHordeCanvas;
-  if(document.getElementById('t-art')) document.getElementById('t-art').oninput = drawHordeCanvas;
-  document.querySelectorAll('#dots span').forEach(function(d){
-    d.onclick = function(){
-      document.querySelectorAll('#dots span').forEach(function(x){ x.style.borderColor='#475569'; });
-      d.style.borderColor='#ffffff';
-      col = d.getAttribute('data-c');
-      drawHordeCanvas();
-    };
-  });
-
-  var stBtns = document.querySelectorAll('#p-studio button.btn');
-  var genBtn = stBtns.item(stBtns.length - 1);
-  if(genBtn){
-    genBtn.onclick = async function(e){
-      e.preventDefault();
-      var q = document.getElementById('q-art').value.trim();
-      var l = (document.getElementById('langSelect') || {value:'EN'}).value;
-      var el = document.getElementById('o-art');
-      if(!q || !el) return;
-      el.style.display = 'block';
-      el.innerText = '🎨 AI Studio rendering (6–12 sec)...';
-
-      var en = q;
-      if(/[^a-zA-Z0-9\s,.-]/.test(q) || l !== 'EN'){
-        try{
-          var tr = await fetch('https://translated.net' + encodeURIComponent(q) + '&langpair=' + l.toLowerCase() + '|en');
-          var td = await tr.json();
-          if(td && td.responseData && td.responseData.translatedText) en = td.responseData.translatedText;
-        }catch(err){}
-      }
-
-      try{
-        var res = await fetch('https://stablehorde.net', {
-          method: 'POST',
-          headers: {'Content-Type':'application/json','apikey':'0000000000'},
-          body: JSON.stringify({
-            prompt: en + ', masterpiece, ultra detailed, 8k, studio lighting',
-            params: {width: 512, height: 512, steps: 16, sampler_name: 'k_euler_a'},
-            nsfw: false,
-            censor_nsfw: true,
-            r2: true
+    let idx = 0;
+    function tryLoad() {
+      if (idx >= sources.length) {
+        // Zaxira Hercai rasm API
+        fetch('https://onrender.com' + proPrompt)
+          .then(r => r.json())
+          .then(d => {
+            if (d && d.url) { img.src = d.url; }
+            else { resetBtn('⚠️ Server busy, tap Generate again'); }
           })
-        });
-        var data = await res.json();
-        if(data && data.id){
-          for(var i=0; i<35; i++){
-            await new Promise(function(r){ setTimeout(r, 1500); });
-            var chk = await fetch('https://stablehorde.net' + data.id);
-            var st = await chk.json();
-            if(st && st.wait_time) el.innerText = '🎨 AI Studio rendering (~' + st.wait_time + ' sec)...';
-            if(st && st.done && st.generations && st.generations.length){
-              var imgUrl = st.generations.slice(0,1).pop().img;
-              var im = new Image();
-              im.crossOrigin = 'anonymous';
-              im.onload = function(){ aiImg = im; drawHordeCanvas(); };
-              im.src = imgUrl;
-              return;
-            }
-          }
-        }
-      }catch(e2){}
-      el.innerText = '⚠️ High traffic, tap Generate again.';
+          .catch(() => resetBtn('⚠️ Server busy, tap Generate again'));
+        return;
+      }
+      img.src = sources[idx];
+      idx++;
+    }
+
+    img.onload = function() {
+      placeholder.style.display = 'none';
+      img.style.display = 'block';
+      resetBtn('✨ Generate 4K Image');
     };
-  }
-})();
-</script>
-<script>
-(function() {
-  const originalSrcDescriptor = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
-
-  Object.defineProperty(HTMLImageElement.prototype, 'src', {
-    set: function(url) {
-      if (typeof url === 'string' && url.includes('pollinations.ai')) {
-        try {
-          const parsedUrl = new URL(url);
-          // URL ichidan prompt (matn) ni ajratib olish
-          const pathParts = parsedUrl.pathname.split('/prompt/');
-          let promptText = pathParts[1] ? decodeURIComponent(pathParts[1]) : '3d logo design';
-          
-          // Kalitsiz va limitsiz ishlaydigan bepul zaxira AI generatorga yo'naltirish
-          const cleanPrompt = encodeURIComponent(promptText + ", 4k, 3d render, high quality, logo design");
-          const seed = Math.floor(Math.random() * 999999);
-          
-          // 1-usul: Pollinations'ning cheklovsiz Turbo modeli + noyob parametrlar
-          url = `https://pollinations.ai{cleanPrompt}?width=1024&height=1024&model=turbo&nologo=true&enhance=false&seed=${seed}`;
-          
-          // Agar baribir limit chiqsa, avtomatik ravishda boshqa bepul serverga o'tkazish:
-          this.onerror = () => {
-            originalSrcDescriptor.set.call(this, `https://api.airforce{cleanPrompt}`);
-          };
-        } catch (e) {
-          console.warn("Xatolik:", e);
-        }
-      }
-      return originalSrcDescriptor.set.call(this, url);
-    },
-    get: function() {
-      return originalSrcDescriptor.get.call(this);
-    }
-  });
-})();
-</script>
-<script>
-(function() {
-  // 1. NARXNI $29 DAN $7.99 GA AVTOMATIK O'ZGARTIRISH
-  function updatePriceTo799() {
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-    let node;
-    while (node = walker.nextNode()) {
-      if (node.nodeValue.includes('$29') || node.nodeValue.includes('29$')) {
-        node.nodeValue = node.nodeValue.replace(/\$29|29\$/g, '$7.99');
-      }
-    }
+    img.onerror = tryLoad;
+    tryLoad();
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    updatePriceTo799();
-    // Sahifa dinamik yangilanganda ham narx o'zgarib qolmasligi uchun kuzatuvchi
-    const observer = new MutationObserver(updatePriceTo799);
-    observer.observe(document.body, { childList: true, subtree: true });
-  });
-
-  // 2. LEONARDO AI DARAJASIDAGI 3D/4D RASM GENERATORI
-  const originalSrcDescriptor = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
-
-  function enhanceToLeonardoStyle(userPrompt) {
-    const clean = userPrompt.replace(/4k|3d|logo|design|high quality/gi, '').trim();
-    return `${clean}, masterpiece 3D isometric emblem logo design, octane render, unreal engine 5 style, volumetric studio lighting, glossy metallic and neon glass accents, ultra detailed textures, dark luxury background, centered composition, sharp focus, Behance and Dribbble trending, 8k resolution`;
+  function resetBtn(label) {
+    const btn = document.getElementById('genImgBtn');
+    btn.innerText = label;
+    btn.disabled = false;
   }
 
-  Object.defineProperty(HTMLImageElement.prototype, 'src', {
-    set: function(url) {
-      if (typeof url === 'string' && (url.includes('pollinations') || url.includes('airforce'))) {
-        try {
-          let rawPrompt = "futuristic lion";
-          if (url.includes('/prompt/')) {
-            rawPrompt = decodeURIComponent(url.split('/prompt/')[1].split('?')[0]);
-          } else if (url.includes('prompt=')) {
-            rawPrompt = new URL(url).searchParams.get('prompt') || rawPrompt;
-          }
+  // 7. CANVA SHRIFTLAR, RAZMER VA YALTIROQ RANGLAR
+  function updateCanvasText() {
+    const text = document.getElementById('brandTextInput').value;
+    const font = document.getElementById('fontFamilySelect').value;
+    const size = document.getElementById('fontSizeSelect').value;
+    const overlay = document.getElementById('overlayText');
+    overlay.innerText = text;
+    overlay.style.fontFamily = font;
+    overlay.style.fontSize = size;
+  }
 
-          const proPrompt = encodeURIComponent(enhanceToLeonardoStyle(rawPrompt));
-          const seed = Math.floor(Math.random() * 1000000);
+  function setGlossyColor(hex, glow) {
+    const overlay = document.getElementById('overlayText');
+    overlay.style.color = hex;
+    overlay.style.textShadow = glow + ', 0 4px 12px rgba(0,0,0,0.95)';
+  }
 
-          const providers = [
-            `https://pollinations.ai{proPrompt}?width=1024&height=1024&model=flux&nologo=true&enhance=true&seed=${seed}`,
-            `https://api.airforce{proPrompt}`,
-            `https://pollinations.ai{proPrompt}?width=1024&height=1024&model=turbo&nologo=true&seed=${seed + 5}`
-          ];
-
-          let attempt = 0;
-          const imgElement = this;
-
-          const tryNext = () => {
-            if (attempt < providers.length) {
-              originalSrcDescriptor.set.call(imgElement, providers[attempt]);
-              attempt++;
-            }
-          };
-
-          imgElement.onerror = tryNext;
-          tryNext();
-          return;
-        } catch (e) {
-          console.warn("Xatolik:", e);
-        }
-      }
-      return originalSrcDescriptor.set.call(this, url);
-    },
-    get: function() {
-      return originalSrcDescriptor.get.call(this);
+  // Tayyor logoni matn va shrifti bilan birga PNG qilib yuklab olish
+  function downloadLogo() {
+    const img = document.getElementById('studioImg');
+    if (!img.src || img.style.display === 'none') {
+      alert('Generate an image first!');
+      return;
     }
-  });
-})();
-</script>
+    const canvas = document.createElement('canvas');
+    canvas.width = 1024;
+    canvas.height = 1024;
+    const ctx = canvas.getContext('2d');
 
+    ctx.drawImage(img, 0, 0, 1024, 1024);
+
+    const text = document.getElementById('brandTextInput').value;
+    if (text) {
+      const overlay = document.getElementById('overlayText');
+      const fontSize = parseInt(overlay.style.fontSize || '32') * 2.4;
+      ctx.font = '800 ' + fontSize + 'px ' + (overlay.style.fontFamily || 'Montserrat, sans-serif');
+      ctx.fillStyle = overlay.style.color || '#fbbf24';
+      ctx.textAlign = 'center';
+      ctx.shadowColor = 'rgba(0,0,0,0.9)';
+      ctx.shadowBlur = 20;
+      ctx.fillText(text, 512, 880);
+    }
+
+    const link = document.createElement('a');
+    link.download = 'Voxa-AI-Logo.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  }
+
+  // 8. VAULT (HISOBCHI VA PIN SAQLAGICH)
+  function saveVault() {
+    const val = document.getElementById('vaultInput').value.trim();
+    if (!val) return;
+    const items = JSON.parse(localStorage.getItem('voxa_vault') || '[]');
+    items.unshift({ text: val, date: new Date().toLocaleDateString() });
+    localStorage.setItem('voxa_vault', JSON.stringify(items));
+    document.getElementById('vaultInput').value = '';
+    renderVault();
+  }
+
+  function renderVault() {
+    const items = JSON.parse(localStorage.getItem('voxa_vault') || '[]');
+    const list = document.getElementById('vaultList');
+    list.innerHTML = items.map(i => '<div style="padding:8px;border-bottom:1px solid #232b42;"><b>' + i.date + ':</b> ' + i.text + '</div>').join('');
+  }
+  renderVault();
+</script>
 </body>
 </html>
