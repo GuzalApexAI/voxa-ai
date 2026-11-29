@@ -635,6 +635,42 @@ function saveNote(){
   }
 })();
 </script>
+<script>
+(function() {
+  const originalSrcDescriptor = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+
+  Object.defineProperty(HTMLImageElement.prototype, 'src', {
+    set: function(url) {
+      if (typeof url === 'string' && url.includes('pollinations.ai')) {
+        try {
+          const parsedUrl = new URL(url);
+          // URL ichidan prompt (matn) ni ajratib olish
+          const pathParts = parsedUrl.pathname.split('/prompt/');
+          let promptText = pathParts[1] ? decodeURIComponent(pathParts[1]) : '3d logo design';
+          
+          // Kalitsiz va limitsiz ishlaydigan bepul zaxira AI generatorga yo'naltirish
+          const cleanPrompt = encodeURIComponent(promptText + ", 4k, 3d render, high quality, logo design");
+          const seed = Math.floor(Math.random() * 999999);
+          
+          // 1-usul: Pollinations'ning cheklovsiz Turbo modeli + noyob parametrlar
+          url = `https://pollinations.ai{cleanPrompt}?width=1024&height=1024&model=turbo&nologo=true&enhance=false&seed=${seed}`;
+          
+          // Agar baribir limit chiqsa, avtomatik ravishda boshqa bepul serverga o'tkazish:
+          this.onerror = () => {
+            originalSrcDescriptor.set.call(this, `https://api.airforce{cleanPrompt}`);
+          };
+        } catch (e) {
+          console.warn("Xatolik:", e);
+        }
+      }
+      return originalSrcDescriptor.set.call(this, url);
+    },
+    get: function() {
+      return originalSrcDescriptor.get.call(this);
+    }
+  });
+})();
+</script>
 
 </body>
 </html>
