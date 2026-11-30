@@ -322,6 +322,150 @@ function switchTab(tab) {
 
 renderLangs();
 </script>
+  <!-- VOXA PRO FIX (</body> DAN OLDIN QO'YING) -->
+<script>
+(function() {
+  let fixedPhotoUrl = null;
+
+  // 1. Rasm yuklanganda 1 soniyada ochiq HTTPS havolaga o'girish
+  const gf = document.getElementById('globalFile');
+  if (gf) {
+    gf.onchange = function(e) {
+      const file = e.target.files.item(0);
+      if (!file) return;
+      const box = document.getElementById(window.targetInputId || 'expPrompt');
+      if (box) box.value = "[⏳ Uploading photo...] " + box.value;
+
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, 640 / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          fixedPhotoUrl = canvas.toDataURL('image/jpeg', 0.8);
+
+          canvas.toBlob(async function(blob) {
+            try {
+              const fd = new FormData();
+              fd.append('file', blob, 'photo.jpg');
+              const up = await fetch('https://' + 'tmpfiles.org/api/v1/upload', { method: 'POST', body: fd });
+              const upJson = await up.json();
+              if (upJson && upJson.data && upJson.data.url) {
+                fixedPhotoUrl = upJson.data.url.replace('tmpfiles.org/', 'tmpfiles.org/dl/');
+              }
+            } catch (err) {}
+            if (box) box.value = box.value.replace('[⏳ Uploading photo...]', '[📷 Photo Ready ✅]');
+          }, 'image/jpeg', 0.8);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    };
+  }
+
+  // 2. Barcha tugmalarni qayta ulash
+  window.openModal = function(id) { document.getElementById(id).classList.add('active'); };
+  window.closeModal = function(id) { document.getElementById(id).classList.remove('active'); };
+  window.openTribute = function() {
+    const u = 'https://' + 't.me/tribute/app?startapp=s1dl3';
+    window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp.openTelegramLink(u) : window.open(u, '_blank');
+  };
+  window.shareApp = function() {
+    const u = 'https://' + 't.me/share/url?url=' + encodeURIComponent('https://' + 't.me/VoxaCopilot_bot') + '&text=' + encodeURIComponent('⚡ VOXA AI — Master Car Mechanic, Home Repair, School-to-PhD & 12-Lang Voice AI Copilot!');
+    window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp.openTelegramLink(u) : window.open(u, '_blank');
+  };
+
+  window.openExpert = function(sec) {
+    window.currentSector = sec;
+    const titles = {
+      mechanic: "🚗 Master Car Mechanic AI",
+      home: "🛠 Home & Error Code Fixer",
+      edu: "🎓 1-11 Grade & PhD Tutor",
+      health: "🩺 Health, Chef & Recipes",
+      biz: "💼 Pro Lawyer, CV & Business",
+      lang: "🌍 12-Lang Voice Interpreter"
+    };
+    document.getElementById('expTitle').innerText = titles[sec] || "⚡ VOXA PRO";
+    document.getElementById('expPrompt').value = '';
+    document.getElementById('expAns').style.display = 'none';
+    openModal('expertModal');
+  };
+
+  window.triggerPhoto = function(inputId) {
+    window.targetInputId = inputId;
+    document.getElementById('globalFile').click();
+  };
+
+  // 3. Vision + Text AI javob chiqarish
+  window.runAI = async function(sector, inputId, ansBoxId, ansTextId) {
+    const rawText = document.getElementById(inputId).value.trim();
+    if (!rawText && !fixedPhotoUrl) { alert("Please type, speak, or attach a photo!"); return; }
+    if (rawText.includes('Uploading photo')) { alert("Rasm yuklanishini 1 soniya kuting!"); return; }
+
+    const ansBox = document.getElementById(ansBoxId);
+    const ansText = document.getElementById(ansTextId);
+    const code = localStorage.getItem('voxa_lang') || 'en';
+    const names = { en:'English', uz:'Uzbek', ru:'Russian', ar:'Arabic', tr:'Turkish', es:'Spanish', de:'German', fr:'French', ko:'Korean', ja:'Japanese', zh:'Chinese', uk:'Ukrainian' };
+    const langName = names[code] || 'English';
+
+    ansBox.style.display = 'block';
+    ansText.innerHTML = '<span style="color:#c084fc;">⏳ VOXA PRO (' + langName + ') tahlil qilmoqda...</span>';
+
+    const sysPrompt = "You are VOXA PRO — Chief Automotive Factory Engineer, Harvard Professor & Master Specialist. Respond strictly in " + langName + " language ONLY. Inspect any attached image carefully, identify exact part numbers/damage, safety risk, repair steps, and fair cost.";
+    const cleanPrompt = rawText.replace('[📷 Photo Ready ✅]', '').replace('[📷 Photo attached]', '').trim() || "Inspect this photo in detail and give full diagnosis, repair steps, and fair cost.";
+
+    const userContent = [{ type: "text", text: cleanPrompt }];
+    if (fixedPhotoUrl) userContent.push({ type: "image_url", image_url: { url: fixedPhotoUrl } });
+
+    let reply = "";
+    try {
+      const res = await fetch('https://' + 'text.pollinations.ai' + '/openai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: 'openai', messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userContent }] })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const ch = data.choices ? data.choices.at(0) : null;
+        reply = ch && ch.message ? ch.message.content : "";
+      }
+    } catch (e) {}
+
+    if (!reply) {
+      try {
+        const res2 = await fetch('https://' + 'text.pollinations.ai' + '/' + encodeURIComponent(sysPrompt + "\n\nQuestion: " + cleanPrompt));
+        if (res2.ok) reply = await res2.text();
+      } catch (e) {}
+    }
+
+    ansText.innerHTML = (reply || "⚠️ Network busy, try again.").replace(/\*\*(.*?)\*\*/g, '<b style="color:#fbbf24;">$1</b>').replace(/\n/g, '<br>');
+    fixedPhotoUrl = null;
+  };
+
+  // 4. 12 tilda gapiradigan Listen ovozi
+  window.speakText = function(elId) {
+    const fullText = document.getElementById(elId).innerText.replace(/[#*•🔍🚨🛠️💰⚡]/g, '').trim();
+    if (!fullText) return;
+    const code = localStorage.getItem('voxa_lang') || 'en';
+    const chunks = fullText.match(/.{1,180}(\s|$)/g) || [fullText.slice(0, 180)];
+    let idx = 0;
+    function playNext() {
+      if (idx >= chunks.length || idx >= 5) return;
+      const ttsUrl = 'https://' + '://google.com' + code + '&q=' + encodeURIComponent(chunks.at(idx).trim());
+      const audio = new Audio(ttsUrl);
+      idx++;
+      audio.onended = playNext;
+      audio.play().catch(() => {});
+    }
+    playNext();
+  };
+})();
+</script>
+
 </body>
 </html>
 
