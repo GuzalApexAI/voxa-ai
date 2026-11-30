@@ -278,79 +278,7 @@ function openExpert(sec) {
 
 function triggerPhoto(inputId) { targetInputId = inputId; document.getElementById('globalFile').click(); }
 
-document.getElementById('globalFile').addEventListener('change', function(e) {
-  const file = e.target.files.item(0);
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(ev) {
-    const img = new Image();
-    img.onload = function() {
-      const canvas = document.createElement('canvas');
-      const scale = Math.min(1, 512 / img.width);
-
-      canvas.width = img.width * scale;
-      canvas.height = img.height * scale;
-      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-      photoBase64 = canvas.toDataURL('image/jpeg', 0.82);
-      const box = document.getElementById(targetInputId);
-      box.value = "[📷 Photo attached] Analyze this photo and explain the problem & solution. " + box.value;
-    };
-    img.src = ev.target.result;
-  };
-  reader.readAsDataURL(file);
-  e.target.value = '';
-});
-
-function toggleVoice(inputId, btn) {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { alert("Voice input not supported."); return; }
-  if (recObj) { recObj.stop(); recObj = null; return; }
-  const activeLang = LANGS.find(x => x.code === curLang) || LANGS.at(0);
-  recObj = new SR();
-  recObj.lang = activeLang.speech;
-  btn.classList.add('rec');
-  recObj.onresult = (e) => {
-    const box = document.getElementById(inputId);
-    box.value = (box.value + " " + e.results.item(0).item(0).transcript).trim();
-  };
-  recObj.onend = () => { btn.classList.remove('rec'); recObj = null; };
-  recObj.onerror = () => { btn.classList.remove('rec'); recObj = null; };
-  recObj.start();
-}
-
-async function runAI(sector, inputId, ansBoxId, ansTextId) {
-  const rawText = document.getElementById(inputId).value.trim();
-  if (!rawText && !photoBase64) { alert("Please type, speak, or attach a photo!"); return; }
-
-  const ansBox = document.getElementById(ansBoxId);
-  const ansText = document.getElementById(ansTextId);
-  const activeLang = LANGS.find(x => x.code === curLang) || LANGS.at(0);
-
-  ansBox.style.display = 'block';
-  ansText.innerHTML = '<span style="color:#c084fc;">⏳ VOXA PRO (' + activeLang.name + ') is analyzing...</span>';
-
-  const baseBrain = SECTORS[sector] ? SECTORS[sector].brain : "You are VOXA PRO — an elite panel of Chief Factory Engineers, PhD Professors, and Master Specialists. Give an authoritative, practical, step-by-step solution.";
-  const sysPrompt = baseBrain + "\n\nCRITICAL: Respond strictly in " + activeLang.name + " language ONLY.";
-  const cleanPrompt = rawText.replace('[📷 Photo attached]', '').trim() || "Inspect this photo in detail and provide full diagnosis and solution.";
-
-  const userContent = [{ type: "text", text: cleanPrompt }];
-  if (photoBase64) userContent.push({ type: "image_url", image_url: { url: photoBase64 } });
-
-  let reply = "";
-  try {
-    const res = await fetch('https://' + 'text.pollinations.ai' + '/openai', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: 'openai', messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userContent }] })
-    });
-    if (res.ok) {
-      const data = await res.json();
-      const ch = data.choices ? data.choices.at(0) : null;
-      reply = ch && ch.message ? ch.message.content : "";
-    }
-  } catch (e) {}
-
-  if (!reply) {
+reply) {
     try {
       const res2 = await fetch('https://' + 'text.pollinations.ai' + '/' + encodeURIComponent(sysPrompt + "\n\nQuestion: " + cleanPrompt));
       if (res2.ok) reply = await res2.text();
@@ -396,3 +324,4 @@ renderLangs();
 </script>
 </body>
 </html>
+
