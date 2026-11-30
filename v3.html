@@ -1867,6 +1867,185 @@ renderLangs();
   };
 })();
 </script>
+<!-- VOXA AI UPGRADE PATCH (1-QISM: 100% TARJIMA VA MAXSUS BO'LIMLAR) -->
+<style>
+  .voxa-fin-box { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 10px; background: #141829; padding: 10px; border-radius: 12px; border: 1px solid rgba(52, 211, 153, 0.35); text-align: center; }
+  .voxa-fin-box div span { font-size: 10.5px; color: #94a3b8; display: block; }
+  .voxa-fin-box div b { font-size: 13.5px; margin-top: 2px; display: block; }
+  .voxa-stat-badge { background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.4); color: #fde68a; padding: 8px 10px; border-radius: 10px; font-size: 11.5px; margin-bottom: 10px; }
+</style>
+
+<script>
+(function() {
+  // 1. Barcha tillar uchun 100% nuqta-verguligacha lug'at
+  const FULL_LANG = {
+    uz: {
+      sub: "Haydovchilar, Buxgalteriya, Uy ta'miri, O'qish, Salomatlik va Biznes uchun tezkor Ovoz, Foto va Matnli AI.",
+      shareB: "🎁 2 do'stga ulashing = 3 kun BEPUL",
+      shareS: "VOXA PRO barcha funksiyalarini hoziroq oching",
+      shareBtn: "🚀 Ulashish",
+      brain: "🧠 Universal AI Miyasi",
+      free: "👑 3 Kun BEPUL PRO",
+      ph: "Savol yozing, xato kodini kiriting yoki gapiring...",
+      ask: "✨ Tezkor AI Javobini Olish",
+      voice: "🎙️ Ovozli Kiritish",
+      photo: "📷 Rasm Skanerlash",
+      expert: "✨ Ekspert Yechimini Olish",
+      mPh: "Muammoni yozing, raqamlarni gapiring yoki rasm yuklang...",
+      finIn: "Kirim", finOut: "Chiqim", finNet: "Sof Foyda"
+    },
+    ru: {
+      sub: "Мгновенный Голосовой, Фото и Текстовый ИИ для водителей, бухгалтерии, ремонта, учебы и бизнеса.",
+      shareB: "🎁 Поделитесь с 2 друзьями = 3 дня БЕСПЛАТНО",
+      shareS: "Откройте полный доступ VOXA PRO прямо сейчас",
+      shareBtn: "🚀 Поделиться",
+      brain: "🧠 Универсальный ИИ Мозг",
+      free: "👑 3 Дня БЕСПЛАТНО",
+      ph: "Напишите вопрос, код ошибки или скажите голосом...",
+      ask: "✨ Получить Мгновенный Ответ ИИ",
+      voice: "🎙️ Голосовой Ввод",
+      photo: "📷 Сканировать Фото",
+      expert: "✨ Получить Решение Эксперта",
+      mPh: "Опишите проблему, продиктуйте цифры или загрузите фото...",
+      finIn: "Доход", finOut: "Расход", finNet: "Чистая прибыль"
+    },
+    ar: {
+      sub: "ذكاء اصطناعي فوري بالصوت والصورة والنص للسائقين والمحاسبة وإصلاح المنازل والدراسة والأعمال.",
+      shareB: "🎁 شارك مع صديقين = 3 أيام مجاناً",
+      shareS: "افتح جميع ميزات VOXA PRO الآن",
+      shareBtn: "🚀 مشاركة",
+      brain: "🧠 عقل الذكاء الاصطناعي الشامل",
+      free: "👑 3 أيام مجاناً PRO",
+      ph: "اكتب سؤالاً، أدخل رمز الخطأ، أو تحدث...",
+      ask: "✨ احصل على إجابة فورية",
+      voice: "🎙️ إدخال صوتي",
+      photo: "📷 مسح صورة",
+      expert: "✨ احصل على حل الخبير",
+      mPh: "صف المشكلة أو تحدث بالأرقام أو أرفق صورة...",
+      finIn: "الدخل", finOut: "المصاريف", finNet: "صافي الربح"
+    },
+    de: {
+      sub: "Sofortige Sprach-, Foto- & Text-KI für Fahrer, Buchhaltung, Reparaturen, Studium, Gesundheit & Business.",
+      shareB: "🎁 Mit 2 Freunden teilen = 3 Tage GRATIS",
+      shareS: "Schalten Sie jetzt alle VOXA PRO-Funktionen frei",
+      shareBtn: "🚀 Teilen",
+      brain: "🧠 Universelles KI-Gehirn",
+      free: "👑 3 Tage GRATIS PRO",
+      ph: "Frage eingeben, Fehlercode tippen oder sprechen...",
+      ask: "✨ Sofortige KI-Antwort erhalten",
+      voice: "🎙️ Spracheingabe",
+      photo: "📷 Foto scannen",
+      expert: "✨ Expertenlösung erhalten",
+      mPh: "Problem beschreiben, Zahlen sprechen oder Foto anhängen...",
+      finIn: "Einnahmen", finOut: "Ausgaben", finNet: "Reingewinn"
+    },
+    en: {
+      sub: "Instant Voice, Photo & Text AI for Drivers, Accounting, Home Repair, School to PhD, Health & Business.",
+      shareB: "🎁 Share with 2 friends = 3 Days FREE",
+      shareS: "Unlock full VOXA PRO access right now",
+      shareBtn: "🚀 Share",
+      brain: "🧠 Universal AI Brain",
+      free: "👑 3 Days FREE PRO",
+      ph: "Type a question, enter error code, or speak...",
+      ask: "✨ Generate Instant AI Answer",
+      voice: "🎙️ Voice Input",
+      photo: "📷 Scan Photo",
+      expert: "✨ Get Expert AI Solution",
+      mPh: "Describe problem, speak numbers, or attach photo...",
+      finIn: "Income", finOut: "Expense", finNet: "Net Profit"
+    }
+  };
+
+  // 2. Har bir bo'lim uchun o'ziga xos ichki tugmalar va statistika
+  const NICHE_TOOLS = {
+    car: {
+      stat: "📊 Real Bozor Statistikasi: Detal narxi + o'rtacha usta haqi hisoblanadi.",
+      chips: ["🔌 OBD2 Xato Kodi", "🔊 Dvigatel Ovozi Tahlili", "💵 Detal Bozor Narxi", "⛽ Yoqilg'i & Xarajat Kalkulyatori"]
+    },
+    home: {
+      stat: "📊 Uy Texnikasi Bazasi: 15,000+ kir mashina va konditsioner xato kodlari.",
+      chips: ["🧺 Kir mashina / Konditsioner Kodi", "⚡ Elektr & Santexnika", "💰 Usta Xizmati Bozor Narxi", "📸 Buzilgan Detalni Aniqlash"]
+    },
+    lawyer: {
+      stat: "📊 Buxgalteriya & Huquq: Shartnoma xavflari, Soliq % va Ovozli Moliya Kalkulyatori.",
+      chips: ["🎙️ Ovozli Moliya Kalkulyatori", "🔍 Shartnoma Xavf Tahlili", "🧾 Chek & Faktura Skaneri", "💼 Biznes Reja & Soliq %"]
+    },
+    health: {
+      stat: "📊 Salomatlik & Oshxona: Tibbiy tahlillar va muzlatgichdagi bor masalliqdan retsept.",
+      chips: ["🧪 Analiz Natijasi Tahlili", "🧊 Muzlatgichdan Retsept", "🔥 Kunlik Kaloriya Kalkulyatori", "🥗 Sog'lom Ovqatlanish"]
+    },
+    edu: {
+      stat: "📊 Ta'lim & Ilm-fan: 1-11 sinf masalalari, formulalar va ilmiy maqolalar.",
+      chips: ["📸 Foto Masala Yechish", "📚 Insho & Dissertatsiya", "📐 Formulalar Bazasi", "📝 Imtihon Testi Tuzish"]
+    },
+    travel: {
+      stat: "📊 Global Tarjimon & IELTS 9.0: 12 tilda jonli tarjima va imtihon murabbiyi.",
+      chips: ["🌐 Jonli Sayohat Tarjimoni", "🗣️ IELTS Speaking", "✍️ IELTS Writing", "📖 IELTS Reading & Listening"]
+    }
+  };
+
+  // Har soniyada tanlangan til va ochilgan oynani tekshirib, 100% moslashtirish
+  setInterval(() => {
+    const langBtn = document.getElementById('curLangBtn');
+    if (!langBtn) return;
+    const raw = langBtn.innerText.toLowerCase();
+    const code = raw.includes('uz') ? 'uz' : raw.includes('ru') ? 'ru' : raw.includes('ar') ? 'ar' : raw.includes('de') ? 'de' : 'en';
+    const L = FULL_LANG[code] || FULL_LANG.en;
+
+    const subEl = document.querySelector('.hero-sub');
+    if (subEl && subEl.innerText !== L.sub) subEl.innerText = L.sub;
+
+    const shB = document.querySelector('.share-info b');
+    const shS = document.querySelector('.share-info span');
+    const shBtn = document.querySelector('.share-btn');
+    if (shB) shB.innerText = L.shareB;
+    if (shS) shS.innerText = L.shareS;
+    if (shBtn) shBtn.innerText = L.shareBtn;
+
+    const boxTop = document.querySelectorAll('.box-top span');
+    if (boxTop.length >= 2) {
+      boxTop[0].innerText = L.brain;
+      boxTop[1].innerText = L.free;
+    }
+
+    const mainTa = document.querySelector('#mainView textarea');
+    if (mainTa) mainTa.placeholder = L.ph;
+
+    const mainAsk = document.querySelector('#mainView .ask-btn');
+    if (mainAsk) mainAsk.innerText = L.ask;
+
+    // Ichki oyna ochilganda uning sarlavhasiga qarab o'z tugmalarini qo'yish
+    const activeModal = document.querySelector('.modal.active');
+    if (activeModal && activeModal.id !== 'langModal') {
+      const mTitle = (activeModal.querySelector('h3')?.innerText || '').toLowerCase();
+      let type = 'travel';
+      if (mTitle.includes('car') || mTitle.includes('mechanic') || mTitle.includes('avto')) type = 'car';
+      else if (mTitle.includes('home') || mTitle.includes('fixer') || mTitle.includes('uy')) type = 'home';
+      else if (mTitle.includes('lawyer') || mTitle.includes('business') || mTitle.includes('cv')) type = 'lawyer';
+      else if (mTitle.includes('health') || mTitle.includes('chef')) type = 'health';
+      else if (mTitle.includes('grade') || mTitle.includes('phd') || mTitle.includes('tutor')) type = 'edu';
+
+      const chipsContainer = activeModal.querySelector('.chips');
+      if (chipsContainer && chipsContainer.dataset.applied !== type) {
+        const cfg = NICHE_TOOLS[type];
+        chipsContainer.dataset.applied = type;
+        chipsContainer.innerHTML = `<div class="voxa-stat-badge" style="width:100%">${cfg.stat}</div>` +
+          cfg.chips.map((c, idx) => `<div class="chip ${idx===0?'active':''}" onclick="const ta=this.closest('.sheet').querySelector('textarea'); if(ta) ta.value='${c}: ';">${c}</div>`).join('');
+      }
+
+      const tBtns = activeModal.querySelectorAll('.tool-btn');
+      if (tBtns.length >= 2) {
+        tBtns[0].innerText = L.voice;
+        tBtns[1].innerText = L.photo;
+      }
+      const mAsk = activeModal.querySelector('.ask-btn');
+      if (mAsk) mAsk.innerText = L.expert;
+      const mTa = activeModal.querySelector('textarea');
+      if (mTa) mTa.placeholder = L.mPh;
+    }
+  }, 400);
+})();
+</script>
 
 </body>
 </html>
