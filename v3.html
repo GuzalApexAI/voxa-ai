@@ -1487,6 +1487,80 @@ renderLangs();
   };
 })();
 </script>
+<!-- VOXA INTERPRETER FROM->TO & IELTS BAND SCORER (</body> DAN OLDIN) -->
+<script>
+(function() {
+  window._langSubMode = 'travel';
+
+  // 1. Travel Interpreter (From -> To) va IELTS 4 ta ko'nikmani faollashtirish
+  window.setLangTool = function(mode) {
+    window._langSubMode = mode;
+    const box = document.getElementById('expPrompt');
+    let bar = document.getElementById('voxa-lang-pair');
+
+    if (mode === 'travel') {
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.id = 'voxa-lang-pair';
+        bar.style.cssText = 'display:grid; grid-template-columns:1fr auto 1fr; gap:6px; align-items:center; margin-bottom:10px;';
+        const opts = '<option value="Uzbek (including regional dialects)">🇺🇿 O\'zbekcha</option>' +
+                     '<option value="English">🇺🇸 English</option>' +
+                     '<option value="Russian">🇷🇺 Русский</option>' +
+                     '<option value="Arabic">🇸🇦 العربية</option>' +
+                     '<option value="Turkish">🇹🇷 Türkçe</option>' +
+                     '<option value="Spanish">🇪🇸 Español</option>' +
+                     '<option value="German">🇩🇪 Deutsch</option>' +
+                     '<option value="French">🇫🇷 Français</option>' +
+                     '<option value="Korean">🇰🇷 한국어</option>' +
+                     '<option value="Japanese">🇯🇵 日本語</option>' +
+                     '<option value="Chinese">🇨🇳 中文</option>' +
+                     '<option value="Ukrainian">🇺🇦 Українська</option>';
+        bar.innerHTML =
+          '<select id="voxaFromLang" style="background:#1a1f33;color:#fff;border:1px solid #8b5cf6;padding:8px;border-radius:10px;font-size:12.5px;">' + opts + '</select>' +
+          '<span style="color:#fbbf24;font-weight:900;">➔</span>' +
+          '<select id="voxaToLang" style="background:#1a1f33;color:#fff;border:1px solid #34d399;padding:8px;border-radius:10px;font-size:12.5px;">' + opts.replace('value="English"', 'value="English" selected') + '</select>';
+        box.parentNode.insertBefore(bar, box);
+      }
+      bar.style.display = 'grid';
+      box.value = '';
+      box.placeholder = 'Gapiring (Voice Input) yoki yozing — tanlangan tilga darhol tarjima qiladi...';
+    } else {
+      if (bar) bar.style.display = 'none';
+      const placeholders = {
+        speaking: 'Speak (Voice Input) or write your IELTS Speaking answer — AI Examiner will give exact Band 1-9 score!',
+        writing: 'Paste your IELTS Writing Task 1 or Task 2 essay here for Band 1-9 grading...',
+        reading: 'Tap Get Expert AI Solution for an IELTS Reading passage & questions, or paste text...',
+        listening: 'Tap Get Expert AI Solution for an IELTS Listening script & quiz...'
+      };
+      box.value = '';
+      box.placeholder = placeholders[mode] || '';
+    }
+  };
+
+  // 2. AI yuborishdan oldin rejimni (Tarjima yoki IELTS Ball) avtomatik bog'lash
+  const prevRunAI = window.runAI;
+  window.runAI = async function(sector, inputId, ansBoxId, ansTextId) {
+    const box = document.getElementById(inputId);
+    const origVal = box.value;
+
+    if (sector === 'lang' && origVal.trim()) {
+      const m = window._langSubMode || 'travel';
+      if (m === 'travel') {
+        const fromL = document.getElementById('voxaFromLang') ? document.getElementById('voxaFromLang').value : 'Auto';
+        const toL = document.getElementById('voxaToLang') ? document.getElementById('voxaToLang').value : 'English';
+        box.value = '[STRICT TRANSLATOR MODE: Understand all regional dialects/accents of ' + fromL + '. Translate the text below directly and naturally into ' + toL + ' ONLY, add phonetic pronunciation, and do NOT chat.]\n\n' + origVal;
+      } else if (m === 'speaking') {
+        box.value = '[STRICT IELTS SPEAKING EXAMINER: Grade the candidate answer below on official IELTS Band 1.0–9.0 scale (Fluency & Coherence, Lexical Resource, Grammatical Range, Estimated Overall Band). List exact grammar/vocabulary errors and provide a Band 9 model answer.]\n\nCandidate answer: "' + origVal + '"';
+      } else if (m === 'writing') {
+        box.value = '[STRICT IELTS WRITING EXAMINER: Score this essay on Band 1.0–9.0 across all 4 criteria, correct every error, and rewrite a Band 9 version.]\n\n' + origVal;
+      }
+    }
+
+    await prevRunAI(sector, inputId, ansBoxId, ansTextId);
+    box.value = origVal;
+  };
+})();
+</script>
 
 </body>
 </html>
