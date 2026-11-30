@@ -1787,6 +1787,86 @@ renderLangs();
   }
 })();
 </script>
+<!-- VOXA REAL MP3 LISTEN FIX (</body> DAN OLDIN) -->
+<script>
+(function() {
+  let voxaPlayer = null;
+
+  function stopVoxaAudio() {
+    if (voxaPlayer) {
+      voxaPlayer.pause();
+      voxaPlayer = null;
+    }
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    document.querySelectorAll('button').forEach(function(b) {
+      if (b.dataset.voxaPlaying === '1') {
+        b.dataset.voxaPlaying = '0';
+        b.innerHTML = '🔊 Listen';
+      }
+    });
+  }
+
+  window.speakText = function(elId) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+
+    const ansBox = el.closest('.ans-box');
+    const btn = ansBox ? ansBox.querySelector('button') : null;
+
+    if (btn && btn.dataset.voxaPlaying === '1') {
+      stopVoxaAudio();
+      return;
+    }
+
+    stopVoxaAudio();
+
+    const text = el.innerText.replace(/[#*•|🔍🚨🛠️💰⚡>-]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!text) return;
+
+    if (btn) {
+      btn.dataset.voxaPlaying = '1';
+      btn.innerHTML = '⏹ Stop';
+    }
+
+    const code = localStorage.getItem('voxa_lang') || 'en';
+    const chunks = text.match(/.{1,160}(\s|$)/g) || [text.slice(0, 160)];
+    let index = 0;
+
+    function playNextChunk() {
+      if (index >= chunks.length || index >= 6) {
+        stopVoxaAudio();
+        return;
+      }
+      const part = chunks[index].trim();
+      index++;
+      if (!part) { playNextChunk(); return; }
+
+      const url = 'https://' + '://googleapis.com' + code + '&q=' + encodeURIComponent(part);
+      voxaPlayer = new Audio(url);
+      voxaPlayer.onended = playNextChunk;
+      voxaPlayer.onerror = function() {
+        // Zaxira: telefonning o'z TTS ovozi
+        if ('speechSynthesis' in window) {
+          const u = new SpeechSynthesisUtterance(text.slice(0, 500));
+          u.lang = code === 'uz' ? 'uz-UZ' : (code === 'ru' ? 'ru-RU' : 'en-US');
+          u.onend = stopVoxaAudio;
+          u.onerror = stopVoxaAudio;
+          window.speechSynthesis.speak(u);
+        } else {
+          stopVoxaAudio();
+        }
+      };
+      voxaPlayer.play().catch(function() {
+        voxaPlayer.onerror();
+      });
+    }
+
+    playNextChunk();
+  };
+})();
+</script>
 
 </body>
 </html>
