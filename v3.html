@@ -1,4 +1,4 @@
-8<!DOCTYPE html>
+88<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -2564,6 +2564,160 @@ Carefully inspect this uploaded image! Name the EXACT car part or warning light 
 
       photoBase64 = null;
       btn.innerHTML = originalBtn;
+      btn.disabled = false;
+    }
+  }, true);
+})();
+</script>
+<script>
+(function() {
+  let curLang = localStorage.getItem('voxa_lang') || 'en';
+  let realPhotoBase64 = null;
+
+  // 1. Rasm yuklanganda uni haqiqiy Base64 rasmga aylantirish
+  document.addEventListener('change', (e) => {
+    if (e.target && e.target.type === 'file' && e.target.files && e.target.files.length > 0) {
+      const file = e.target.files.item(0);
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const max = 512;
+          let w = img.width, h = img.height;
+          if (w > h && w > max) { h = Math.round(h * max / w); w = max; }
+          else if (h > max) { w = Math.round(w * max / h); h = max; }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          realPhotoBase64 = canvas.toDataURL('image/jpeg', 0.75);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+  }, true);
+
+  // Til tanlash va oynani yopish
+  document.addEventListener('click', (e) => {
+    const txt = (e.target.innerText || '').trim();
+    const langs = { 'English':'en', 'O\'zbekcha':'uz', 'Русский':'ru', 'Arabic':'ar', 'العربية':'ar', 'Türkçe':'tr', 'Español':'es', 'Deutsch':'de', 'Français':'fr', 'Korean':'ko', '한국어':'ko', 'Japanese':'ja', '日本語':'ja', 'Chinese':'zh', '中文':'zh', 'Українська':'uk' };
+    for (const [k, code] of Object.entries(langs)) {
+      if (txt.includes(k) && txt.length < 30) {
+        curLang = code;
+        localStorage.setItem('voxa_lang', code);
+        setTimeout(() => {
+          document.querySelectorAll('button, span, div').forEach(b => {
+            if (['✕', '×', 'X'].includes(b.innerText.trim()) && b.closest('div')?.innerText.includes('Select Language')) b.click();
+          });
+        }, 40);
+        break;
+      }
+    }
+  }, true);
+
+  // 2. HAQIQIY RASM VA MATN TAHLILI
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const bTxt = btn.innerText || '';
+
+    if (bTxt.includes('Generate Instant AI') || bTxt.includes('Tezkor AI') || bTxt.includes('Получить Быстрый') || bTxt.includes('Get Expert AI')) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+
+      const modal = btn.closest('div[style*="fixed"], div[class*="modal"], div[class*="fixed"]');
+      const box = modal || document.body;
+      const inp = box.querySelector('textarea, input[type="text"]');
+      let q = inp ? inp.value.trim() : "";
+
+      if (!q && !realPhotoBase64) return;
+
+      const langFull = { en:"English", uz:"Uzbek", ru:"Russian", ar:"Arabic", tr:"Turkish", es:"Spanish", de:"German", fr:"French", ko:"Korean", ja:"Japanese", zh:"Chinese", uk:"Ukrainian" }[curLang] || "English";
+
+      const oldText = btn.innerHTML;
+      btn.innerHTML = realPhotoBase64 ? "🔍 Analyzing Image..." : "⏳ VOXA PRO...";
+      btn.disabled = true;
+
+      let answer = "";
+      const sysInstruction = `You are VOXA PRO Master Certified Auto Mechanic & Universal Expert. Respond strictly in ${langFull} language ONLY. Look closely at the image (if provided), identify the EXACT object/part/damage shown, explain why it happened, give step-by-step repair instructions, and compare DIY ($) vs Mechanic ($) cost.`;
+
+      // Agar foydalanuvchida rasmiy AIzaSy... kaliti saqlangan bo'lsa, Google Gemini 2.5 Flash Vision ishlatadi
+      const savedGeminiKey = localStorage.getItem('voxa_gemini_key') || '';
+      if (savedGeminiKey.startsWith('AIza')) {
+        try {
+          const parts = [{ text: sysInstruction + "\nUser question: " + (q || "Inspect this photo in detail.") }];
+          if (realPhotoBase64) {
+            parts.push({ inline_data: { mime_type: "image/jpeg", data: realPhotoBase64.split(',')[1] } });
+          }
+          const gRes = await fetch(`https://googleapis.com{savedGeminiKey}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts }] })
+          });
+          const gData = await gRes.json();
+          answer = gData.candidates?.at(0)?.content?.parts?.at(0)?.text || "";
+        } catch (err) {}
+      }
+
+      // Aks holda ochiq Vision server orqali haqiqiy rasmni yuboradi
+      if (!answer) {
+        try {
+          const userContent = [{ type: "text", text: sysInstruction + "\n" + (q || "What is in this photo? Diagnose any damage and explain how to fix it.") }];
+          if (realPhotoBase64) {
+            userContent.push({ type: "image_url", image_url: { url: realPhotoBase64 } });
+          }
+          const pRes = await fetch("https://pollinations.ai", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              model: "openai",
+              messages: [{ role: "user", content: userContent }]
+            })
+          });
+          if (pRes.ok) {
+            const pData = await pRes.json();
+            answer = pData.choices?.at(0)?.message?.content || "";
+          }
+        } catch (err) {}
+      }
+
+      if (!answer) {
+        answer = "⚠️ Server busy. Tap '🔑 Set API Key' below to connect your free Google Gemini key (AIzaSy...) for 100% instant photo recognition.";
+      }
+
+      let outBox = box.querySelector('#v3-final-output');
+      if (!outBox) {
+        outBox = document.createElement('div');
+        outBox.id = 'v3-final-output';
+        outBox.style.cssText = "margin-top:16px; padding:16px; border-radius:14px; background:#0f172a; border:2px solid #38bdf8; color:#f8fafc; font-size:14px; line-height:1.6; white-space:pre-wrap; text-align:left;";
+        btn.parentElement.insertBefore(outBox, btn.nextSibling);
+      }
+
+      outBox.style.display = "block";
+      outBox.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid #1e293b; padding-bottom:8px;">
+          <span style="color:#fbbf24; font-weight:bold;">⚡ VOXA PRO (${curLang.toUpperCase()})</span>
+          <div style="display:flex; gap:6px;">
+            <button id="v3-key-btn" style="background:#334155; color:#cbd5e1; border:none; padding:4px 8px; border-radius:6px; font-size:11px; cursor:pointer;">🔑 API Key</button>
+            <button id="v3-speak-now" style="background:#2563eb; color:#fff; border:none; padding:4px 10px; border-radius:8px; font-size:12px; cursor:pointer;">🔊 Listen</button>
+          </div>
+        </div>
+        <div id="v3-text-area"></div>
+      `;
+      outBox.querySelector('#v3-text-area').innerText = answer;
+      outBox.querySelector('#v3-key-btn').onclick = () => {
+        const k = prompt("Paste your Google AI Studio API Key (starts with AIzaSy...):", savedGeminiKey);
+        if (k !== null) localStorage.setItem('voxa_gemini_key', k.trim());
+      };
+      outBox.querySelector('#v3-speak-now').onclick = () => {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(answer.replace(/[*#_`⚡⚠️]/g, ''));
+        u.lang = { en:'en-US', ru:'ru-RU', uz:'tr-TR', ar:'ar-SA', tr:'tr-TR', es:'es-ES', de:'de-DE', fr:'fr-FR', ko:'ko-KR', ja:'ja-JP', zh:'zh-CN', uk:'uk-UA' }[curLang] || 'en-US';
+        window.speechSynthesis.speak(u);
+      };
+
+      realPhotoBase64 = null;
+      btn.innerHTML = oldText;
       btn.disabled = false;
     }
   }, true);
