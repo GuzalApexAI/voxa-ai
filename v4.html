@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VOXA AI — Global Copilot</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    :root {
+      --bg: #06070d; --glass: rgba(18, 21, 36, 0.88); --border: rgba(139, 92, 246, 0.35);
+      --neon: linear-gradient(135deg, #8b5cf6, #ec4899, #f59e0b);
+      --gold: linear-gradient(135deg, #fbbf24, #d97706);
+      --text: #f8fafc; --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: radial-gradient(circle at top right, #221242 0%, #06070d 48%, #06070d 100%); color: var(--text); padding-bottom: 85px; min-height: 100vh; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(10, 12, 22, 0.95); position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--border); }
+    .brand { font-weight: 900; font-size: 19px; display: flex; align-items: center; gap: 6px; }
+    .brand span { background: var(--neon); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .lang-btn { background: #1c2136; color: #fff; border: 1px solid var(--border); padding: 6px 10px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .pro-badge { background: var(--gold); color: #000; font-weight: 900; font-size: 12px; padding: 7px 12px; border-radius: 20px; border: none; cursor: pointer; }
+    .container { padding: 16px; max-width: 600px; margin: 0 auto; }
+    .hero-title { font-size: 21px; font-weight: 800; margin-bottom: 5px; background: linear-gradient(90deg, #fff, #c4b5fd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.4; }
+    .share-banner { background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(139, 92, 246, 0.18)); border: 1px solid rgba(52, 211, 153, 0.45); border-radius: 15px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; gap: 10px; }
+    .share-info b { font-size: 13px; color: #34d399; display: block; }
+    .share-info span { font-size: 11.5px; color: #cbd5e1; }
+    .share-btn { background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap; }
+    .ai-box { background: var(--glass); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 16px; }
+    .box-top { display: flex; justify-content: space-between; margin-bottom: 9px; font-size: 12px; font-weight: 700; }
+    .input-wrap { display: flex; gap: 8px; }
+    textarea { width: 100%; background: rgba(8, 10, 18, 0.94); border: 1px solid rgba(139, 92, 246, 0.35); color: #fff; border-radius: 12px; padding: 11px; font-size: 14px; resize: none; height: 80px; outline: none; }
+    .side-btns { display: flex; flex-direction: column; gap: 8px; }
+    .icon-btn { width: 44px; height: 36px; border-radius: 10px; border: 1px solid var(--border); color: #fff; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .mic-btn { background: linear-gradient(135deg, #ec4899, #8b5cf6); border: none; }
+    .mic-btn.rec { background: #ef4444; }
+    .cam-btn { background: #1e233a; }
+    .ask-btn { width: 100%; margin-top: 10px; padding: 13px; border-radius: 12px; border: none; background: var(--neon); color: #fff; font-weight: 800; font-size: 14.5px; cursor: pointer; }
+    .ans-box { display: none; background: #0b0e1a; border: 1.5px solid #f59e0b; border-radius: 16px; padding: 13px; margin-top: 12px; font-size: 13.5px; line-height: 1.6; white-space: pre-line; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .card { background: var(--glass); border: 1px solid var(--border); border-radius: 16px; padding: 14px; cursor: pointer; }
+    .card:active { transform: scale(0.97); border-color: #ec4899; }
+    .card-icon { font-size: 25px; margin-bottom: 6px; }
+    .card-title { font-size: 13.5px; font-weight: 800; margin-bottom: 4px; color: #fff; }
+    .card-desc { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 100; align-items: flex-end; justify-content: center; }
+    .modal.active { display: flex; }
+    .sheet { background: #0f121e; width: 100%; max-width: 600px; border-radius: 22px 22px 0 0; padding: 18px; max-height: 90vh; overflow-y: auto; border-top: 1px solid var(--border); }
+    .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .close-x { background: #1e2438; border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .chip { background: rgba(139, 92, 246, 0.18); border: 1px solid rgba(139, 92, 246, 0.45); color: #e9d5ff; padding: 7px 11px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .chip.active { background: #10b981; border-color: #10b981; color: #fff; }
+    .fin-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 10px; background: #15192b; padding: 10px; border-radius: 12px; border: 1px solid rgba(52,211,153,0.4); text-align: center; }
+    .fin-grid span { font-size: 10.5px; color: #94a3b8; display: block; }
+    .fin-grid b { font-size: 13.5px; margin-top: 2px; display: block; }
+    .row-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .tool-btn { background: #1a1f33; border: 1px solid var(--border); color: #fff; padding: 10px; border-radius: 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .lang-item { display: flex; justify-content: space-between; padding: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); cursor: pointer; font-weight: 700; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(10, 12, 22, 0.96); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 0; z-index: 40; }
+    .nav-btn { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+    .nav-btn.active { color: #fbbf24; }
+  </style>
+</head>
+<body>
+<input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhoto(this)" />
+<div class="topbar">
+  <div class="brand">⚡ <span>VOXA AI</span></div>
+  <div style="display:flex;gap:8px;">
+    <button class="lang-btn" id="curLangBtn" onclick="openModal('langModal')">🇺🇿 UZ ▾</button>
+    <button class="pro-badge" onclick="openModal('proModal')">👑 PRO $14.99</button>
+  </div>
+</div>
+<div class="container">
+  <h1 class="hero-title" id="t_title"></h1>
+  <p class="hero-sub" id="t_sub"></p>
+  <div class="share-banner">
+    <div class="share-info"><b id="t_shB"></b><span id="t_shS"></span></div>
+    <button class="share-btn" id="t_shBtn" onclick="shareApp()"></button>
+  </div>
+  <div class="ai-box">
+    <div class="box-top"><span id="t_brain"></span><span style="color:#fbbf24" id="t_free"></span></div>
+    <div class="input-wrap">
+      <textarea id="mainPrompt"></textarea>
+      <div class="side-btns">
+        <button class="icon-btn mic-btn" id="mainMic" onclick="toggleVoice('mainPrompt','mainMic')">🎙️</button>
+        <button class="icon-btn cam-btn" onclick="document.getElementById('photoInput').click()">📷</button>
+      </div>
+    </div>
+    <button class="ask-btn" id="t_ask" onclick="runMainAI()"></button>
+    <div class="ans-box" id="mainAnsBox"></div>
+  </div>
+  <div class="grid" id="gridBox"></div>
+</div>
+<div class="modal" id="catModal">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 id="mTitle" style="color:#fbbf24; font-size:17px;"></h3>
+      <button class="close-x" onclick="closeModal('catModal')">✕</button>
+    </div>
+    <div class="fin-grid" id="finPanel" style="display:none;">
+      <div><span id="f_in_l"></span><b style="color:#34d399" id="f_in">0</b></div>
+      <div><span id="f_out_l"></span><b style="color:#f87171" id="f_out">0</b></div>
+      <div><span id="f_net_l"></span><b style="color:#fbbf24" id="f_net">0</b></div>
+    </div>
+    <div class="chips" id="mChips"></div>
+    <div class="row-btns">
+      <button class="tool-btn" id="mVoice" onclick="toggleVoice('mPrompt','mVoice')"></button>
+      <button class="tool-btn" id="mPhoto" onclick="document.getElementById('photoInput').click()"></button>
+    </div>
+    <textarea id="mPrompt"></textarea>
+    <button class="ask-btn" id="mSubmit" onclick="runModalAI()"></button>
+    <div class="ans-box" id="mAnsBox"></div>
+  </div>
+</div>
+
+<div class="modal" id="langModal">
+  <div class="sheet">
+    <div class="sheet-head"><h3 id="t_langTitle"></h3><button class="close-x" onclick="closeModal('langModal')">✕</button></div>
+    <div class="lang-item" onclick="setLang('uz')"><span>🇺🇿 O'zbekcha</span><span>UZ</span></div>
+    <div class="lang-item" onclick="setLang('en')"><span>🇺🇸 English</span><span>EN</span></div>
+    <div class="lang-item" onclick="setLang('ru')"><span>🇷🇺 Русский</span><span>RU</span></div>
+    <div class="lang-item" onclick="setLang('ar')"><span>🇸🇦 العربية</span><span>AR</span></div>
+    <div class="lang-item" onclick="setLang('de')"><span>🇩🇪 Deutsch</span><span>DE</span></div>
+  </div>
+</div>
+
+<div class="modal" id="proModal">
+  <div class="sheet">
+    <div class="sheet-head"><h3 style="color:#fbbf24;">👑 VOXA PRO — $14.99</h3><button class="close-x" onclick="closeModal('proModal')">✕</button></div>
+    <p id="t_proText" style="font-size:13.5px; line-height:1.6; margin-bottom:14px;"></p>
+    <button class="ask-btn" id="t_proShare" onclick="shareApp()"></button>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="closeModal('catModal')"><span>⚡</span><span id="n_1"></span></button>
+  <button class="nav-btn" onclick="openModal('proModal')"><span>👑</span><span id="n_2"></span></button>
+</div>
+
+<script>
+const LANGS = {
+  uz: {
+    flag: "🇺🇿 UZ ▾", title: "Global AI Yordamchingiz",
+    sub: "Og'zaki Kalkulyator, Rezyume (CV), Avto Usta, Uy Ta'miri va Biznes uchun tezkor AI.",
+    shB: "🎁 2 do'stga ulashing = 3 kun BEPUL", shS: "VOXA PRO barcha funksiyalarini hoziroq oching", shBtn: "🚀 Ulashish",
+    brain: "🧠 Universal AI Miyasi", free: "👑 3 Kun BEPUL PRO",
+    ph: "Savol yozing, xato kodini kiriting yoki gapiring...", ask: "✨ Tezkor AI Javobini Olish",
+    voice: "🎙️ Ovozli Kiritish", photo: "📷 Rasm Skanerlash", submit: "✨ Ekspert Yechimini Olish",
+    mPh: "Gapiring, raqamlarni ayting yoki rasm yuklang...", langTitle: "🌐 Tilni tanlang",
+    n1: "AI Yordamchi", n2: "VOXA PRO", fIn: "Kirim (+)", fOut: "Chiqim (-)", fNet: "Tejash / Foyda",
+    proText: "✅ Og'zaki Moliya & Tejash Kalkulyatori\n✅ 1 daqiqada Professional Rezyume (CV)\n✅ Avto & Uy ustasi bozor narxlari statistikasi\n✅ 12 tilda jonli tarjimon & IELTS 9.0",
+    proShare: "🎁 2 do'stga ulashib 3 kun BEPUL olish",
+    cats: [
+      { id: "fin", icon: "💰", title: "Og'zaki Kalkulyator & Tejash", desc: "Gapirib kirim-chiqim, soliq va tejashni hisoblovchi AI.", chips: ["🎙️ Og'zaki Kirim-Chiqim", "🏦 Tejash Rejasi (20%)", "📊 Oylik Statistika", "🧾 Soliq & Foyda %"] },
+      { id: "cv", icon: "📄", title: "Rezyume (CV) Yaratuvchi", desc: "O'zbek, Rus va Ingliz tillarida 1 daqiqada tayyor CV.", chips: ["📝 Tezkor Rezyume (CV)", "🌍 Inglizcha CV (EU/US)", "💼 Ishga Kirish Xati", "🎯 Suhbat Savollari"] },
+      { id: "car", icon: "🚗", title: "Master Car Mechanic AI", desc: "OBD2 kodlar, motor ovozi va detal bozor narxi statistikasi.", chips: ["🔌 OBD2 Xato Kodi", "🔊 Dvigatel Ovozi", "💵 Detal Bozor Narxi", "⛽ Yoqilg'i Xarajati"] },
+      { id: "home", icon: "🛠️", title: "Uy & Texnika Ustasi", desc: "Kir mashina, konditsioner kodlari va usta haqi statistikasi.", chips: ["🧺 Kir mashina / Konditsioner", "⚡ Santexnika & Elektr", "💰 Usta Narxi Statistikasi", "📸 Detalni Aniqlash"] },
+      { id: "law", icon: "⚖️", title: "Yurist & Biznes Ekspert", desc: "Shartnoma xavf tahlili, ariza yozish va biznes reja.", chips: ["🔍 Shartnoma Xavfi", "📄 Ariza & Da'vo", "💼 Biznes Reja & ROI", "📑 Rasmiy Xat"] },
+      { id: "ielts", icon: "🌍", title: "Sayohat & IELTS 9.0", desc: "12 tilda jonli tarjimon va IELTS imtihon murabbiyi.", chips: ["🌐 Jonli Tarjimon", "🗣️ IELTS Speaking", "✍️ IELTS Writing", "📖 Reading & Listening"] },
+      { id: "edu", icon: "🎓", title: "1-11 Sinf & PhD Tutor", desc: "Rasmdan masala yechish, formulalar va ilmiy maqolalar.", chips: ["📸 Foto Masala Yechish", "📚 Insho & Dissertatsiya", "📐 Formulalar Bazasi", "📝 Imtihon Testi"] },
+      { id: "health", icon: "🩺", title: "Salomatlik & Aqlli Oshxona", desc: "Analiz tahlili va muzlatgichdagi masalliqdan retsept.", chips: ["🧪 Analiz Tahlili", "🧊 Muzlatgichdan Retsept", "🔥 Kaloriya Kalkulyatori", "🥗 Sog'lom Parhez"] }
+    ]
+  },
+  en: {
+    flag: "🇺🇸 EN ▾", title: "Your Global AI Copilot",
+    sub: "Instant Voice Calculator, Resume Builder, Car & Home Repair, and Business AI.",
+    shB: "🎁 Share with 2 friends = 3 Days FREE", shS: "Unlock full VOXA PRO access right now", shBtn: "🚀 Share",
+    brain: "🧠 Universal AI Brain", free: "👑 3 Days FREE PRO",
+    ph: "Type a question, enter error code, or speak...", ask: "✨ Generate Instant AI Answer",
+    voice: "🎙️ Voice Input", photo: "📷 Scan Photo", submit: "✨ Get Expert AI Solution",
+    mPh: "Speak numbers, describe problem, or attach photo...", langTitle: "🌐 Select Language",
+    n1: "AI Copilot", n2: "VOXA PRO", fIn: "Income (+)", fOut: "Expense (-)", fNet: "Savings / Net",
+    proText: "✅ Voice Finance & Savings Calculator\n✅ 1-Minute Pro Resume (CV) Builder\n✅ Real Car & Home Repair Market Price Stats\n✅ 12-Language Translator & IELTS 9.0 Coach",
+    proShare: "🎁 Share with 2 friends for 3 Days FREE",
+    cats: [
+      { id: "fin", icon: "💰", title: "Voice Calculator & Savings", desc: "Speak income & expenses — AI calculates tax & savings live.", chips: ["🎙️ Voice Income/Expense", "🏦 Savings Plan (20%)", "📊 Monthly Stats", "🧾 Tax & Profit %"] },
+      { id: "cv", icon: "📄", title: "Pro Resume (CV) Builder", desc: "Create a job-winning CV in English, Russian, or Uzbek in 1 min.", chips: ["📝 Instant Resume (CV)", "🌍 EU / US Format CV", "💼 Cover Letter", "🎯 Interview Prep"] },
+      { id: "car", icon: "🚗", title: "Master Car Mechanic AI", desc: "OBD2 codes, engine sounds & real repair market price stats.", chips: ["🔌 OBD2 Code Check", "🔊 Engine Sound AI", "💵 Fair Part Price Stats", "⛽ Fuel Cost Tracker"] },
+      { id: "home", icon: "🛠️", title: "Home & Error Code Fixer", desc: "Washer, AC error codes & technician price statistics.", chips: ["🧺 Washer / AC Codes", "⚡ Plumbing & Electric", "💰 Repair Price Stats", "📸 Identify Part"] },
+      { id: "law", icon: "⚖️", title: "Pro Lawyer & Business", desc: "Contract risk scanner, legal drafts & business ROI.", chips: ["🔍 Contract Risk Scan", "📄 Legal Letter Draft", "💼 Business Plan & ROI", "📑 Official Notice"] },
+      { id: "ielts", icon: "🌍", title: "Travel & IELTS 9.0 Coach", desc: "Live 12-language translator & full IELTS exam trainer.", chips: ["🌐 Live Translator", "🗣️ IELTS Speaking", "✍️ IELTS Writing", "📖 Reading & Listening"] },
+      { id: "edu", icon: "🎓", title: "1-11 Grade & PhD Tutor", desc: "Photo math solver, formulas & academic research helper.", chips: ["📸 Photo Math Solver", "📚 Essay & Thesis", "📐 Formula Database", "📝 Practice Exam"] },
+      { id: "health", icon: "🩺", title: "Health & Smart Chef", desc: "Lab test explainer & fridge-to-recipe AI.", chips: ["🧪 Lab Test Explainer", "🧊 Fridge-to-Recipe", "🔥 Calorie Calculator", "🥗 Diet Planner"] }
+    ]
+  },
+  ru: {
+    flag: "🇷🇺 RU ▾", title: "Ваш Глобальный ИИ-Помощник",
+    sub: "Голосовой Калькулятор, Резюме (CV), Автомеханик, Ремонт и Бизнес ИИ.",
+    shB: "🎁 Поделитесь с 2 друзьями = 3 дня БЕСПЛАТНО", shS: "Откройте полный доступ VOXA PRO прямо сейчас", shBtn: "🚀 Поделиться",
+    brain: "🧠 Универсальный ИИ Мозг", free: "👑 3 Дня БЕСПЛАТНО",
+    ph: "Напишите вопрос, код ошибки или скажите голосом...", ask: "✨ Получить Мгновенный Ответ ИИ",
+    voice: "🎙️ Голосовой Ввод", photo: "📷 Сканировать Фото", submit: "✨ Получить Решение Эксперта",
+    mPh: "Продиктуйте цифры, опишите проблему или загрузите фото...", langTitle: "🌐 Выберите язык",
+    n1: "ИИ Помощник", n2: "VOXA PRO", fIn: "Доход (+)", fOut: "Расход (-)", fNet: "Накопления",
+    proText: "✅ Голосовой Финансовый Калькулятор\n✅ Создание Профессионального Резюме (CV)\n✅ Статистика рыночных цен авто и ремонта\n✅ Живой переводчик (12 языков) и IELTS 9.0",
+    proShare: "🎁 Поделиться с 2 друзьями = 3 дня БЕСПЛАТНО",
+    cats: [
+      { id: "fin", icon: "💰", title: "Голосовой Калькулятор & Бюджет", desc: "Диктуйте доходы и расходы — ИИ считает прибыль и накопления.", chips: ["🎙️ Голосовой Учет", "🏦 План Накоплений (20%)", "📊 Статистика за Месяц", "🧾 Налоги и Прибыль"] },
+      { id: "cv", icon: "📄", title: "Создатель Резюме (CV)", desc: "Готовое резюме на русском, английском и узбекском за 1 минуту.", chips: ["📝 Быстрое Резюме (CV)", "🌍 Резюме на Английском", "💼 Сопроводительное Письмо", "🎯 Вопросы Собеседования"] },
+      { id: "car", icon: "🚗", title: "Автомеханик Эксперт ИИ", desc: "Коды OBD2, звук мотора и рыночные цены запчастей.", chips: ["🔌 Код Ошибки OBD2", "🔊 Звук Двигателя", "💵 Рыночная Цена Детали", "⛽ Расход Топлива"] },
+      { id: "home", icon: "🛠️", title: "Домашний Мастер & Коды", desc: "Ошибки стиральных машин, кондиционеров и цены мастеров.", chips: ["🧺 Стиралка / Кондиционер", "⚡ Электрика и Сантехника", "💰 Статистика Цен", "📸 Определить Деталь"] },
+      { id: "law", icon: "⚖️", title: "Юрист и Бизнес", desc: "Проверка рисков в договорах, иски и бизнес-планы.", chips: ["🔍 Проверка Договора", "📄 Заявление / Иск", "💼 Бизнес-план и ROI", "📑 Официальное Письмо"] },
+      { id: "ielts", icon: "🌍", title: "Переводчик & IELTS 9.0", desc: "Живой переводчик на 12 языков и тренажер IELTS.", chips: ["🌐 Живой Переводчик", "🗣️ IELTS Speaking", "✍️ IELTS Writing", "📖 Reading & Listening"] },
+      { id: "edu", icon: "🎓", title: "Репетитор 1-11 Класс & PhD", desc: "Решение задач по фото, формулы и научные работы.", chips: ["📸 Решение по Фото", "📚 Эссе и Диссертация", "📐 База Формул", "📝 Тест для Проверки"] },
+      { id: "health", icon: "🩺", title: "Здоровье & Умный Шеф", desc: "Расшифровка анализов и рецепты из продуктов в холодильнике.", chips: ["🧪 Расшифровка Анализов", "🧊 Рецепт из Холодильника", "🔥 Калькулятор Калорий", "🥗 План Питания"] }
+    ]
+  },
+  ar: {
+    flag: "🇸🇦 AR ▾", title: "مساعد الذكاء الاصطناعي العالمي",
+    sub: "حاسبة صوتية، منشئ السيرة الذاتية، ميكانيكي سيارات، إصلاح منازل وأعمال.",
+    shB: "🎁 شارك مع صديقين = 3 أيام مجاناً", shS: "افتح جميع ميزات VOXA PRO الآن", shBtn: "🚀 مشاركة",
+    brain: "🧠 عقل الذكاء الاصطناعي الشامل", free: "👑 3 أيام مجاناً PRO",
+    ph: "اكتب سؤالاً، أدخل رمز الخطأ، أو تحدث...", ask: "✨ احصل على إجابة فورية",
+    voice: "🎙️ إدخال صوتي", photo: "📷 مسح صورة", submit: "✨ احصل على حل الخبير",
+    mPh: "تحدث بالأرقام أو صف المشكلة أو أرفق صورة...", langTitle: "🌐 اختر اللغة",
+    n1: "المساعد الذكي", n2: "VOXA PRO", fIn: "الدخل (+)", fOut: "المصاريف (-)", fNet: "التوفير / الربح",
+    proText: "✅ حاسبة المالية والتوفير الصوتية\n✅ إنشاء سيرة ذاتية احترافية في دقيقة\n✅ إحصائيات أسعار قطع الغيار والصيانة\n✅ مترجم فوري لـ 12 لغة ومدرب IELTS 9.0",
+    proShare: "🎁 شارك مع صديقين واحصل على 3 أيام مجاناً",
+    cats: [
+      { id: "fin", icon: "💰", title: "الحاسبة الصوتية والتوفير", desc: "تحدث بالدخل والمصاريف ليحسب الذكاء الاصطناعي الأرباح والتوفير.", chips: ["🎙️ حاسبة الدخل والمصاريف", "🏦 خطة التوفير (20%)", "📊 إحصائيات شهرية", "🧾 الضرائب والأرباح"] },
+      { id: "cv", icon: "📄", title: "منشئ السيرة الذاتية (CV)", desc: "سيرة ذاتية احترافية بالعربية والإنجليزية في دقيقة واحدة.", chips: ["📝 سيرة ذاتية سريعة", "🌍 سيرة ذاتية بالإنجليزية", "💼 خطاب تقديم للوظيفة", "🎯 أسئلة المقابلة"] },
+      { id: "car", icon: "🚗", title: "خبير ميكانيكا السيارات", desc: "أكواد OBD2 وأصوات المحرك وإحصائيات أسعار قطع الغيار.", chips: ["🔌 فحص كود OBD2", "🔊 صوت المحرك", "💵 أسعار القطع", "⛽ استهلاك الوقود"] },
+      { id: "home", icon: "🛠️", title: "إصلاح المنزل والأجهزة", desc: "رموز أعطال الغسالات والمكيفات وأسعار الصيانة.", chips: ["🧺 غسالة / مكيف", "⚡ كهرباء وسباكة", "💰 أسعار الصيانة", "📸 تحديد القطعة"] },
+      { id: "law", icon: "⚖️", title: "المحامي والأعمال", desc: "فحص مخاطر العقود وصياغة المستندات وخطط العمل.", chips: ["🔍 فحص العقود", "📄 صياغة خطاب قانوني", "💼 خطة عمل", "📑 إشعار رسمي"] },
+      { id: "ielts", icon: "🌍", title: "مترجم السفر و IELTS 9.0", desc: "مترجم فوري لـ 12 لغة ومدرب شامل لاختبار IELTS.", chips: ["🌐 مترجم فوري", "🗣️ محادثة IELTS", "✍️ كتابة IELTS", "📖 قراءة واستماع"] },
+      { id: "edu", icon: "🎓", title: "معلم المدارس والدكتوراه", desc: "حل المسائل بالصورة والقوانين والأبحاث العلمية.", chips: ["📸 حل بالصورة", "📚 مقالات وأبحاث", "📐 قاعدة القوانين", "📝 اختبار تجريبي"] },
+      { id: "health", icon: "🩺", title: "الصحة والطاهي الذكي", desc: "شرح التحاليل الطبية ووصفات من مكونات ثلاجتك.", chips: ["🧪 شرح التحاليل", "🧊 وصفة من الثلاجة", "🔥 حاسبة السعرات", "🥗 نظام غذائي"] }
+    ]
+  },
+  de: {
+    flag: "🇩🇪 DE ▾", title: "Ihr Globaler KI-Assistent",
+    sub: "Sprachrechner, Lebenslauf-Generator, KFZ-Meister, Hausreparatur & Business-KI.",
+    shB: "🎁 Mit 2 Freunden teilen = 3 Tage GRATIS", shS: "Schalten Sie jetzt alle VOXA PRO-Funktionen frei", shBtn: "🚀 Teilen",
+    brain: "🧠 Universelles KI-Gehirn", free: "👑 3 Tage GRATIS PRO",
+    ph: "Frage eingeben, Fehlercode tippen oder sprechen...", ask: "✨ Sofortige KI-Antwort erhalten",
+    voice: "🎙️ Spracheingabe", photo: "📷 Foto scannen", submit: "✨ Expertenlösung erhalten",
+    mPh: "Zahlen sprechen, Problem beschreiben oder Foto anhängen...", langTitle: "🌐 Sprache wählen",
+    n1: "KI-Assistent", n2: "VOXA PRO", fIn: "Einnahmen (+)", fOut: "Ausgaben (-)", fNet: "Ersparnis / Gewinn",
+    proText: "✅ Sprach-Finanz- & Sparrechner\n✅ Profi-Lebenslauf (CV) in 1 Minute\n✅ Echte Marktpreise für Auto & Reparaturen\n✅ 12-Sprachen-Übersetzer & IELTS 9.0 Coach",
+    proShare: "🎁 Mit 2 Freunden teilen für 3 Tage GRATIS",
+    cats: [
+      { id: "fin", icon: "💰", title: "Sprachrechner & Sparen", desc: "Einnahmen & Ausgaben sprechen — KI berechnet Gewinn & Sparrate.", chips: ["🎙️ Sprach-Buchhaltung", "🏦 Sparplan (20%)", "📊 Monatsstatistik", "🧾 Steuer & Gewinn"] },
+      { id: "cv", icon: "📄", title: "Lebenslauf (CV) Generator", desc: "Professioneller Lebenslauf in 1 Minute per Sprache oder Text.", chips: ["📝 Sofort-Lebenslauf", "🌍 Internationaler CV", "💼 Anschreiben", "🎯 Vorstellungsgespräch"] },
+      { id: "car", icon: "🚗", title: "KFZ-Meister KI", desc: "OBD2-Codes, Motorgeräusche & Marktpreis-Statistik für Teile.", chips: ["🔌 OBD2-Code prüfen", "🔊 Motorgeräusch", "💵 Ersatzteil-Preise", "⛽ Kraftstoff-Rechner"] },
+      { id: "home", icon: "🛠️", title: "Haus & Geräte-Reparatur", desc: "Fehlercodes für Waschmaschine, Klima & Handwerkerpreise.", chips: ["🧺 Waschmaschine / Klima", "⚡ Elektrik & Sanitär", "💰 Handwerker-Preise", "📸 Teil erkennen"] },
+      { id: "law", icon: "⚖️", title: "Anwalt & Business", desc: "Vertragsrisiko-Check, Rechtstexte & Businessplan.", chips: ["🔍 Vertrags-Check", "📄 Rechtsschreiben", "💼 Businessplan & ROI", "📑 Offizielles Schreiben"] },
+      { id: "ielts", icon: "🌍", title: "Reise-Dolmetscher & IELTS 9.0", desc: "Live-Übersetzer (12 Sprachen) & kompletter IELTS-Coach.", chips: ["🌐 Live-Übersetzer", "🗣️ IELTS Speaking", "✍️ IELTS Writing", "📖 Reading & Listening"] },
+      { id: "edu", icon: "🎓", title: "Schul- & PhD-Tutor", desc: "Mathe-Löser per Foto, Formeln & wissenschaftliche Arbeiten.", chips: ["📸 Foto-Mathelöser", "📚 Aufsatz & Thesis", "📐 Formelsammlung", "📝 Prüfungstest"] },
+      { id: "health", icon: "🩺", title: "Gesundheit & Smart-Koch", desc: "Laborwerte erklären & Rezepte aus Ihrem Kühlschrank.", chips: ["🧪 Laborwerte-Check", "🧊 Kühlschrank-Rezept", "🔥 Kalorienrechner", "🥗 Ernährungsplan"] }
+    ]
+  }
+};
+
+let curLang = 'uz', activeCat = null;
+
+function setLang(l) {
+  curLang = l; const d = LANGS[l];
+  document.documentElement.dir = (l === 'ar') ? 'rtl' : 'ltr';
+  document.getElementById('curLangBtn').innerText = d.flag;
+  document.getElementById('t_title').innerText = d.title;
+  document.getElementById('t_sub').innerText = d.sub;
+  document.getElementById('t_shB').innerText = d.shB;
+  document.getElementById('t_shS').innerText = d.shS;
+  document.getElementById('t_shBtn').innerText = d.shBtn;
+  document.getElementById('t_brain').innerText = d.brain;
+  document.getElementById('t_free').innerText = d.free;
+  document.getElementById('mainPrompt').placeholder = d.ph;
+  document.getElementById('t_ask').innerText = d.ask;
+  document.getElementById('mVoice').innerText = d.voice;
+  document.getElementById('mPhoto').innerText = d.photo;
+  document.getElementById('mSubmit').innerText = d.submit;
+  document.getElementById('mPrompt').placeholder = d.mPh;
+  document.getElementById('t_langTitle').innerText = d.langTitle;
+  document.getElementById('n_1').innerText = d.n1;
+  document.getElementById('n_2').innerText = d.n2;
+  document.getElementById('f_in_l').innerText = d.fIn;
+  document.getElementById('f_out_l').innerText = d.fOut;
+  document.getElementById('f_net_l').innerText = d.fNet;
+  document.getElementById('t_proText').innerText = d.proText;
+  document.getElementById('t_proShare').innerText = d.proShare;
+  document.getElementById('gridBox').innerHTML = d.cats.map((c, i) => `<div class="card" onclick="openCat(${i})"><div class="card-icon">${c.icon}</div><div class="card-title">${c.title}</div><div class="card-desc">${c.desc}</div></div>`).join('');
+  closeModal('langModal');
+}
+
+function openCat(i) {
+  activeCat = LANGS[curLang].cats[i];
+  document.getElementById('mTitle').innerText = `${activeCat.icon} ${activeCat.title}`;
+  document.getElementById('mPrompt').value = '';
+  document.getElementById('mAnsBox').style.display = 'none';
+  document.getElementById('finPanel').style.display = (activeCat.id === 'fin') ? 'grid' : 'none';
+  document.getElementById('mChips').innerHTML = activeCat.chips.map((t, idx) => `<div class="chip ${idx===0?'active':''}" onclick="pickChip(this,'${t}')">${t}</div>`).join('');
+  openModal('catModal');
+}
+
+function pickChip(el, t) {
+  document.querySelectorAll('#mChips .chip').forEach(x => x.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('mPrompt').value = t + ': ';
+}
+
+document.getElementById('mPrompt').addEventListener('input', function() {
+  if (!activeCat || activeCat.id !== 'fin') return;
+  const val = this.value.toLowerCase(), nums = val.match(/\d+/g);
+  if (nums) {
+    const m = (val.includes('mln') || val.includes('million')) ? 1000000 : (val.includes('ming') ? 1000 : 1);
+    const v1 = parseInt(nums) * m, v2 = nums ? parseInt(nums) * (val.includes('ming') ? 1000 : 1) : 0;
+    document.getElementById('f_in').innerText = v1.toLocaleString();
+    document.getElementById('f_out').innerText = v2.toLocaleString();
+    document.getElementById('f_net').innerText = (v1 - v2).toLocaleString();
+  }
+});
+
+function toggleVoice(tId, bId) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return alert("Ovozli kiritish qo'llab-quvvatlanmaydi.");
+  const r = new SR(), btn = document.getElementById(bId);
+  r.lang = curLang === 'uz' ? 'uz-UZ' : curLang === 'ru' ? 'ru-RU' : curLang === 'ar' ? 'ar-SA' : curLang === 'de' ? 'de-DE' : 'en-US';
+  btn.classList.add('rec');
+  r.onresult = (e) => { const ta = document.getElementById(tId); ta.value += (ta.value ? ' ' : '') + e.results.transcript; ta.dispatchEvent(new Event('input')); btn.classList.remove('rec'); };
+  r.onerror = () => btn.classList.remove('rec');
+  r.start();
+}
+
+function handlePhoto(inp) {
+  if (inp.files && inp.files) {
+    const t = document.getElementById('catModal').classList.contains('active') ? 'mPrompt' : 'mainPrompt';
+    document.getElementById(t).value = `[📷 ${inp.files.name}] Ushbu rasmni tahlil qil.`;
+  }
+}
+
+function runMainAI() {
+  const q = document.getElementById('mainPrompt').value.trim(); if (!q) return;
+  const b = document.getElementById('mainAnsBox'); b.style.display = 'block';
+  b.innerText = `⚡ VOXA AI [${curLang.toUpperCase()}]:\n"${q}" bo'yicha javob tayyor.`;
+}
+
+function runModalAI() {
+  const q = document.getElementById('mPrompt').value.trim(); if (!q) return;
+  const b = document.getElementById('mAnsBox'); b.style.display = 'block';
+  b.innerText = `${activeCat.icon} ${activeCat.title}:\n"${q}" bo'yicha ekspert tahlili va statistika tayyor.`;
+}
+
+function shareApp() { window.open("https://t.me!", "_blank"); }
+function openModal(id) { document.getElementById(id).classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+setLang('uz');
+</script>
+</body>
+</html>
