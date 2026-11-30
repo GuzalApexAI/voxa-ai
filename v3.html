@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+7<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -552,6 +552,74 @@ document.addEventListener("DOMContentLoaded", () => {
     
     cleanBtn.disabled = false;
   });
+});
+</script>
+<script>
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    const buttons = Array.from(document.querySelectorAll("button"));
+    const genBtn = buttons.find(b => b.textContent.includes("Generate 4K") || b.textContent.includes("Generating 4K"));
+    if (!genBtn) return;
+
+    const cleanBtn = genBtn.cloneNode(true);
+    genBtn.parentNode.replaceChild(cleanBtn, genBtn);
+
+    const canvas = document.querySelector("canvas");
+    const inputs = Array.from(document.querySelectorAll("input[type='text'], textarea"));
+    const promptInput = inputs[0];
+    const brandInput = inputs[1];
+
+    cleanBtn.addEventListener("click", async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      const promptText = promptInput && promptInput.value.trim()
+        ? promptInput.value.trim()
+        : "3D luxury golden lion emblem, dark background";
+      const brandText = brandInput && brandInput.value.trim() ? brandInput.value.trim() : "";
+
+      cleanBtn.disabled = true;
+      cleanBtn.innerHTML = "⏳ Generating 4K Art...";
+
+      const seed = Math.floor(Math.random() * 999999);
+      const encodedPrompt = encodeURIComponent(promptText + ", 4k, studio lighting, masterpiece");
+      const imageUrl = `https://pollinations.ai{encodedPrompt}?width=1024&height=1024&seed=${seed}&nologo=true`;
+
+      try {
+        const response = await fetch(imageUrl);
+        if (!response.ok) throw new Error("Server error");
+        const blob = await response.blob();
+        const objectURL = URL.createObjectURL(blob);
+
+        const img = new Image();
+        img.onload = () => {
+          if (canvas) {
+            const ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            if (brandText) {
+              ctx.font = `bold ${Math.floor(canvas.width * 0.11)}px sans-serif`;
+              ctx.fillStyle = "#FFC107";
+              ctx.textAlign = "center";
+              ctx.shadowColor = "rgba(0,0,0,0.85)";
+              ctx.shadowBlur = 12;
+              ctx.fillText(brandText, canvas.width / 2, canvas.height * 0.85);
+            }
+          }
+          cleanBtn.innerHTML = "✨ Generate 4K Image";
+          cleanBtn.disabled = false;
+        };
+        img.src = objectURL;
+      } catch (err) {
+        cleanBtn.innerHTML = "⚠️ Server busy, tap Generate again";
+        cleanBtn.disabled = false;
+        setTimeout(() => {
+          cleanBtn.innerHTML = "✨ Generate 4K Image";
+        }, 3000);
+      }
+    });
+  }, 500);
 });
 </script>
 
