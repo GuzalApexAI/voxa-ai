@@ -1309,6 +1309,61 @@ renderLangs();
   window.renderAllLangs();
 })();
 </script>
+<!-- VOXA BUTTONS & AUDIO FIX (</body> DAN OLDIN QO'YING) -->
+<script>
+(function() {
+  // 1. Ovozli o'qish (Listen) — Android va Telegram uchun
+  window.speakText = function(elId) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    const fullText = el.innerText.replace(/[#*•🔍🚨🛠️💰⚡]/g, '').trim();
+    if (!fullText) return;
+    const code = localStorage.getItem('voxa_lang') || 'en';
+    const speechMap = { en:'en-US', uz:'uz-UZ', ru:'ru-RU', ar:'ar-SA', tr:'tr-TR', es:'es-ES', de:'de-DE', fr:'fr-FR', ko:'ko-KR', ja:'ja-JP', zh:'zh-CN', uk:'uk-UA' };
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(fullText.slice(0, 700));
+      utter.lang = speechMap[code] || 'en-US';
+      utter.rate = 0.96;
+      const voices = window.speechSynthesis.getVoices();
+      const match = voices.find(function(v) { return v.lang.toLowerCase().startsWith(code); });
+      if (match) utter.voice = match;
+      window.speechSynthesis.speak(utter);
+    } else {
+      alert("Audio not supported on this browser.");
+    }
+  };
+
+  // 2. Saqlash (Save)
+  window.saveCurrent = function(qId, aId) {
+    const qEl = document.getElementById(qId);
+    const aEl = document.getElementById(aId);
+    if (!aEl || !aEl.innerText.trim()) return;
+    const q = (qEl ? qEl.value.trim() : '') || "Diagnostic Report";
+    const list = JSON.parse(localStorage.getItem('voxa_vault') || '[]');
+    list.unshift({ q: q.slice(0, 70), a: aEl.innerText, date: new Date().toLocaleDateString() });
+    localStorage.setItem('voxa_vault', JSON.stringify(list.slice(0, 50)));
+    alert("✅ Saved to Vault!");
+  };
+
+  // 3. Pastki AI Copilot va Saved Vault tugmalari
+  window.switchTab = function(tab) {
+    document.getElementById('mainView').style.display = tab === 'home' ? 'block' : 'none';
+    document.getElementById('savedView').style.display = tab === 'saved' ? 'block' : 'none';
+    document.getElementById('navHome').classList.toggle('active', tab === 'home');
+    document.getElementById('navSaved').classList.toggle('active', tab === 'saved');
+    if (tab === 'saved') {
+      const list = JSON.parse(localStorage.getItem('voxa_vault') || '[]');
+      document.getElementById('savedList').innerHTML = list.length
+        ? list.map(function(item) {
+            return '<div class="ai-box"><div style="color:#fbbf24;font-weight:700;font-size:13px;margin-bottom:6px;">📌 ' + item.q + ' (' + item.date + ')</div><div style="font-size:13px;color:#cbd5e1;line-height:1.5;">' + item.a.replace(/\n/g, '<br>') + '</div></div>';
+          }).join('')
+        : '<p style="color:#94a3b8;font-size:14px;">No saved items yet.</p>';
+    }
+  };
+})();
+</script>
 
 </body>
 </html>
