@@ -608,6 +608,158 @@ renderLangs();
   };
 })();
 </script>
+<!-- VOXA PRO FIX (</body> DAN OLDIN QO'YING) -->
+<script>
+(function() {
+  // OpenRouter (openrouter.ai) bepul API kalitingizni shu yerga qo'ysangiz rasmni ko'z bilan ko'radi:
+  const OPENROUTER_KEY = "";
+
+  let fixedPhotoBase64 = null;
+  let fixedPhotoFile = null;
+
+  const gf = document.getElementById('globalFile');
+  if (gf) {
+    gf.onchange = function(e) {
+      const file = e.target.files.item(0);
+      if (!file) return;
+      fixedPhotoFile = file;
+      const box = document.getElementById(window.targetInputId || 'expPrompt');
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, 512 / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          fixedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.78);
+          if (box && !box.value.includes('Photo Ready')) {
+            box.value = "[📷 Photo Ready ✅] " + box.value;
+          }
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    };
+  }
+
+  // 12 tilni 100% sinxron almashtirish
+  window.setLang = function(code) {
+    localStorage.setItem('voxa_lang', code);
+    const flags = { en:'🇺🇸 EN', uz:'🇺🇿 UZ', ru:'🇷🇺 RU', ar:'🇸🇦 AR', tr:'🇹🇷 TR', es:'🇪🇸 ES', de:'🇩🇪 DE', fr:'🇫🇷 FR', ko:'🇰🇷 KO', ja:'🇯🇵 JA', zh:'🇨🇳 ZH', uk:'🇺🇦 UK' };
+    const btn = document.getElementById('curLangBtn');
+    if (btn) btn.innerText = (flags[code] || '🇺🇸 EN') + ' ▾';
+    closeModal('langModal');
+  };
+
+  const savedCode = localStorage.getItem('voxa_lang') || 'en';
+  const flagsInit = { en:'🇺🇸 EN', uz:'🇺🇿 UZ', ru:'🇷🇺 RU', ar:'🇸🇦 AR', tr:'🇹🇷 TR', es:'🇪🇸 ES', de:'🇩🇪 DE', fr:'🇫🇷 FR', ko:'🇰🇷 KO', ja:'🇯🇵 JA', zh:'🇨🇳 ZH', uk:'🇺🇦 UK' };
+  const langBtnInit = document.getElementById('curLangBtn');
+  if (langBtnInit) langBtnInit.innerText = (flagsInit[savedCode] || '🇺🇸 EN') + ' ▾';
+
+  window.openModal = function(id) { document.getElementById(id).classList.add('active'); };
+  window.closeModal = function(id) { document.getElementById(id).classList.remove('active'); };
+  window.openTribute = function() {
+    const u = 'https://' + 't.me/tribute/app?startapp=s1dl3';
+    window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp.openTelegramLink(u) : window.open(u, '_blank');
+  };
+  window.shareApp = function() {
+    const u = 'https://' + 't.me/share/url?url=' + encodeURIComponent('https://' + 't.me/VoxaCopilot_bot') + '&text=' + encodeURIComponent('⚡ VOXA AI — Master Car Mechanic, Home Repair, School-to-PhD & 12-Lang Voice AI Copilot!');
+    window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp.openTelegramLink(u) : window.open(u, '_blank');
+  };
+  window.triggerPhoto = function(inputId) {
+    window.targetInputId = inputId;
+    document.getElementById('globalFile').click();
+  };
+
+  window.runAI = async function(sector, inputId, ansBoxId, ansTextId) {
+    const rawText = document.getElementById(inputId).value.trim();
+    if (!rawText && !fixedPhotoBase64) { alert("Please type, speak, or attach a photo!"); return; }
+
+    const ansBox = document.getElementById(ansBoxId);
+    const ansText = document.getElementById(ansTextId);
+    const code = localStorage.getItem('voxa_lang') || 'en';
+    const names = { en:'English', uz:'Uzbek', ru:'Russian', ar:'Arabic', tr:'Turkish', es:'Spanish', de:'German', fr:'French', ko:'Korean', ja:'Japanese', zh:'Chinese', uk:'Ukrainian' };
+    const langName = names[code] || 'English';
+
+    ansBox.style.display = 'block';
+    ansText.innerHTML = '<span style="color:#c084fc;">⏳ VOXA PRO (' + langName + ') analyzing...</span>';
+
+    const sysPrompt = "You are VOXA PRO — Chief Automotive Factory Engineer, Harvard Professor & Master Specialist. CRITICAL: You MUST write your ENTIRE response in " + langName + " language ONLY. Never use any other language.";
+    const cleanPrompt = rawText.replace('[📷 Photo Ready ✅]', '').replace('[📷 Photo attached]', '').trim() || "Analyze the uploaded part/problem and give exact diagnosis, safety risk, step-by-step repair, and fair cost.";
+
+    let reply = "";
+
+    // 1-KANAL: OpenRouter Vision API (O'zbekistonda 100% ishlaydi)
+    if (OPENROUTER_KEY) {
+      try {
+        const userContent = [{ type: "text", text: cleanPrompt }];
+        if (fixedPhotoBase64) userContent.push({ type: "image_url", image_url: { url: fixedPhotoBase64 } });
+        const orRes = await fetch('https://' + 'openrouter.ai/api/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + OPENROUTER_KEY },
+          body: JSON.stringify({
+            model: 'google/gemini-2.0-flash-exp:free',
+            messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userContent }]
+          })
+        });
+        if (orRes.ok) {
+          const orData = await orRes.json();
+          reply = orData.choices?.at(0)?.message?.content || "";
+        }
+      } catch (e) {}
+    }
+
+    // 2-KANAL: Kalitsiz zaxira (OCR Vision + Pollinations Chief Engineer)
+    if (!reply) {
+      let ocrText = "";
+      if (fixedPhotoFile) {
+        try {
+          const fd = new FormData();
+          fd.append('file', fixedPhotoFile);
+          fd.append('apikey', 'helloworld');
+          const oRes = await fetch('https://' + 'api.ocr.space/parse/image', { method: 'POST', body: fd });
+          const oJson = await oRes.json();
+          ocrText = oJson.ParsedResults?.at(0)?.ParsedText || "";
+        } catch (e) {}
+      }
+
+      const finalQuery = fixedPhotoFile
+        ? sysPrompt + "\n\nUser uploaded a photo. Scanned label/part number from photo: \"" + ocrText.trim() + "\". User note: \"" + cleanPrompt + "\". Identify this exact part/problem as a Chief Factory Engineer and provide full diagnosis, safety warning, repair steps, and fair cost."
+        : sysPrompt + "\n\nQuestion: " + cleanPrompt;
+
+      try {
+        const res = await fetch('https://' + 'text.pollinations.ai' + '/' + encodeURIComponent(finalQuery));
+        if (res.ok) reply = await res.text();
+      } catch (e) {}
+    }
+
+    ansText.innerHTML = (reply || "⚠️ Network busy, please try again.").replace(/\*\*(.*?)\*\*/g, '<b style="color:#fbbf24;">$1</b>').replace(/\n/g, '<br>');
+    fixedPhotoBase64 = null;
+    fixedPhotoFile = null;
+  };
+
+  // 12 tilda gapiradigan Listen ovozi
+  window.speakText = function(elId) {
+    const fullText = document.getElementById(elId).innerText.replace(/[#*•🔍🚨🛠️💰⚡]/g, '').trim();
+    if (!fullText) return;
+    const code = localStorage.getItem('voxa_lang') || 'en';
+    const chunks = fullText.match(/.{1,180}(\s|$)/g) || [fullText.slice(0, 180)];
+    let idx = 0;
+    function playNext() {
+      if (idx >= chunks.length || idx >= 5) return;
+      const ttsUrl = 'https://' + '://google.com' + code + '&q=' + encodeURIComponent(chunks.at(idx).trim());
+      const audio = new Audio(ttsUrl);
+      idx++;
+      audio.onended = playNext;
+      audio.play().catch(() => {});
+    }
+    playNext();
+  };
+})();
+</script>
 
 </body>
 </html>
