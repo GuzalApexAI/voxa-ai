@@ -991,6 +991,99 @@ window.addEventListener("load", () => {
   }
 });
 </script>
+<script>
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    const TRIBUTE_URL = "https://t.me";
+    const BOT_URL = "https://t.me/VoxaCopilot_bot";
+
+    // 1. PRO tugmalarini bosganda SRAZU Tribute to'lov oynasiga kiritish
+    function goTributeNow(e) {
+      if (e) { e.preventDefault(); e.stopImmediatePropagation(); }
+      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+        window.Telegram.WebApp.openTelegramLink(TRIBUTE_URL);
+      } else {
+        window.location.href = TRIBUTE_URL;
+      }
+    }
+
+    const proTopBtn = document.getElementById("proTopBtn");
+    if (proTopBtn) {
+      proTopBtn.onclick = goTributeNow;
+    }
+
+    document.querySelectorAll(".nav-item").forEach(item => {
+      if (item.textContent.includes("PRO")) {
+        item.onclick = goTributeNow;
+      }
+    });
+
+    // 2. Share tugmasini bosganda SRAZU Telegram kontaktlar ro'yxatini ochish
+    function shareToContactsNow(e) {
+      if (e) { e.preventDefault(); e.stopImmediatePropagation(); }
+      const text = encodeURIComponent("⚡ Try VOXA AI — Car Mechanic, Home Repair, School to PhD & 12-Lang Voice AI!");
+      const tgAppShare = `tg://msg_url?url=${encodeURIComponent(BOT_URL)}&text=${text}`;
+      const webShare = `https://t.me{encodeURIComponent(BOT_URL)}&text=${text}`;
+
+      // 3 kunlik bepul PRO berish
+      localStorage.setItem("voxa_pro_until", (Date.now() + 3 * 86400000).toString());
+      localStorage.setItem("voxa_free", "999");
+      const badge = document.getElementById("trialCounter");
+      if (badge) badge.innerText = "👑 3 Days FREE PRO Active!";
+      const lbl = document.getElementById("freeDaysLabel");
+      if (lbl) lbl.innerText = "✅ 3 Days FREE PRO Unlocked!";
+
+      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+        window.Telegram.WebApp.openTelegramLink(webShare);
+      } else {
+        window.location.href = tgAppShare;
+        setTimeout(() => { window.open(webShare, "_blank"); }, 600);
+      }
+    }
+
+    const homeShare = document.getElementById("homeShareBtn");
+    if (homeShare) homeShare.onclick = shareToContactsNow;
+    const modalShare = document.getElementById("shareFreeBtn");
+    if (modalShare) modalShare.onclick = shareToContactsNow;
+
+    // 3. Bo'limlar ichiga ham Ovoz (Mic) va Kamera tugmalarini qo'shish
+    const catInput = document.getElementById("catInput");
+    if (catInput && !document.getElementById("catToolsRow")) {
+      const row = document.createElement("div");
+      row.id = "catToolsRow";
+      row.style.cssText = "display:flex; gap:8px; margin-bottom:10px;";
+      row.innerHTML = `
+        <button type="button" id="catMicBtn" style="flex:1; padding:9px; border-radius:10px; border:1px solid #8b5cf6; background:rgba(139,92,246,0.2); color:#fff; font-weight:700; cursor:pointer;">🎙️ Voice Input</button>
+        <label style="flex:1; padding:9px; border-radius:10px; border:1px solid #313852; background:#1e2230; color:#fff; font-weight:700; text-align:center; cursor:pointer;">
+          📷 Scan Photo
+          <input type="file" id="catImgInput" accept="image/*" style="display:none;" />
+        </label>
+      `;
+      catInput.parentNode.insertBefore(row, catInput);
+
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SR) {
+        const rec = new SR();
+        document.getElementById("catMicBtn").onclick = () => {
+          document.getElementById("catMicBtn").innerText = "🔴 Listening...";
+          rec.start();
+        };
+        rec.onresult = (ev) => {
+          catInput.value = ev.results.transcript;
+          document.getElementById("catMicBtn").innerText = "🎙️ Voice Input";
+        };
+        rec.onend = () => { document.getElementById("catMicBtn").innerText = "🎙️ Voice Input"; };
+      }
+
+      document.getElementById("catImgInput").onchange = (ev) => {
+        if (ev.target.files) {
+          catInput.value = "[📷 Photo attached] " + (catInput.value || "Analyze this photo and explain the problem & solution.");
+        }
+      };
+    }
+  }, 400);
+});
+</script>
 
 </body>
 </html>
