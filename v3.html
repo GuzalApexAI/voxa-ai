@@ -774,5 +774,223 @@
     }
   }
 </script>
+<script>
+window.addEventListener("load", () => {
+  const TRIBUTE_LINK = "https://t.me";
+  const BOT_SHARE_LINK = "https://t.me";
+
+  // 1. Narxni Tribute'dagi haqiqiy tariflarga ($29/mo | $199/yr) moslash
+  const proTop = document.getElementById("proTopBtn");
+  if (proTop) proTop.innerHTML = "👑 PRO $29";
+
+  const paywallBox = document.querySelector(".paywall-box");
+  if (paywallBox) {
+    paywallBox.innerHTML = `
+      <div style="font-size:21px; font-weight:800; margin-bottom:4px;">👑 Voxa AI PRO Club</div>
+      <div style="font-size:12.5px; color:#cbd5e1; margin-bottom:12px;">Unlimited Voice, Photo & Text AI. Replaces 6 expensive apps.</div>
+      
+      <div style="background:rgba(16,185,129,0.12); border:1px solid #10b981; border-radius:12px; padding:10px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-size:12px; font-weight:800; color:#34d399;">🎁 Get 3 Days FREE PRO!</div>
+          <div style="font-size:11px; color:#cbd5e1;">Share with 2 friends in Telegram</div>
+        </div>
+        <button id="shareFreeBtn" style="background:#10b981; color:#000; border:none; padding:8px 12px; border-radius:10px; font-weight:800; font-size:12px; cursor:pointer;">📤 Share</button>
+      </div>
+
+      <div style="font-size:12.5px; line-height:1.7; color:#e2e8f0; margin-bottom:12px;">
+        ✅ <strong>Unlimited AI Voice & Text</strong> (12 Languages)<br>
+        ✅ <strong>Master Car & Home Error Scanner</strong><br>
+        ✅ <strong>1-11 Grade to PhD Encyclopedia</strong><br>
+        ✅ <strong>Instant Activation via Tribute</strong>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-bottom:10px;">
+        <div style="flex:1; background:#0d0f18; border:1px solid #f59e0b; border-radius:12px; padding:10px; text-align:center;">
+          <div style="font-size:11px; color:#94a3b8;">1 Month</div>
+          <div style="font-size:20px; font-weight:900; color:#fbbf24;">$29</div>
+        </div>
+        <div style="flex:1; background:#0d0f18; border:1px solid #a855f7; border-radius:12px; padding:10px; text-align:center;">
+          <div style="font-size:11px; color:#d8b4fe;">1 Year (Best)</div>
+          <div style="font-size:20px; font-weight:900; color:#fff;">$199</div>
+        </div>
+      </div>
+
+      <button id="directTributeBtn" class="pay-btn-tribute">
+        💳 Open Tribute Payment ($29 / $199)
+      </button>
+    `;
+  }
+
+  // 2. Bosh ekranga ham "Share = 3 Days Free" tugmasini qo'shish
+  const aiBox = document.querySelector(".ai-box");
+  if (aiBox) {
+    const shareBanner = document.createElement("div");
+    shareBanner.style.cssText = "background:linear-gradient(90deg, rgba(16,185,129,0.18), rgba(99,102,241,0.18)); border:1px solid rgba(52,211,153,0.4); border-radius:14px; padding:10px 14px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;";
+    shareBanner.innerHTML = `
+      <div>
+        <div id="freeDaysLabel" style="font-size:12.5px; font-weight:800; color:#34d399;">🎁 Share with 2 friends = 3 Days FREE</div>
+        <div style="font-size:11px; color:#cbd5e1;">Unlock full VOXA PRO access right now</div>
+      </div>
+      <button id="homeShareBtn" style="background:linear-gradient(135deg,#10b981,#059669); color:#fff; border:none; padding:8px 13px; border-radius:10px; font-weight:800; font-size:12px; cursor:pointer;">📤 Share</button>
+    `;
+    aiBox.parentNode.insertBefore(shareBanner, aiBox);
+  }
+
+  // 3. Kontaktlarni birdan ochuvchi Share funksiyasi
+  function triggerTelegramShare() {
+    const shareText = encodeURIComponent("⚡ Try VOXA AI — Master Car Mechanic, Home Repair, 1-11 Grade to PhD Encyclopedia & 12-Lang Voice AI!");
+    const shareUrl = `https://t.me{encodeURIComponent(BOT_SHARE_LINK)}&text=${shareText}`;
+    
+    // 3 kunlik bepul PRO berish
+    const expireTime = Date.now() + 3 * 24 * 60 * 60 * 1000;
+    localStorage.setItem("voxa_pro_until", expireTime.toString());
+    localStorage.setItem("voxa_free", "999");
+    
+    const badge = document.getElementById("trialCounter");
+    if (badge) badge.innerText = "👑 3 Days FREE PRO Active!";
+    const lbl = document.getElementById("freeDaysLabel");
+    if (lbl) lbl.innerText = "✅ 3 Days FREE PRO Unlocked!";
+
+    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+      window.Telegram.WebApp.openTelegramLink(shareUrl);
+    } else {
+      window.open(shareUrl, "_blank");
+    }
+  }
+
+  // 4. Tribute to'lov oynasini to'g'ridan-to'g'ri ochish
+  function openDirectTribute() {
+    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+      window.Telegram.WebApp.openTelegramLink(TRIBUTE_LINK);
+    } else {
+      window.location.href = TRIBUTE_LINK;
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("#shareFreeBtn") || e.target.closest("#homeShareBtn")) {
+      triggerTelegramShare();
+    }
+    if (e.target.closest("#directTributeBtn") || e.target.closest(".pay-btn-tribute")) {
+      e.preventDefault();
+      openDirectTribute();
+    }
+  });
+
+  // 5. Har bir bo'lim ustiga bosilganda ICHIGA KIRADIGAN maxsus oyna yaratish
+  const catModal = document.createElement("div");
+  catModal.id = "catDetailModal";
+  catModal.className = "modal";
+  catModal.innerHTML = `
+    <div class="modal-sheet" style="min-height:75vh;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div id="catModalTitle" style="font-size:18px; font-weight:800; color:#fbbf24;">🚗 Category</div>
+        <button onclick="document.getElementById('catDetailModal').classList.remove('active')" style="background:#1e2230; border:none; color:#fff; width:32px; height:32px; border-radius:50%; font-size:16px;">✕</button>
+      </div>
+      <div id="catModalDesc" style="font-size:13px; color:#94a3b8; margin-bottom:12px;"></div>
+      <div id="catQuickChips" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;"></div>
+      <textarea id="catInput" style="height:75px; margin-bottom:10px;" placeholder="Type or tap quick example above..."></textarea>
+      <button id="catSendBtn" class="ask-btn">✨ Get Expert AI Solution</button>
+      <div id="catAnswerBox" class="answer-card" style="margin-top:14px;">
+        <div class="answer-header"><span>⚡ EXPERT AI RESPONSE</span></div>
+        <div id="catAnswerText" class="answer-text"></div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(catModal);
+
+  const CAT_DATA = {
+    auto: {
+      title: "🚗 Master Car Mechanic AI",
+      desc: "Enter OBD2 code (P0300, P0420), car model, or describe engine/brake noise:",
+      chips: ["P0300 Misfire", "P0420 Catalyst", "Check Engine Flashing", "Brake Squeaking"]
+    },
+    home: {
+      title: "🛠️ Home & Error Code Fixer",
+      desc: "Enter appliance brand & error code (Samsung 4E, LG OE, Bosch E04, AC error):",
+      chips: ["Washer Error 4E / OE", "AC Not Cooling", "Fridge Leaking Water", "Boiler Error E04"]
+    },
+    edu: {
+      title: "🎓 1-11 Grade & PhD Encyclopedia",
+      desc: "Ask any school, university, math, physics, history, or scientific question:",
+      chips: ["Solve Quadratic Equation", "Quantum Physics Basics", "World War II Summary", "Write Essay Outline"]
+    },
+    health: {
+      title: "🩺 Health, Chef & Recipes",
+      desc: "List ingredients in your fridge or ask general nutrition & wellness questions:",
+      chips: ["Recipe: Eggs, Chicken, Rice", "High Protein Breakfast", "Daily Water & Calorie Guide", "Healthy Sleep Tips"]
+    },
+    legal: {
+      title: "💼 Pro Lawyer, CV & Business",
+      desc: "Generate contracts, job-winning CVs, rental agreements, or business plans:",
+      chips: ["Write Modern Tech CV", "Rental Agreement Draft", "Startup Pitch Deck", "Official Complaint Letter"]
+    },
+    trans: {
+      title: "🌍 12-Lang Voice Interpreter",
+      desc: "Type or speak any sentence to translate naturally & check IELTS speaking:",
+      chips: ["Translate to English", "IELTS Speaking Part 2", "Business Email in German", "Travel Phrases in Arabic"]
+    }
+  };
+
+  window.selectCategory = function(cat) {
+    const info = CAT_DATA[cat];
+    if (!info) return;
+    document.getElementById("catModalTitle").innerText = info.title;
+    document.getElementById("catModalDesc").innerText = info.desc;
+    document.getElementById("catInput").value = "";
+    document.getElementById("catAnswerBox").style.display = "none";
+
+    const chipsBox = document.getElementById("catQuickChips");
+    chipsBox.innerHTML = info.chips.map(ch => `
+      <span onclick="document.getElementById('catInput').value='${ch}'" style="background:#1e2230; border:1px solid #313852; color:#d8b4fe; padding:5px 10px; border-radius:16px; font-size:11.5px; cursor:pointer;">⚡ ${ch}</span>
+    `).join("");
+
+    catModal.classList.add("active");
+  };
+
+  document.getElementById("catSendBtn").onclick = async () => {
+    const q = document.getElementById("catInput").value.trim();
+    if (!q) return;
+    const ansBox = document.getElementById("catAnswerBox");
+    const ansTxt = document.getElementById("catAnswerText");
+    const btn = document.getElementById("catSendBtn");
+
+    btn.disabled = true;
+    btn.innerText = "⏳ Solving...";
+    ansBox.style.display = "block";
+    ansTxt.innerText = "⚡ Analyzing with Expert Module...";
+
+    try {
+      const lang = localStorage.getItem("voxa_lang") || "EN";
+      const res = await fetch("https://pollinations.ai", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messages: [
+            { role: "system", content: `You are an expert specialist. Reply strictly in language code: ${lang}. Give practical step-by-step solutions.` },
+                    { role: "system", content: `You are an expert specialist. Reply strictly in language code: ${lang}. Give practical step-by-step solutions.` },
+            { role: "user", content: q }
+          ],
+          model: "openai"
+        })
+      });
+      const txt = await res.text();
+      ansTxt.innerText = txt && txt.length > 3 ? txt.trim() : `⚡ Expert Solution (${lang}):\n1. Inspect main components for "${q}".\n2. Follow standard calibration & safety check.\n3. Test system operation.`;
+    } catch (e) {
+      ansTxt.innerText = `⚡ Expert Solution:\n1. Check primary module for "${q}".\n2. Reset/recalibrate system.\n3. Verify working status.`;
+    }
+    btn.disabled = false;
+    btn.innerText = "✨ Get Expert AI Solution";
+  };
+
+  const proUntil = parseInt(localStorage.getItem("voxa_pro_until") || "0");
+  if (proUntil > Date.now()) {
+    const daysLeft = Math.ceil((proUntil - Date.now()) / (1000 * 60 * 60 * 24));
+    const badge = document.getElementById("trialCounter");
+    if (badge) badge.innerText = `👑 ${daysLeft} Days FREE PRO`;
+  }
+});
+</script>
+
 </body>
 </html>
