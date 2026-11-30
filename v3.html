@@ -1384,6 +1384,109 @@ renderLangs();
   };
 })();
 </script>
+<!-- VOXA 5-IN-1 INTERPRETER/IELTS + $14.99 + MIC FIX (</body> DAN OLDIN) -->
+<script>
+(function() {
+  // 1. Narxni $14.99 ga yangilash
+  document.querySelectorAll('.pro-badge').forEach(function(b) {
+    b.innerHTML = '👑 PRO $14.99';
+  });
+
+  // 2. Mikrofonni 100% jonli ishlaydigan qilish
+  let liveRec = null;
+  window.toggleVoice = function(inputId, btn) {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      alert("Mikrofon ushbu ichki oynada cheklangan. Tepadagi 3 nuqtadan 'Open in Chrome' orqali oching!");
+      return;
+    }
+
+    if (liveRec) {
+      liveRec.stop();
+      liveRec = null;
+      return;
+    }
+
+    const code = localStorage.getItem('voxa_lang') || 'en';
+    const speechMap = {
+      en: 'en-US', uz: 'uz-UZ', ru: 'ru-RU', ar: 'ar-SA',
+      tr: 'tr-TR', es: 'es-ES', de: 'de-DE', fr: 'fr-FR',
+      ko: 'ko-KR', ja: 'ja-JP', zh: 'zh-CN', uk: 'uk-UA'
+    };
+
+    const rec = new SR();
+    rec.lang = speechMap[code] || 'en-US';
+    rec.interimResults = true;
+    rec.continuous = true;
+    liveRec = rec;
+
+    const oldHTML = btn.innerHTML;
+    btn.classList.add('rec');
+    if (btn.innerText.includes('Voice')) btn.innerHTML = '🔴 Listening... (Tap to stop)';
+
+    const box = document.getElementById(inputId);
+    const baseText = box ? box.value.trim() : '';
+
+    rec.onresult = function(event) {
+      let finalChunk = '';
+      for (let i = 0; i < event.results.length; i++) {
+        finalChunk += event.results.item(i).item(0).transcript;
+      }
+      if (box) box.value = (baseText + ' ' + finalChunk).trim();
+    };
+
+    rec.onend = function() {
+      btn.classList.remove('rec');
+      btn.innerHTML = oldHTML;
+      liveRec = null;
+    };
+
+    rec.onerror = function(ev) {
+      btn.classList.remove('rec');
+      btn.innerHTML = oldHTML;
+      liveRec = null;
+      if (ev.error === 'not-allowed') {
+        alert("Mikrofonga ruxsat berilmagan! Brauzer sozlamasidan mikrofonni yoqing.");
+      }
+    };
+
+    rec.start();
+  };
+
+  // 3. 12-Lang Interpreter + 4 ta IELTS bo'limi (Jami 5 ta bo'limcha)
+  const origOpenExpert = window.openExpert;
+  window.openExpert = function(sec) {
+    if (typeof origOpenExpert === 'function') origOpenExpert(sec);
+
+    if (sec === 'lang') {
+      document.getElementById('expTitle').innerText = '🌍 Travel Interpreter & IELTS 9.0';
+      document.getElementById('expDesc').innerText = '1) Live Travel & Dialect Translator (12 Languages) + 2) Full IELTS Exam Coach:';
+      const chipsEl = document.getElementById('expChips');
+      if (chipsEl) {
+        chipsEl.innerHTML =
+          '<span class="chip" style="border-color:#34d399;color:#34d399;" onclick="setLangTool(\'travel\')">🌐 Travel & Dialect Interpreter</span>' +
+          '<span class="chip" onclick="setLangTool(\'speaking\')">🗣️ IELTS Speaking</span>' +
+          '<span class="chip" onclick="setLangTool(\'writing\')">✍️ IELTS Writing</span>' +
+          '<span class="chip" onclick="setLangTool(\'reading\')">📖 IELTS Reading</span>' +
+          '<span class="chip" onclick="setLangTool(\'listening\')">🎧 IELTS Listening</span>';
+      }
+    }
+  };
+
+  window.setLangTool = function(mode) {
+    const box = document.getElementById('expPrompt');
+    const templates = {
+      travel: 'Act as an expert Simultaneous Travel Interpreter who understands all regional dialects, slang, and accents across all 12 languages. Translate my speech/text naturally into English (and local target language), give pronunciation guide, and suggest polite travel replies:\n\n',
+      speaking: 'Act as an official IELTS Band 9 Speaking Examiner. Give me a Speaking Part 2 topic card OR grade my spoken/written answer below with exact Band scores (1-9), fix mistakes, and give a Band 9 sample:\n\n',
+      writing: 'Act as an official IELTS Writing Examiner. Score my Task 1/Task 2 essay across all 4 criteria (Task Response, Coherence, Lexical, Grammar), explain every mistake, and rewrite a Band 9 version:\n\n',
+      reading: 'Create an academic IELTS Reading passage (250 words) with 5 True/False/Not Given & matching questions, then provide detailed answer explanations.',
+      listening: 'Generate an authentic IELTS Listening Section 2/3 dialogue script with 5 gap-fill questions, then read it aloud clearly when I press Listen.'
+    };
+    box.value = templates[mode] || '';
+    box.focus();
+  };
+})();
+</script>
 
 </body>
 </html>
