@@ -470,6 +470,92 @@
   }
   renderVault();
 </script>
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Tugma, rasm maydoni va inputlarni avtomatik topish
+  const buttons = Array.from(document.querySelectorAll("button"));
+  const genBtn = buttons.find(b => b.textContent.includes("Generate 4K") || b.textContent.includes("Generating 4K"));
+  const generatedImg = document.querySelector('img[alt="Generated Art"]') || document.querySelector("#generatedArt");
+  
+  if (!genBtn || !generatedImg) return;
+
+  // Tugmaning eski (ishlamayotgan) hodisalarini tozalash
+  const cleanBtn = genBtn.cloneNode(true);
+  genBtn.parentNode.replaceChild(cleanBtn, genBtn);
+
+  // Prompt yoziladigan birinchi inputni topish
+  const studioContainer = cleanBtn.closest("section, div") || document.body;
+  const inputs = Array.from(document.querySelectorAll("input[type='text'], textarea"));
+  const promptInput = inputs.find(inp => inp.placeholder && inp.placeholder.toLowerCase().includes("logo") || inp.value.length > 0) || inputs[0];
+
+  // 2. Yangi rasm generatsiya qilish funksiyasi
+  cleanBtn.addEventListener("click", async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    const promptText = promptInput && promptInput.value.trim() 
+      ? promptInput.value.trim() 
+      : "3D luxury golden logo, dark background, 4k render";
+
+    const originalText = cleanBtn.innerHTML;
+    cleanBtn.disabled = true;
+    cleanBtn.innerHTML = "⏳ Generating 4K Art...";
+
+    const seed = Math.floor(Math.random() * 999999);
+    const encodedPrompt = encodeURIComponent(promptText + ", high quality, 4k, studio lighting");
+    
+    // Asosiy va zaxira (fallback) URL manzillari
+    const urls = [
+      `https://pollinations.ai{encodedPrompt}?width=1024&height=1024&seed=${seed}&nologo=true&model=flux`,
+      `https://pollinations.ai{encodedPrompt}?width=1024&height=1024&seed=${seed}&nologo=true`
+    ];
+
+    let loaded = false;
+
+    for (const url of urls) {
+      if (loaded) break;
+      try {
+        await new Promise((resolve, reject) => {
+          const tempImg = new Image();
+          tempImg.crossOrigin = "Anonymous"; // Canvas yuklab olish (Download 4K) ishlashi uchun shart
+          
+          const timer = setTimeout(() => reject(new Error("Timeout")), 25000);
+
+          tempImg.onload = () => {
+            clearTimeout(timer);
+            generatedImg.crossOrigin = "Anonymous";
+            generatedImg.src = url;
+            generatedImg.style.display = "block";
+            generatedImg.style.opacity = "1";
+            loaded = true;
+            resolve();
+          };
+
+          tempImg.onerror = () => {
+            clearTimeout(timer);
+            reject(new Error("Image load failed"));
+          };
+
+          tempImg.src = url;
+        });
+      } catch (err) {
+        console.warn("Zaxira serverga o'tilmoqda...", err);
+      }
+    }
+
+    if (!loaded) {
+      cleanBtn.innerHTML = "⚠️ Server busy, tap Generate again";
+      setTimeout(() => { cleanBtn.innerHTML = originalText; }, 3500);
+    } else {
+      cleanBtn.innerHTML = "✨ Generate 4K Image";
+    }
+    
+    cleanBtn.disabled = false;
+  });
+});
+</script>
+
 </body>
+  
 </html>
 
