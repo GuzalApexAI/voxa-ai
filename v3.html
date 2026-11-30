@@ -2046,6 +2046,179 @@ renderLangs();
   }, 400);
 })();
 </script>
+<!-- VOXA AI UPGRADE PATCH V2 (IELTS BUG FIX + OG'ZAKI KALKULYATOR + REZYUME) -->
+<style>
+  .voxa-fin-panel { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 10px; background: #141829; padding: 10px; border-radius: 12px; border: 1px solid rgba(52, 211, 153, 0.4); text-align: center; }
+  .voxa-fin-panel div span { font-size: 10px; color: #94a3b8; display: block; }
+  .voxa-fin-panel div b { font-size: 13px; margin-top: 2px; display: block; }
+  .voxa-chips-box { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .voxa-stat-note { width: 100%; background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.4); color: #fde68a; padding: 7px 10px; border-radius: 10px; font-size: 11.5px; margin-bottom: 4px; }
+</style>
+
+<script>
+(function() {
+  let fin = { in: 0, out: 0 };
+
+  const MODULES = {
+    finance: {
+      note: "🎙️ Ovozli Kalkulyator: Masalan 'Savdo 2 mln, benzin 150 ming' deng — kirim, chiqim va tejashni o'zi hisoblaydi!",
+      chips: ["🎙️ Og'zaki Kirim-Chiqim", "🏦 Tejash Rejasi (20%)", "📊 Oylik Statistika", "🧾 Chek & Soliq %"]
+    },
+    resume: {
+      note: "📄 Professional CV: Ismingiz, tajribangiz va kasbingizni ayting — xalqaro standartdagi rezyume tayyor!",
+      chips: ["📝 Tezkor Rezyume (CV)", "🌍 Inglizcha CV (EU/US)", "💼 Ishga Kirish Xati", "🎯 Suhbatga Tayyorgarlik"]
+    },
+    car: {
+      note: "🚗 Usta Aldamasin: Detalning bozor narxi va o'rtacha ta'mir haqi statistikasi.",
+      chips: ["🔌 OBD2 Xato Kodi", "🔊 Dvigatel Ovozi", "💵 Detal Bozor Narxi", "⛽ Yoqilg'i Xarajati"]
+    },
+    home: {
+      note: "🛠️ Uy Texnikasi: Kir mashina/konditsioner kodlari va usta haqi statistikasi.",
+      chips: ["🧺 Kir mashina / Konditsioner", "⚡ Santexnika & Elektr", "💰 Usta Narxi Statistikasi", "📸 Detalni Aniqlash"]
+    },
+    lawyer: {
+      note: "⚖️ Huquq & Biznes: Shartnomadagi xavfli bandlarni topish va ariza yozish.",
+      chips: ["🔍 Shartnoma Xavf Tahlili", "📄 Ariza & Da'vo Yozish", "💼 Biznes Reja & ROI", "📑 Rasmiy Xat"]
+    },
+    health: {
+      note: "🩺 Salomatlik & Oshxona: Analiz tahlili va muzlatgichdagi masalliqdan retsept.",
+      chips: ["🧪 Analiz Tahlili", "🧊 Muzlatgichdan Retsept", "🔥 Kaloriya Kalkulyatori", "🥗 Sog'lom Parhez"]
+    },
+    edu: {
+      note: "🎓 1-11 Sinf & PhD: Rasmdan masala yechish va formulalar bazasi.",
+      chips: ["📸 Foto Masala Yechish", "📚 Insho & Dissertatsiya", "📐 Formulalar Bazasi", "📝 Imtihon Testi"]
+    }
+  };
+
+  // Bosh sahifaga 2 ta yangi kartochka (Og'zaki Kalkulyator va Rezyume) qo'shish
+  function injectNewCards() {
+    const grid = document.querySelector('.grid');
+    if (!grid || document.getElementById('card_finance')) return;
+
+    const finCard = document.createElement('div');
+    finCard.className = 'card';
+    finCard.id = 'card_finance';
+    finCard.innerHTML = `<div class="card-icon">💰</div><div class="card-title">Og'zaki Kalkulyator & Tejash</div><div class="card-desc">Gapirib kirim-chiqim, soliq va tejashni hisoblovchi AI buxgalter.</div>`;
+    finCard.onclick = () => openCustomModal('💰 Og\'zaki Kalkulyator & Tejash', 'finance');
+
+    const cvCard = document.createElement('div');
+    cvCard.className = 'card';
+    cvCard.id = 'card_resume';
+    cvCard.innerHTML = `<div class="card-icon">📄</div><div class="card-title">Rezyume (CV) Yaratuvchi</div><div class="card-desc">O'zbek, Rus va Ingliz tillarida 1 daqiqada tayyor CV.</div>`;
+    cvCard.onclick = () => openCustomModal('📄 Professional Rezyume (CV)', 'resume');
+
+    grid.prepend(cvCard);
+    grid.prepend(finCard);
+  }
+
+  function openCustomModal(title, type) {
+    const modal = document.querySelector('.modal');
+    if (!modal) return;
+    const h3 = modal.querySelector('h3');
+    if (h3) h3.innerText = title;
+    modal.dataset.forceType = type;
+    modal.classList.add('active');
+  }
+
+  // Har 300ms da oynani tekshirib, IELTS qolib ketishini yo'qotish va kerakli bo'limni chiqarish
+  setInterval(() => {
+    injectNewCards();
+
+    const activeModal = document.querySelector('.modal.active');
+    if (!activeModal || activeModal.id === 'langModal' || activeModal.id === 'proModal') return;
+
+    const sheet = activeModal.querySelector('.sheet');
+    if (!sheet) return;
+
+    const titleText = (sheet.querySelector('h3')?.innerText || '').toLowerCase();
+    const isIELTS = titleText.includes('ielts') || titleText.includes('travel');
+
+    // 1. IELTS matni va eski tugmalarini faqat Travel/IELTS bo'limida ko'rsatish, boshqalarida YASHIRISH!
+    sheet.querySelectorAll('p, div').forEach(el => {
+      if (el.innerText && el.innerText.includes('Live Travel & Dialect Translator')) {
+        el.style.display = isIELTS ? 'block' : 'none';
+      }
+      if (el.classList.contains('chips') && !el.classList.contains('voxa-chips-box')) {
+        el.style.display = isIELTS ? 'flex' : 'none';
+      }
+    });
+
+    // Qaysi bo'lim ochilganini aniqlash
+    let type = activeModal.dataset.forceType || '';
+    if (!type) {
+      if (isIELTS) type = 'travel';
+      else if (titleText.includes('car') || titleText.includes('mechanic')) type = 'car';
+      else if (titleText.includes('home') || titleText.includes('fixer')) type = 'home';
+      else if (titleText.includes('lawyer') || titleText.includes('business')) type = 'lawyer';
+      else if (titleText.includes('health') || titleText.includes('chef')) type = 'health';
+      else if (titleText.includes('grade') || titleText.includes('phd') || titleText.includes('tutor')) type = 'edu';
+    }
+
+    // Agar IELTS bo'lmasa, o'zining maxsus tugmalarini chiqarish
+    let customBox = sheet.querySelector('.voxa-chips-box');
+    if (!customBox) {
+      customBox = document.createElement('div');
+      customBox.className = 'voxa-chips-box';
+      const rowBtns = sheet.querySelector('.row-btns');
+      if (rowBtns) sheet.insertBefore(customBox, rowBtns);
+    }
+
+    if (isIELTS) {
+      customBox.style.display = 'none';
+    } else if (MODULES[type]) {
+      customBox.style.display = 'flex';
+      if (customBox.dataset.cur !== type) {
+        customBox.dataset.cur = type;
+        const m = MODULES[type];
+        customBox.innerHTML = `<div class="voxa-stat-note">${m.note}</div>` +
+          m.chips.map((c, idx) => `<div class="chip ${idx===0?'active':''}" onclick="const ta=this.closest('.sheet').querySelector('textarea'); if(ta) ta.value='${c}: ';">${c}</div>`).join('');
+      }
+    }
+
+    // 2. Og'zaki Moliya & Tejash Kalkulyatori panelini ko'rsatish
+    let finPanel = sheet.querySelector('.voxa-fin-panel');
+    if (type === 'finance') {
+      if (!finPanel) {
+        finPanel = document.createElement('div');
+        finPanel.className = 'voxa-fin-panel';
+        finPanel.innerHTML = `
+          <div><span>Kirim (+)</span><b style="color:#34d399" id="vf_in">0</b></div>
+          <div><span>Chiqim (-)</span><b style="color:#f87171" id="vf_out">0</b></div>
+          <div><span>Tejash / Foyda</span><b style="color:#fbbf24" id="vf_net">0</b></div>`;
+        sheet.insertBefore(finPanel, customBox);
+      }
+      finPanel.style.display = 'grid';
+
+      // Textarea ichiga raqam yozilsa yoki ovoz bilan aytilsa avtomatik hisoblash
+      const ta = sheet.querySelector('textarea');
+      if (ta && !ta.dataset.finBound) {
+        ta.dataset.finBound = '1';
+        ta.addEventListener('input', () => {
+          const val = ta.value.toLowerCase();
+          const nums = val.match(/\d+/g);
+          if (nums && nums.length >= 1) {
+            const mult = (val.includes('mln') || val.includes('million')) ? 1000000 : (val.includes('ming') ? 1000 : 1);
+            const v1 = parseInt(nums) * mult;
+            const v2 = nums ? parseInt(nums) * (val.includes('ming') ? 1000 : 1) : 0;
+            document.getElementById('vf_in').innerText = v1.toLocaleString();
+            document.getElementById('vf_out').innerText = v2.toLocaleString();
+            document.getElementById('vf_net').innerText = (v1 - v2).toLocaleString();
+          }
+        });
+      }
+    } else if (finPanel) {
+      finPanel.style.display = 'none';
+    }
+
+    // Modal yopilganda forceType ni tozalash
+    const closeBtn = sheet.querySelector('.close-x');
+    if (closeBtn && !closeBtn.dataset.bound) {
+      closeBtn.dataset.bound = '1';
+      closeBtn.addEventListener('click', () => { activeModal.dataset.forceType = ''; });
+    }
+  }, 300);
+})();
+</script>
 
 </body>
 </html>
