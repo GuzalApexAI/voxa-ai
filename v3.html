@@ -1701,6 +1701,42 @@ renderLangs();
   };
 })();
 </script>
+<!-- CHIP TOUCH-SEARCH FIX & ACTIVE GLOW (</body> DAN OLDIN) -->
+<style>
+  .chip, .card, button { -webkit-user-select: none; user-select: none; }
+</style>
+<script>
+(function() {
+  const prevSetTool = window.setLangTool;
+  window.setLangTool = function(mode) {
+    if (typeof prevSetTool === 'function') prevSetTool(mode);
+    document.querySelectorAll('#expChips .chip').forEach(function(el) {
+      const isMatch = el.getAttribute('onclick') && el.getAttribute('onclick').includes("'" + mode + "'");
+      el.style.borderColor = isMatch ? '#34d399' : 'rgba(139, 92, 246, 0.45)';
+      el.style.color = isMatch ? '#34d399' : '#e9d5ff';
+      el.style.background = isMatch ? 'rgba(16, 185, 129, 0.22)' : 'rgba(139, 92, 246, 0.18)';
+    });
+  };
+})();
+</script>
+<!-- CHIP TOUCH-SEARCH FIX & ACTIVE GLOW (</body> DAN OLDIN) -->
+<style>
+  .chip, .card, button { -webkit-user-select: none; user-select: none; }
+</style>
+<script>
+(function() {
+  const prevSetTool = window.setLangTool;
+  window.setLangTool = function(mode) {
+    if (typeof prevSetTool === 'function') prevSetTool(mode);
+    document.querySelectorAll('#expChips .chip').forEach(function(el) {
+      const isMatch = el.getAttribute('onclick') && el.getAttribute('onclick').includes("'" + mode + "'");
+      el.style.borderColor = isMatch ? '#34d399' : 'rgba(139, 92, 246, 0.45)';
+      el.style.color = isMatch ? '#34d399' : '#e9d5ff';
+      el.style.background = isMatch ? 'rgba(16, 185, 129, 0.22)' : 'rgba(139, 92, 246, 0.18)';
+    });
+  };
+})();
+</script>
 
 </body>
 </html>
