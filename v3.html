@@ -1737,6 +1737,56 @@ renderLangs();
   };
 })();
 </script>
+<!-- VOXA LISTEN AUDIO UNLOCK FIX (</body> DAN OLDIN) -->
+<script>
+(function() {
+  let currentAudio = null;
+
+  window.speakText = function(elId) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    const raw = el.innerText.replace(/[#*•|🔍🚨🛠️💰⚡>-]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!raw) return;
+
+    // Agar ovoz o'qilayotgan bo'lsa to'xtatish
+    if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+    if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); }
+
+    const code = localStorage.getItem('voxa_lang') || 'en';
+    const speechMap = {
+      en: 'en-US', uz: 'uz-UZ', ru: 'ru-RU', ar: 'ar-SA',
+      tr: 'tr-TR', es: 'es-ES', de: 'de-DE', fr: 'fr-FR',
+      ko: 'ko-KR', ja: 'ja-JP', zh: 'zh-CN', uk: 'uk-UA'
+    };
+
+    // 1-usul: Android/iOS ovoz kanalini uyg'otib o'qish
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.resume();
+      const utter = new SpeechSynthesisUtterance(raw.slice(0, 600));
+      utter.lang = speechMap[code] || 'en-US';
+      utter.volume = 1.0;
+      utter.rate = 0.95;
+
+      let started = false;
+      utter.onstart = function() { started = true; };
+      window.speechSynthesis.speak(utter);
+
+      // Agar 700ms ichida telefon ovozi chiqmasa, zaxira online TTS ishga tushadi
+      setTimeout(function() {
+        if (!started) playOnlineTTS(raw.slice(0, 200), code);
+      }, 700);
+    } else {
+      playOnlineTTS(raw.slice(0, 200), code);
+    }
+  };
+
+  function playOnlineTTS(text, langCode) {
+    const url = 'https://' + '://streamelements.com' + encodeURIComponent(text);
+    currentAudio = new Audio(url);
+    currentAudio.play().catch(function() {});
+  }
+})();
+</script>
 
 </body>
 </html>
