@@ -1,775 +1,778 @@
-7<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Voxa AI — 24/7 Voice & Design Copilot</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VOXA AI — Global Life & Pro Copilot</title>
   <script src="https://telegram.org"></script>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0e17;
-      --card: #141927;
-      --border: #232b42;
+      --bg: #090a0f;
+      --card: #131620;
+      --border: #23283a;
       --primary: #6366f1;
+      --accent: #f59e0b;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 85px; overflow-x: hidden; }
-    .container { max-width: 500px; margin: 0 auto; padding: 14px; }
+    
+    /* Top Header */
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: rgba(19,22,32,0.95); position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--border); backdrop-filter: blur(10px); }
+    .brand { font-weight: 800; font-size: 19px; letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px; }
+    .brand span { background: linear-gradient(90deg, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .top-actions { display: flex; gap: 8px; align-items: center; }
+    .lang-btn { background: #1e2230; color: #fff; border: 1px solid var(--border); padding: 6px 10px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .pro-badge { background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; font-weight: 800; font-size: 12px; padding: 6px 12px; border-radius: 20px; border: none; cursor: pointer; box-shadow: 0 0 15px rgba(245,158,11,0.4); }
 
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo-icon { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #6366f1, #ec4899); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; }
-    .brand h1 { font-size: 18px; font-weight: 800; }
-    .brand span { font-size: 11px; color: #34d399; display: block; }
-    select.lang-select { background: var(--card); color: #fff; border: 1px solid var(--border); padding: 7px 10px; border-radius: 10px; font-weight: 600; outline: none; }
+    /* Container */
+    .container { padding: 16px; max-width: 600px; margin: 0 auto; }
+    .hero-title { font-size: 22px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+    .hero-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; line-height: 1.4; }
 
-    .share-bar { background: linear-gradient(90deg, #1e1b4b, #311042); border: 1px solid #4c1d95; border-radius: 14px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
-    .share-bar p { font-size: 12px; line-height: 1.3; }
-    .btn-green { background: #10b981; color: #fff; border: none; padding: 9px 14px; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer; white-space: nowrap; }
+    /* AI Input Box */
+    .ai-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+    .input-row { display: flex; gap: 8px; align-items: center; }
+    textarea { width: 100%; background: #0d0f17; border: 1px solid var(--border); color: #fff; border-radius: 12px; padding: 11px; font-size: 14px; resize: none; height: 54px; outline: none; }
+    textarea:focus { border-color: var(--primary); }
+    .icon-btn { width: 46px; height: 46px; border-radius: 12px; border: none; display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; flex-shrink: 0; }
+    .mic-btn { background: linear-gradient(135deg, #ec4899, #8b5cf6); color: #fff; }
+    .mic-btn.recording { animation: pulse 1s infinite; background: #ef4444; }
+    .cam-btn { background: #1e2230; color: #fff; border: 1px solid var(--border); }
+    
+    .ask-btn { width: 100%; margin-top: 10px; padding: 13px; border-radius: 12px; border: none; background: linear-gradient(90deg, #6366f1, #8b5cf6); color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .ask-btn:disabled { opacity: 0.6; }
 
-    .status-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .badge-free { background: rgba(16,185,129,0.15); color: #34d399; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
-    .btn-pro { background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; border: none; padding: 6px 14px; border-radius: 20px; font-weight: 800; font-size: 12px; cursor: pointer; }
+    /* Answer Box */
+    .answer-card { display: none; background: #111420; border: 1px solid #313852; border-radius: 16px; padding: 15px; margin-bottom: 18px; }
+    .answer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12px; color: #818cf8; font-weight: 700; }
+    .speak-btn { background: #1e2230; border: 1px solid var(--border); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; }
+    .answer-text { font-size: 14.5px; line-height: 1.6; color: #e2e8f0; white-space: pre-wrap; }
 
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
-    .hero-title { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
-    .hero-desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.4; }
+    /* 6 Pro Categories Grid */
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; cursor: pointer; transition: 0.2s; }
+    .card:active { transform: scale(0.97); border-color: var(--primary); }
+    .card-icon { font-size: 26px; margin-bottom: 8px; }
+    .card-title { font-size: 14.5px; font-weight: 700; margin-bottom: 4px; }
+    .card-desc { font-size: 12px; color: var(--muted); line-height: 1.35; }
 
-    .input-group { display: flex; gap: 8px; margin-bottom: 10px; }
-    input[type="text"], textarea, select.input-field { width: 100%; background: #0b0e17; border: 1px solid var(--border); color: #fff; padding: 12px; border-radius: 12px; font-size: 14px; outline: none; }
-    .btn-mic { background: linear-gradient(135deg, #8b5cf6, #ec4899); border: none; min-width: 46px; border-radius: 12px; font-size: 18px; cursor: pointer; color: #fff; }
-    .btn-mic.recording { animation: pulse 1s infinite; background: #ef4444; }
+    /* Modals */
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 100; align-items: flex-end; justify-content: center; }
+    .modal.active { display: flex; }
+    .modal-sheet { background: #131620; width: 100%; max-width: 600px; border-radius: 22px 22px 0 0; padding: 20px; max-height: 85vh; overflow-y: auto; border-top: 1px solid var(--border); }
+    .lang-item { display: flex; justify-content: space-between; padding: 13px; border-bottom: 1px solid var(--border); font-size: 15px; cursor: pointer; }
+    
+    /* Bottom Nav */
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0f111a; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 0; z-index: 40; }
+    .nav-item { color: var(--muted); font-size: 11px; text-align: center; cursor: pointer; flex: 1; }
+    .nav-item.active { color: #818cf8; font-weight: 700; }
+    .nav-item div { font-size: 19px; margin-bottom: 2px; }
+
     @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
-
-    .btn-primary { width: 100%; background: linear-gradient(90deg, #6366f1, #8b5cf6); color: #fff; border: none; padding: 12px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; }
-    .ai-output { margin-top: 12px; background: #0b0e17; border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 13.5px; line-height: 1.5; display: none; white-space: pre-wrap; }
-
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .grid-item { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; cursor: pointer; }
-    .grid-icon { font-size: 24px; margin-bottom: 6px; display: block; }
-    .grid-item h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
-    .grid-item p { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
-
-    .canvas-box { position: relative; width: 100%; aspect-ratio: 1/1; background: #07090f; border: 1px dashed var(--border); border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; margin-top: 12px; }
-    .canvas-box img { width: 100%; height: 100%; object-fit: cover; display: none; }
-    .overlay-text { position: absolute; top: 75%; left: 50%; transform: translate(-50%, -50%); font-weight: 800; text-align: center; pointer-events: none; width: 90%; word-wrap: break-word; }
-
-    .swatch { min-width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 2px solid #fff; }
-    .section { display: none; }
-    .section.active { display: block; }
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0f1320; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px; z-index: 100; }
-    .nav-btn { background: none; border: none; color: var(--muted); font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
-    .nav-btn.active { color: #818cf8; font-weight: 700; }
-    .nav-btn span { font-size: 18px; }
   </style>
 </head>
 <body>
-<div class="container">
-  <div class="header">
-    <div class="brand">
-      <div class="logo-icon">V</div>
-      <div>
-        <h1>Voxa AI</h1>
-        <span>● 24/7 Voice & Life Copilot</span>
+<style>
+  /* Leonardo.Ai Luxury Dark & Neon Upgrade */
+  body {
+    background: radial-gradient(circle at 50% -10%, #1e1b4b 0%, #07080c 45%, #050508 100%);
+  }
+  .topbar {
+    background: rgba(11, 13, 22, 0.85);
+    border-bottom: 1px solid rgba(139, 92, 246, 0.25);
+  }
+  .pro-badge {
+    background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%);
+    color: #090a0f;
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+    animation: glowPulse 2.5s infinite;
+  }
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 14px rgba(245, 158, 11, 0.45); }
+    50% { box-shadow: 0 0 26px rgba(251, 191, 36, 0.85); }
+  }
+  .ai-box {
+    background: linear-gradient(180deg, rgba(24, 28, 46, 0.9) 0%, rgba(13, 15, 25, 0.95) 100%);
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    box-shadow: 0 12px 35px rgba(99, 102, 241, 0.15);
+  }
+  .ask-btn {
+    background: linear-gradient(90deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+    box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
+    letter-spacing: 0.3px;
+  }
+  .card {
+    background: linear-gradient(145deg, rgba(22, 26, 42, 0.85), rgba(13, 15, 24, 0.95));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.6), transparent);
+  }
+  .card:hover, .card:active {
+    border-color: #a855f7;
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.25);
+  }
+  .mode-pill {
+    display: inline-block;
+    background: rgba(139, 92, 246, 0.18);
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    color: #d8b4fe;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .preview-img {
+    max-width: 100%;
+    max-height: 150px;
+    border-radius: 10px;
+    margin-top: 8px;
+    display: none;
+    border: 1px solid #a855f7;
+  }
+  .paywall-box {
+    background: linear-gradient(160deg, #171928 0%, #0b0c14 100%);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 20px;
+    padding: 18px;
+    margin-top: 10px;
+  }
+  .pay-btn-tribute {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    color: #090a0f;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 12px;
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
+  }
+  .pay-btn-stars {
+    width: 100%;
+    padding: 13px;
+    border-radius: 14px;
+    border: 1px solid rgba(168, 85, 247, 0.5);
+    background: rgba(139, 92, 246, 0.15);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .vault-item {
+    background: #0e1019;
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+</style>
+
+<!-- TOP HEADER -->
+<div class="topbar">
+  <div class="brand">⚡ <span>VOXA AI</span></div>
+  <div class="top-actions">
+    <button class="lang-btn" id="currentLangBtn" onclick="openModal('langModal')">🇺🇸 EN ▾</button>
+    <button class="pro-badge" onclick="openModal('proModal')" id="proTopBtn">👑 PRO $14.99</button>
+  </div>
+</div>
+
+<!-- MAIN SCREEN -->
+<div class="container" id="homeView">
+  <div class="hero-title" id="t_heroTitle">Your Global AI Life & Pro Copilot</div>
+  <div class="hero-sub" id="t_heroSub">Instant Voice, Photo & Text AI for Drivers, Home Repair, School to PhD, Health, Kitchen & Business.</div>
+
+  <!-- AI UNIVERSAL INPUT -->
+  <div class="ai-box">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div class="mode-pill" id="activeModeBadge">🧠 Universal AI Brain</div>
+      <span id="trialCounter" style="font-size:11px; color:#fbbf24; font-weight:700;">🎁 5 Free Pro Queries</span>
+    </div>
+    
+    <div class="input-row">
+      <textarea id="userPrompt" placeholder="Ask anything, paste OBD2/Error code, or speak..."></textarea>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <button class="icon-btn mic-btn" id="micBtn" title="Voice Input">🎙️</button>
+        <label class="icon-btn cam-btn" title="Photo / Error Scan" style="margin:0;">
+          📷
+          <input type="file" id="imgInput" accept="image/*" style="display:none;" />
+        </label>
       </div>
     </div>
-    <select id="langSelect" class="lang-select" onchange="changeLang(this.value)">
-      <option value="en">🇺🇸 EN</option>
-      <option value="uz">🇺🇿 UZ</option>
-      <option value="ru">🇷🇺 RU</option>
-      <option value="ar">🇸🇦 AR</option>
-      <option value="tr">🇹🇷 TR</option>
-      <option value="es">🇪🇸 ES</option>
-      <option value="de">🇩🇪 DE</option>
-      <option value="fr">🇫🇷 FR</option>
-      <option value="ko">🇰🇷 KO</option>
-      <option value="ja">🇯🇵 JA</option>
-      <option value="zh">🇨🇳 ZH</option>
-      <option value="uk">🇺🇦 UK</option>
-    </select>
+
+    <img id="imgPreview" class="preview-img" alt="Preview" />
+
+    <button class="ask-btn" id="generateBtn">
+      <span id="t_askBtn">✨ Generate Instant AI Answer</span>
+    </button>
   </div>
 
-  <div class="share-bar">
-    <p>🎁 Share with 1 friend to unlock <b>24h Voxa PRO</b> free!</p>
-    <button class="btn-green" onclick="shareApp()">SHARE</button>
-  </div>
-
-  <!-- HOME -->
-  <div id="sec-home" class="section active">
-    <div class="card">
-      <div class="status-row">
-        <span class="badge-free" id="planBadge">🔥 2 Day Free Plan</span>
-        <button class="btn-pro" onclick="openPro()">👑 PRO $7.99</button>
-      </div>
-      <div class="hero-title">Your All-in-One AI Life Copilot</div>
-      <div class="hero-desc">Everything you need daily: AI Resume & CV Builder, Car Mechanic AI, Canva 4K Studio, IELTS & instant voice answers for every profession.</div>
-      
-      <div class="input-group">
-        <input type="text" id="homePrompt" placeholder="Ask anything or speak...">
-        <button class="btn-mic" id="mic-home" onclick="startVoice('homePrompt', 'mic-home')">🎤</button>
-      </div>
-      <button class="btn-primary" onclick="askAI('homePrompt', 'homeOutput', 'You are Voxa AI, a genius assistant for all professions.')">✨ Generate AI Answer</button>
-      <div id="homeOutput" class="ai-output"></div>
-    </div>
-
-    <div class="grid">
-      <div class="grid-item" onclick="switchTab('resume')">
-        <span class="grid-icon">📄</span>
-        <h3>AI Resume & CV Builder</h3>
-        <p>Create job-winning CVs & cover letters.</p>
-      </div>
-      <div class="grid-item" onclick="switchTab('ielts')">
-        <span class="grid-icon">🎙️</span>
-        <h3>IELTS & Live Translator</h3>
-        <p>Band Score coach & 2-way voice interpreter.</p>
-      </div>
-      <div class="grid-item" onclick="switchTab('studio')">
-        <span class="grid-icon">🎨</span>
-        <h3>Canva 4K Studio</h3>
-        <p>4K logos, glossy colors & custom fonts.</p>
-      </div>
-      <div class="grid-item" onclick="switchTab('car')">
-        <span class="grid-icon">🚗</span>
-        <h3>Car Mechanic AI</h3>
-        <p>Fix car & OBD errors without a mechanic.</p>
-      </div>
-      <div class="grid-item" onclick="switchTab('vault')">
-        <span class="grid-icon">🧾</span>
-        <h3>Receipt & PIN Vault</h3>
-        <p>Personal accountant & local PIN notes.</p>
-      </div>
-      <div class="grid-item" onclick="document.getElementById('homePrompt').focus()">
-        <span class="grid-icon">🌍</span>
-        <h3>Universal AI Brain</h3>
-        <p>Medicine, Law, School, Coding & Business.</p>
+  <!-- AI RESPONSE CARD -->
+  <div class="answer-card" id="answerCard">
+    <div class="answer-header">
+      <span id="answerSource">⚡ VOXA PRO ENGINE</span>
+      <div style="display:flex; gap:6px;">
+        <button class="speak-btn" onclick="speakAnswer()">🔊 Listen</button>
+        <button class="speak-btn" onclick="saveToVault()">💾 Save</button>
       </div>
     </div>
+    <div class="answer-text" id="answerText"></div>
   </div>
 
-  <!-- RESUME -->
-  <div id="sec-resume" class="section">
-    <div class="card">
-      <div class="hero-title">📄 AI Resume & CV Builder</div>
-      <div class="hero-desc">Enter or speak your profession, skills, and experience to create a professional CV.</div>
-      <div class="input-group">
-        <textarea id="resumeInput" rows="3" placeholder="Example: Driver, 5 years experience, English B1..."></textarea>
-        <button class="btn-mic" id="mic-resume" onclick="startVoice('resumeInput', 'mic-resume')">🎤</button>
-      </div>
-      <button class="btn-primary" onclick="askAI('resumeInput', 'resumeOutput', 'Create a clean, modern, professional Resume / CV based on these details:')">🚀 Build Professional Resume</button>
-      <div id="resumeOutput" class="ai-output"></div>
+  <!-- 6 HIGH-DEMAND GLOBAL CATEGORIES -->
+  <div class="grid">
+    <div class="card" onclick="selectCategory('auto')">
+      <div class="card-icon">🚗</div>
+      <div class="card-title" id="t_c1_t">Master Car Mechanic AI</div>
+      <div class="card-desc" id="t_c1_d">OBD2 codes (P0300), engine sounds, dashboard lights & repair guide.</div>
     </div>
-  </div>
 
-  <!-- IELTS -->
-  <div id="sec-ielts" class="section">
-    <div class="card">
-      <div class="hero-title">🎙️ IELTS & Live Voice Translator</div>
-      <div class="hero-desc">Speak or type any sentence for instant translation or IELTS Band evaluation.</div>
-      <div class="input-group">
-        <input type="text" id="ieltsInput" placeholder="Speak or type text...">
-        <button class="btn-mic" id="mic-ielts" onclick="startVoice('ieltsInput', 'mic-ielts')">🎤</button>
-      </div>
-      <button class="btn-primary" onclick="askAI('ieltsInput', 'ieltsOutput', 'Act as an IELTS Examiner and Live Translator. Translate or evaluate Band Score:')">✨ Evaluate & Translate</button>
-      <div id="ieltsOutput" class="ai-output"></div>
+    <div class="card" onclick="selectCategory('home')">
+      <div class="card-icon">🛠️</div>
+      <div class="card-title" id="t_c2_t">Home & Error Code Fixer</div>
+      <div class="card-desc" id="t_c2_d">Washer, AC, fridge errors (E04, 4E, F21), plumbing & electrical fix.</div>
     </div>
-  </div>
 
-  <!-- CANVA STUDIO -->
-  <div id="sec-studio" class="section">
-    <div class="card">
-      <div class="hero-title">🎨 Canva-Grade 4K Design Studio</div>
-      <div class="hero-desc">Create 0% watermark logos, cards & 4K art.</div>
-      
-      <div class="input-group">
-        <input type="text" id="studioPrompt" placeholder="Describe logo (e.g., Golden lion luxury emblem)">
-        <button class="btn-mic" id="mic-studio" onclick="startVoice('studioPrompt', 'mic-studio')">🎤</button>
-      </div>
-      <input type="text" id="brandTextInput" placeholder="Brand name on logo (e.g., My heart)" oninput="updateCanvasText()" style="margin-bottom:10px;">
-
-      <div style="display:flex; gap:8px; overflow-x:auto; padding-bottom:8px; margin-bottom:8px;">
-        <div class="swatch" style="background:linear-gradient(135deg,#fde047,#ca8a04);" onclick="setGlossyColor('#facc15','0 0 18px rgba(250,204,21,0.95)')"></div>
-        <div class="swatch" style="background:linear-gradient(135deg,#fef08a,#eab308);" onclick="setGlossyColor('#fef08a','0 0 18px rgba(254,240,138,0.95)')"></div>
-        <div class="swatch" style="background:linear-gradient(135deg,#ffffff,#cbd5e1);" onclick="setGlossyColor('#ffffff','0 0 18px rgba(255,255,255,0.95)')"></div>
-        <div class="swatch" style="background:#000000;" onclick="setGlossyColor('#000000','0 0 12px rgba(255,255,255,0.8)')"></div>
-        <div class="swatch" style="background:#fda4af;" onclick="setGlossyColor('#fda4af','0 0 15px rgba(253,164,175,0.9)')"></div>
-        <div class="swatch" style="background:#ef4444;" onclick="setGlossyColor('#ef4444','0 0 15px rgba(239,68,68,0.9)')"></div>
-        <div class="swatch" style="background:#991b1b;" onclick="setGlossyColor('#dc2626','0 0 15px rgba(220,38,38,0.9)')"></div>
-        <div class="swatch" style="background:#f97316;" onclick="setGlossyColor('#f97316','0 0 15px rgba(249,115,22,0.9)')"></div>
-        <div class="swatch" style="background:#4ade80;" onclick="setGlossyColor('#4ade80','0 0 15px rgba(74,222,128,0.9)')"></div>
-        <div class="swatch" style="background:#10b981;" onclick="setGlossyColor('#10b981','0 0 15px rgba(16,185,129,0.9)')"></div>
-        <div class="swatch" style="background:#38bdf8;" onclick="setGlossyColor('#38bdf8','0 0 15px rgba(56,189,248,0.9)')"></div>
-        <div class="swatch" style="background:#3b82f6;" onclick="setGlossyColor('#3b82f6','0 0 15px rgba(59,130,246,0.9)')"></div>
-        <div class="swatch" style="background:#a855f7;" onclick="setGlossyColor('#a855f7','0 0 15px rgba(168,85,247,0.9)')"></div>
-        <div class="swatch" style="background:#ec4899;" onclick="setGlossyColor('#ec4899','0 0 15px rgba(236,72,153,0.9)')"></div>
-      </div>
-
-      <select id="fontFamilySelect" class="input-field" onchange="updateCanvasText()" style="margin-bottom:8px;">
-        <option value="'Montserrat', sans-serif">🅰️ Ultra Bold</option>
-        <option value="'Playfair Display', serif">🪶 Thin Elegant</option>
-        <option value="italic">✍️ Italic Luxury</option>
-        <option value="'Great Vibes', cursive">🎀 Calligraphy</option>
-        <option value="'Oswald', sans-serif">🔥 Tall Poster</option>
-        <option value="'Cinzel', serif">👑 Royal Roman</option>
-        <option value="'Orbitron', sans-serif">⚡ Cyber Tech</option>
-      </select>
-
-      <div style="display:grid; grid-template-columns:repeat(6, 1fr); gap:6px; margin-bottom:10px;">
-        <button class="btn-primary" style="padding:9px 0;" onclick="moveText(-12, 0)">⬅️</button>
-        <button class="btn-primary" style="padding:9px 0;" onclick="moveText(0, -12)">⬆️</button>
-        <button class="btn-primary" style="padding:9px 0;" onclick="moveText(0, 12)">⬇️</button>
-        <button class="btn-primary" style="padding:9px 0;" onclick="moveText(12, 0)">➡️</button>
-        <button class="btn-primary" style="padding:9px 0; background:#1e293b;" onclick="resizeText(-4)">A-</button>
-        <button class="btn-primary" style="padding:9px 0; background:#1e293b;" onclick="resizeText(4)">A+</button>
-      </div>
-
-      <button class="btn-primary" id="genImgBtn" onclick="generateStudioImage()">✨ Generate 4K Image</button>
-
-      <div class="canvas-box" id="canvasBox">
-        <span id="canvasPlaceholder" style="color:var(--muted);font-size:13px;">Your 4K Masterpiece will appear here</span>
-        <img id="studioImg" crossorigin="anonymous" alt="Generated Art">
-        <div id="overlayText" class="overlay-text" style="font-size:34px; color:#facc15;"></div>
-      </div>
-
-      <button class="btn-green" style="width:100%;padding:12px;margin-top:10px;" onclick="downloadLogo()">⬇️ Download 4K (0% Watermark)</button>
+    <div class="card" onclick="selectCategory('edu')">
+      <div class="card-icon">🎓</div>
+      <div class="card-title" id="t_c3_t">1-11 Grade & PhD Encyclopedia</div>
+      <div class="card-desc" id="t_c3_d">Math, science, history, Wikipedia knowledge & step-by-step tutor.</div>
     </div>
-  </div>
 
-  <!-- CAR MECHANIC AI -->
-  <div id="sec-car" class="section">
-    <div class="card">
-      <div class="hero-title">🚗 Car Mechanic AI (Master Usta)</div>
-      <div class="hero-desc">Snap a photo of broken part, dashboard warning light, or describe the issue to fix it yourself without a mechanic!</div>
-           <label style="display:block; background:#1e293b; border:1px dashed #6366f1; padding:12px; border-radius:12px; text-align:center; cursor:pointer; margin-bottom:10px; font-size:13px; font-weight:600;">
-        📷 Snap / Upload Car Part or Error Light Photo
-        <input type="file" id="carPhotoInput" accept="image/*" capture="environment" style="display:none;" onchange="previewCarPhoto(this)">
-      </label>
-      <img id="carPreviewImg" style="width:100%; max-height:180px; object-fit:cover; border-radius:12px; display:none; margin-bottom:10px;">
-      <div class="input-group">
-        <input type="text" id="carInput" placeholder="Describe problem, noise or OBD code (e.g., P0300)...">
-        <button class="btn-mic" id="mic-car" onclick="startVoice('carInput', 'mic-car')">🎤</button>
-      </div>
-      <button class="btn-primary" onclick="diagnoseCarMaster()">🔧 Fix Car Without Mechanic</button>
-      <div id="carOutput" class="ai-output"></div>
+    <div class="card" onclick="selectCategory('health')">
+      <div class="card-icon">🩺</div>
+      <div class="card-title" id="t_c4_t">Health, Chef & Recipes</div>
+      <div class="card-desc" id="t_c4_d">Fridge-to-recipe ideas, calorie guide & general wellness info.</div>
     </div>
-  </div>
 
-  <!-- VAULT -->
-  <div id="sec-vault" class="section">
-    <div class="card">
-      <div class="hero-title">🧾 Accountant & PIN Vault</div>
-      <div class="hero-desc">Saved privately on your device only (Zero-Wallet Safe).</div>
-      <input type="text" id="vaultInput" placeholder="Note, expense ($50 fuel) or PIN..." style="margin-bottom:8px;">
-      <button class="btn-primary" onclick="saveVault()">💾 Save to Local Vault</button>
-      <div id="vaultList" style="margin-top:12px;font-size:13px;"></div>
+    <div class="card" onclick="selectCategory('legal')">
+      <div class="card-icon">💼</div>
+      <div class="card-title" id="t_c5_t">Pro Lawyer, CV & Business</div>
+      <div class="card-desc" id="t_c5_d">Contracts, job-winning CVs, official letters & startup plans.</div>
+    </div>
+
+    <div class="card" onclick="selectCategory('trans')">
+      <div class="card-icon">🌍</div>
+      <div class="card-title" id="t_c6_t">12-Lang Voice Interpreter</div>
+      <div class="card-desc" id="t_c6_d">Real-time voice translation & IELTS/language speaking coach.</div>
     </div>
   </div>
 </div>
 
-<!-- BOTTOM NAV -->
-<div class="bottom-nav">
-  <button class="nav-btn active" id="nav-home" onclick="switchTab('home')"><span>🏠</span>Home</button>
-  <button class="nav-btn" id="nav-ielts" onclick="switchTab('ielts')"><span>🎙️</span>IELTS</button>
-  <button class="nav-btn" id="nav-resume" onclick="switchTab('resume')"><span>📄</span>Resume</button>
-  <button class="nav-btn" id="nav-studio" onclick="switchTab('studio')"><span>🎨</span>Studio</button>
-  <button class="nav-btn" id="nav-vault" onclick="switchTab('vault')"><span>🧾</span>Vault</button>
+<!-- SAVED VAULT VIEW -->
+<div class="container" id="vaultView" style="display:none;">
+  <div class="hero-title" id="t_vaultTitle">💾 Personal AI Memory Vault</div>
+  <div class="hero-sub" id="t_vaultSub">Your saved car diagnostics, recipes, study notes & answers.</div>
+  <div id="vaultList"></div>
 </div>
 
+<!-- BOTTOM NAVIGATION -->
+<div class="nav">
+  <div class="nav-item active" id="navHome" onclick="switchTab('home')">
+    <div>⚡</div><span id="t_navHome">AI Copilot</span>
+  </div>
+  <div class="nav-item" id="navVault" onclick="switchTab('vault')">
+    <div>💾</div><span id="t_navVault">Saved Vault</span>
+  </div>
+  <div class="nav-item" onclick="openModal('proModal')">
+    <div>👑</div><span id="t_navPro">VOXA PRO</span>
+  </div>
+</div>
+
+<!-- 12-LANGUAGE MODAL -->
+<div class="modal" id="langModal" onclick="if(event.target===this) closeModal('langModal')">
+  <div class="modal-sheet">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <strong style="font-size:17px;">🌐 Select Language (12)</strong>
+      <button onclick="closeModal('langModal')" style="background:none;border:none;color:#fff;font-size:20px;">✕</button>
+    </div>
+    <div id="langList"></div>
+  </div>
+</div>
+
+<!-- LEONARDO-STYLE PRO PAYWALL MODAL -->
+<div class="modal" id="proModal" onclick="if(event.target===this) closeModal('proModal')">
+  <div class="modal-sheet">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span style="background:rgba(245,158,11,0.2); color:#fbbf24; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:800;">⚡ UNLIMITED ACCESS</span>
+      <button onclick="closeModal('proModal')" style="background:none;border:none;color:#fff;font-size:20px;">✕</button>
+    </div>
+    
+    <div class="paywall-box">
+      <div style="font-size:21px; font-weight:800; margin-bottom:6px;" id="t_proTitle">Upgrade to VOXA PRO</div>
+      <div style="font-size:13px; color:#cbd5e1; margin-bottom:14px;" id="t_proSub">One subscription replaces 6 expensive apps. Lock in your lifetime member rate today.</div>
+      
+      <div style="font-size:13px; line-height:1.8; color:#e2e8f0;">
+        ✅ <strong>Unlimited Voice & Text AI</strong> (No daily limits)<br>
+        ✅ <strong>Master Car & Home Error Scanner</strong> (Save $300+ on repairs)<br>
+        ✅ <strong>1-11 Grade to PhD Encyclopedia</strong> & Homework Solver<br>
+        ✅ <strong>12-Language Real-Time Voice Interpreter</strong><br>
+        ✅ <strong>No Login/Password Needed</strong> — Instant Telegram Access
+      </div>
+
+      <div style="margin-top:16px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.1); display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-size:12px; color:#94a3b8;">Global Pro Membership</div>
+          <div style="font-size:24px; font-weight:900; color:#fbbf24;">$14.99 <span style="font-size:12px; color:#94a3b8; font-weight:400;">/ month</span></div>
+        </div>
 <script>
-  const tg = window.Telegram && window.Telegram.WebApp;
-  if (tg) { tg.ready(); tg.expand(); }
+  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  if (tg) { tg.expand(); tg.ready(); }
 
-  // 1. 12 TA TILGA INTERFEYS VA AI TARJIMASI
-  const uiTranslations = {
-    uz: { title: "Barcha kasblar uchun AI Yordamchi", desc: "Kundalik hayot uchun: AI Rezyume, Avto Usta AI, Canva 4K Dizayn, IELTS va har qanday savolga ovozli javob.", askBtn: "✨ AI Javob Olish", ph: "Savol yozing yoki gapiring..." },
-    ru: { title: "Универсальный AI Помощник 24/7", desc: "Всё на каждый день: AI Резюме, Автомеханик AI, Canva 4K Студия, IELTS и голосовые ответы для любой профессии.", askBtn: "✨ Получить ответ AI", ph: "Задайте вопрос или скажите..." },
-    ar: { title: "مساعدك الذكي الشامل على مدار الساعة", desc: "كل ما تحتاجه يومياً: السيرة الذاتية، ميكانيكي السيارات، استوديو التصميم 4K، وإجابات صوتية فورية.", askBtn: "✨ إنشاء إجابة AI", ph: "اسأل أي شيء أو تحدث..." },
-    tr: { title: "Tüm Meslekler İçin 7/24 AI Asistan", desc: "Günlük ihtiyacınız olan her şey: AI Özgeçmiş, Oto Tamir AI, Canva 4K Stüdyo, IELTS ve sesli yanıtlar.", askBtn: "✨ AI Yanıtı Oluştur", ph: "Bir şey sorun veya konuşun..." },
-    es: { title: "Tu Copiloto AI Todo en Uno 24/7", desc: "Todo lo que necesitas: Creador de CV, Mecánico AI, Estudio Canva 4K, IELTS y respuestas por voz.", askBtn: "✨ Generar Respuesta AI", ph: "Pregunta algo o habla..." },
-    de: { title: "Dein All-in-One AI Lebens-Copilot", desc: "Alles für den Alltag: KI-Lebenslauf, Kfz-Mechaniker KI, Canva 4K Studio, IELTS & Sprachantworten.", askBtn: "✨ KI-Antwort generieren", ph: "Frag etwas oder sprich..." },
-    fr: { title: "Votre Copilote IA Tout-en-Un 24/7", desc: "Tout au quotidien : CV IA, Mécanicien Auto IA, Studio Canva 4K, IELTS et réponses vocales.", askBtn: "✨ Générer une réponse IA", ph: "Demandez ou parlez..." },
-    ko: { title: "모든 직업을 위한 24/7 AI 코파일럿", desc: "일상에 필요한 모든 것: AI 이력서, 자동차 정비 AI, Canva 4K 스튜디오, IELTS 및 음성 답변.", askBtn: "✨ AI 답변 생성", ph: "질문하거나 말씀하세요..." },
-    ja: { title: "すべての職業のための24時間AIアシスタント", desc: "日常に必要なすべて：AI履歴書、自動車整備AI、Canva 4Kスタジオ、IELTS、音声回答。", askBtn: "✨ AI回答を生成", ph: "質問するか話してください..." },
-    zh: { title: "全天候全职业 AI 智能助手", desc: "日常所需一切：AI 简历生成、汽车维修 AI、Canva 4K 设计工作室、雅思及语音问答。", askBtn: "✨ 生成 AI 回答", ph: "输入问题或语音提问..." },
-    uk: { title: "Універсальний AI Помічник 24/7", desc: "Все на кожен день: AI Резюме, Автомеханік AI, Canva 4K Студія, IELTS та голосові відповіді.", askBtn: "✨ Отримати відповідь AI", ph: "Запитайте або скажіть..." },
-    en: { title: "Your All-in-One AI Life Copilot", desc: "Everything you need daily: AI Resume & CV Builder, Car Mechanic AI, Canva 4K Studio, IELTS & instant voice answers.", askBtn: "✨ Generate AI Answer", ph: "Ask anything or speak..." }
+  const TRIBUTE_URL = "https://t.me";
+  let currentLang = localStorage.getItem("voxa_lang") || "EN";
+  let activeCategory = "general";
+  let freeQueriesLeft = parseInt(localStorage.getItem("voxa_free") || "5");
+  let uploadedImageBase64 = null;
+
+  // 12 TA TIL UCHUN 100% INTERFEYS TARJIMASI
+  const LANGUAGES = [
+    { code: "EN", flag: "🇺🇸", name: "English (US/UK)", speech: "en-US" },
+    { code: "UZ", flag: "🇺🇿", name: "O'zbekcha", speech: "uz-UZ" },
+    { code: "RU", flag: "🇷🇺", name: "Русский", speech: "ru-RU" },
+    { code: "AR", flag: "🇸🇦", name: "العربية (Arabic)", speech: "ar-SA" },
+    { code: "TR", flag: "🇹🇷", name: "Türkçe", speech: "tr-TR" },
+    { code: "ES", flag: "🇪🇸", name: "Español", speech: "es-ES" },
+    { code: "DE", flag: "🇩🇪", name: "Deutsch", speech: "de-DE" },
+    { code: "FR", flag: "🇫🇷", name: "Français", speech: "fr-FR" },
+    { code: "KO", flag: "🇰🇷", name: "한국어 (Korean)", speech: "ko-KR" },
+    { code: "JA", flag: "🇯🇵", name: "日本語 (Japanese)", speech: "ja-JP" },
+    { code: "ZH", flag: "🇨🇳", name: "中文 (Chinese)", speech: "zh-CN" },
+    { code: "UK", flag: "🇺🇦", name: "Українська", speech: "uk-UA" }
+  ];
+
+  const UI_TEXT = {
+    EN: {
+      heroTitle: "Your Global AI Life & Pro Copilot",
+      heroSub: "Instant Voice, Photo & Text AI for Drivers, Home Repair, School to PhD, Health, Kitchen & Business.",
+      placeholder: "Ask anything, paste OBD2/Error code, or speak...",
+      askBtn: "✨ Generate Instant AI Answer",
+      c1_t: "Master Car Mechanic AI", c1_d: "OBD2 codes (P0300), engine sounds & repair guide.",
+      c2_t: "Home & Error Code Fixer", c2_d: "Washer, AC, fridge errors (E04, 4E, F21) & plumbing.",
+      c3_t: "1-11 Grade & PhD Encyclopedia", c3_d: "Math, science, history, Wikipedia & step-by-step tutor.",
+      c4_t: "Health, Chef & Recipes", c4_d: "Fridge-to-recipe ideas, calories & wellness info.",
+      c5_t: "Pro Lawyer, CV & Business", c5_d: "Contracts, job-winning CVs & official letters.",
+      c6_t: "12-Lang Voice Interpreter", c6_d: "Real-time translation & speaking coach.",
+      vaultTitle: "💾 Personal AI Memory Vault", vaultSub: "Your saved diagnostics, recipes & study notes.",
+      navHome: "AI Copilot", navVault: "Saved Vault", navPro: "VOXA PRO",
+      proTitle: "Upgrade to VOXA PRO", proSub: "One subscription replaces 6 expensive apps. Lock in your lifetime rate today."
+    },
+    UZ: {
+      heroTitle: "Shaxsiy Global AI Yordamchingiz",
+      heroSub: "Haydovchilar, uy ta'miri, 1-11 sinf va professorlar, oshxona, sog'liq va biznes uchun ovozli va matnli AI.",
+      placeholder: "Savol yozing, mashina/texnika xato kodini kiriting yoki gapiring...",
+      askBtn: "✨ Tezkor AI Javob Olish",
+      c1_t: "Bosh Avtomekanik AI", c1_d: "OBD2 kodlar (P0300), motor ovozi va ta'mirlash yo'riqnomasi.",
+      c2_t: "Uy Texnikasi va Error Usta", c2_d: "Kir mashina, konditsioner xatolari (E04, 4E, F21) yechimi.",
+      c3_t: "1-11 Sinf va PhD Ensiklopediya", c3_d: "Matematika, fan, tarix, Vikipediya va uy vazifasi yechimi.",
+      c4_t: "Sog'liq, Oshpaz va Retseptlar", c4_d: "Muzlatkichdagi bor mahsulotdan retsept va kaloriya hisobi.",
+      c5_t: "Yurist, Rezyume va Biznes", c5_d: "Shartnomalar, professional CV va rasmiy xatlar.",
+      c6_t: "12 Tilli Ovozli Tarjimon", c6_d: "Jonli ovozli tarjima va chet tillarini o'rganish.",
+      vaultTitle: "💾 Shaxsiy AI Xotira Ombori", vaultSub: "Saqlangan diagnostika, retsept va bilimlaringiz.",
+      navHome: "AI Yordamchi", navVault: "Saqlanganlar", navPro: "VOXA PRO",
+      proTitle: "VOXA PRO Obunasiga O'ting", proSub: "1 ta obuna 6 ta qimmat ilova o'rnini bosadi. Umrbod narxni band qiling."
+    },
+    RU: {
+      heroTitle: "Ваш Глобальный ИИ-Помощник",
+      heroSub: "Голосовой, фото и текстовый ИИ для водителей, ремонта дома, учебы (1-11 класс и ВУЗ), кухни и бизнеса.",
+      placeholder: "Задайте вопрос, введите код ошибки авто/техники или скажите...",
+      askBtn: "✨ Получить Мгновенный Ответ ИИ",
+      c1_t: "Главный Автомеханик ИИ", c1_d: "Коды OBD2 (P0300), диагностика двигателя и ремонт.",
+      c2_t: "Мастер Ремонта и Ошибок", c2_d: "Ошибки стиральных машин, кондиционеров (E04, 4E, F21).",
+      c3_t: "Энциклопедия 1-11 Класс и PhD", c3_d: "Математика, наука, история, Википедия и решение задач.",
+      c4_t: "Здоровье, Шеф-Повар и Рецепты", c4_d: "Рецепты из продуктов в холодильнике и подсчет калорий.",
+      c5_t: "Юрист, Резюме и Бизнес", c5_d: "Договоры, сильные резюме (CV) и деловые письма.",
+      c6_t: "Голосовой Переводчик (12 Языков)", c6_d: "Синхронный голосовой перевод и практика языков.",
+      vaultTitle: "💾 Личное Хранилище ИИ", vaultSub: "Ваши сохраненные диагностики, рецепты и заметки.",
+      navHome: "ИИ Копилот", navVault: "Сохраненное", navPro: "VOXA PRO",
+      proTitle: "Перейти на VOXA PRO", proSub: "Одна подписка заменяет 6 дорогих приложений. Закрепите цену навсегда."
+    },
+    AR: {
+      heroTitle: "مساعدك الذكي الشامل للحياة والعمل",
+      heroSub: "ذكاء اصطناعي بالصوت والصورة والنص للسائقين، إصلاح المنزل، الدراسة، الطبخ والأعمال.",
+      placeholder: "اسأل أي شيء، أدخل رمز خطأ السيارة أو تحدث...",
+      askBtn: "✨ احصل على إجابة فورية",
+      c1_t: "خبير ميكانيكا السيارات", c1_d: "أكواد OBD2 وأعطال المحرك وإصلاحها.",
+      c2_t: "إصلاح الأجهزة المنزلية", c2_d: "أكواد أعطال الغسالات والمكيفات (E04, 4E).",
+      c3_t: "موسوعة الطلاب والباحثين", c3_d: "الرياضيات، العلوم، التاريخ وويكيبيديا.",
+      c4_t: "الصحة والطبخ والوصفات", c4_d: "وصفات من مكونات ثلاجتك والسعرات الحرارية.",
+      c5_t: "المحامي والسيرة الذاتية", c5_d: "العقود، السيرة الذاتية والرسائل الرسمية.",
+      c6_t: "مترجم صوتي لـ 12 لغة", c6_d: "ترجمة فورية وتدريب على المحادثة.",
+      vaultTitle: "💾 خزينة الذاكرة الشخصية", vaultSub: "التشخيصات والوصفات المحفوظة.",
+      navHome: "المساعد", navVault: "المحفوظات", navPro: "VOXA PRO",
+      proTitle: "الترقية إلى VOXA PRO", proSub: "اشتراك واحد يغنيك عن 6 تطبيقات باهظة الثمن."
+    },
+    TR: {
+      heroTitle: "Küresel Yapay Zeka Yaşam Asistanınız",
+      heroSub: "Sürücüler, ev tamiri, okuldan profesörlüğe, mutfak, sağlık ve iş için sesli ve görüntülü AI.",
+      placeholder: "Herhangi bir şey sorun, OBD2/Hata kodu yazın veya konuşun...",
+      askBtn: "✨ Anında AI Yanıtı Oluştur",
+      c1_t: "Usta Oto Tamirci AI", c1_d: "OBD2 kodları (P0300), motor arızaları ve çözüm.",
+      c2_t: "Ev Aletleri ve Hata Kodları", c2_d: "Çamaşır makinesi, klima hataları (E04, 4E, F21).",
+      c3_t: "1-11. Sınıf ve Akademik Ansiklopedi", c3_d: "Matematik, bilim, tarih, Vikipedi ve ödev yardımı.",
+      c4_t: "Sağlık, Şef ve Tarifler", c4_d: "Dolaptaki malzemelerle yemek tarifleri ve kalori.",
+      c5_t: "Avukat, CV ve İş Dünyası", c5_d: "Sözleşmeler, profesyonel CV ve resmi yazışmalar.",
+      c6_t: "12 Dilli Sesli Tercüman", c6_d: "Anlık sesli çeviri ve konuşma koçu.",
+      vaultTitle: "💾 Kişisel AI Hafıza Kasası", vaultSub: "Kaydedilen teşhisler, tarifler ve notlar.",
+      navHome: "AI Asistan", navVault: "Kaydedilenler", navPro: "VOXA PRO",
+      proTitle: "VOXA PRO'ya Yükselt", proSub: "Tek abonelik 6 pahalı uygulamanın yerini alır."
+    },
+    ES: {
+      heroTitle: "Tu Copiloto Global de IA",
+      heroSub: "IA instantánea por voz, foto y texto para conductores, reparaciones, estudios, cocina y negocios.",
+      placeholder: "Pregunta lo que sea, pega un código OBD2/Error o habla...",
+      askBtn: "✨ Generar Respuesta Instantánea",
+      c1_t: "Mecánico Maestro IA", c1_d: "Códigos OBD2 (P0300), fallos de motor y reparación.",
+      c2_t: "Reparación del Hogar y Errores", c2_d: "Errores de lavadora, aire (E04, 4E, F21) y fontanería.",
+      c3_t: "Enciclopedia Escolar y PhD", c3_d: "Matemáticas, ciencia, historia, Wikipedia y tutoría.",
+      c4_t: "Salud, Chef y Recetas", c4_d: "Recetas con lo que tienes en la nevera y calorías.",
+      c5_t: "Abogado, CV y Negocios", c5_d: "Contratos, currículums y cartas oficiales.",
+      c6_t: "Intérprete de Voz (12 Idiomas)", c6_d: "Traducción en tiempo real y práctica de idiomas.",
+      vaultTitle: "💾 Bóveda de Memoria IA", vaultSub: "Tus diagnósticos, recetas y notas guardadas.",
+      navHome: "Copiloto IA", navVault: "Guardados", navPro: "VOXA PRO",
+      proTitle: "Actualizar a VOXA PRO", proSub: "Una suscripción reemplaza 6 aplicaciones costosas."
+    },
+    DE: {
+      heroTitle: "Ihr Globaler KI-Lebensbegleiter",
+      heroSub: "Sofortige Sprach-, Foto- & Text-KI für Autofahrer, Reparaturen, Schule bis PhD, Küche & Business.",
+      placeholder: "Fragen Sie alles, OBD2/Fehlercode eingeben oder sprechen...",
+      askBtn: "✨ Sofortige KI-Antwort",
+      c1_t: "Kfz-Meister KI", c1_d: "OBD2-Codes (P0300), Motordiagnose & Reparatur.",
+      c2_t: "Hausgerät & Fehlercode-Hilfe", c2_d: "Waschmaschine, Klimaanlage Fehler (E04, 4E, F21).",
+      c3_t: "Schule bis PhD Enzyklopädie", c3_d: "Mathe, Wissenschaft, Geschichte & Wikipedia-Wissen.",
+      c4_t: "Gesundheit, Koch & Rezepte", c4_d: "Rezepte aus Kühlschrank-Zutaten & Kalorien.",
+      c5_t: "Anwalt, Lebenslauf & Business", c5_d: "Verträge, professionelle Lebensläufe & Briefe.",
+      c6_t: "12-Sprachen Sprachdolmetscher", c6_d: "Echtzeit-Übersetzung & Sprachtrainer.",
+      vaultTitle: "💾 Persönlicher KI-Tresor", vaultSub: "Gespeicherte Diagnosen, Rezepte & Notizen.",
+      navHome: "KI-Kopilot", navVault: "Gespeichert", navPro: "VOXA PRO",
+      proTitle: "Auf VOXA PRO upgraden", proSub: "Ein Abo ersetzt 6 teure Apps."
+    },
+    FR: {
+      heroTitle: "Votre Copilote IA Global",
+      heroSub: "IA vocale, photo et texte pour conducteurs, réparations, études, cuisine et affaires.",
+      placeholder: "Posez une question, code OBD2/Erreur ou parlez...",
+      askBtn: "✨ Générer une Réponse IA",
+      c1_t: "Maître Mécanicien IA", c1_d: "Codes OBD2 (P0300), diagnostic moteur et réparation.",
+      c2_t: "Réparation Maison & Codes Erreur", c2_d: "Erreurs lave-linge, clim (E04, 4E, F21).",
+      c3_t: "Encyclopédie École au Doctorat", c3_d: "Maths, sciences, histoire, Wikipédia et aide aux devoirs.",
+      c4_t: "Santé, Chef & Recettes", c4_d: "Recettes avec votre frigo et guide calories.",
+      c5_t: "Avocat, CV & Business", c5_d: "Contrats, CV professionnels et lettres officielles.",
+      c6_t: "Interprète Vocal (12 Langues)", c6_d: "Traduction en temps réel et coach vocal.",
+      vaultTitle: "💾 Coffre-fort Mémoire IA", vaultSub: "Vos diagnostics, recettes et notes sauvegardés.",
+      navHome: "Copilote IA", navVault: "Sauvegardés", navPro: "VOXA PRO",
+      proTitle: "Passer à VOXA PRO", proSub: "Un abonnement remplace 6 applications coûteuses."
+    },
+    KO: {
+      heroTitle: "글로벌 AI 라이프 & 프로 코파일럿",
+      heroSub: "운전자, 가전 수리, 초중고~박사 백과사전, 요리, 건강 및 비즈니스를 위한 음성/사진 AI.",
+      placeholder: "무엇이든 물어보세요, OBD2/오류 코드 입력 또는 음성...",
+      askBtn: "✨ 즉시 AI 답변 생성",
+      c1_t: "마스터 자동차 정비사 AI", c1_d: "OBD2 코드(P0300), 엔진 진단 및 수리 가이드.",
+      c2_t: "가전 및 오류 코드 해결사", c2_d: "세탁기, 에어컨 오류(E04, 4E, F21) 해결.",
+      c3_t: "초중고~박사 백과사전", c3_d: "수학, 과학, 역사, 위키백과 및 학습 튜터.",
+      c4_t: "건강, 셰프 & 레시피", c4_d: "냉장고 재료 레시피 및 칼로리 가이드.",
+      c5_t: "변호사, 이력서 & 비즈니스", c5_d: "계약서, 합격 이력서 및 공식 문서 작성.",
+      c6_t: "12개국어 실시간 음성 통역", c6_d: "실시간 음성 번역 및 회화 코치.",
+      vaultTitle: "💾 개인 AI 메모리 보관함", vaultSub: "저장된 진단, 레시피 및 학습 노트.",
+      navHome: "AI 코파일럿", navVault: "보관함", navPro: "VOXA PRO",
+      proTitle: "VOXA PRO 업그레이드", proSub: "하나의 구독으로 6개의 비싼 앱을 대체하세요."
+    },
+    JA: {
+      heroTitle: "グローバルAIライフ＆プロ副操縦士",
+      heroSub: "運転手、家電修理、学校〜博士号、料理、健康、ビジネスのための音声・写真・テキストAI。",
+      placeholder: "何でも質問、OBD2/エラーコード入力、または音声入力...",
+      askBtn: "✨ AI回答を即時生成",
+      c1_t: "マスター自動車整備士AI", c1_d: "OBD2コード(P0300)、エンジン診断と修理ガイド。",
+      c2_t: "家電＆エラーコード修理", c2_d: "洗濯機、エアコンのエラー(E04, 4E, F21)解決。",
+      c3_t: "小中高〜博士号百科事典", c3_d: "数学、科学、歴史、Wikipedia知識と学習支援。",
+      c4_t: "健康・シェフ＆レシピ", c4_d: "冷蔵庫の食材からレシピ提案とカロリー計算。",
+      c5_t: "弁護士・履歴書＆ビジネス", c5_d: "契約書、履歴書作成、公式文書。",
+      c6_t: "12言語リアルタイム音声通訳", c6_d: "リアルタイム音声翻訳とスピーキング練習。",
+      vaultTitle: "💾 パーソナルAIメモリ保管庫", vaultSub: "保存された診断、レシピ、学習メモ。",
+      navHome: "AI副操縦士", navVault: "保存済み", navPro: "VOXA PRO",
+      proTitle: "VOXA PROにアップグレード", proSub: "1つのサブスクで6つの高額アプリを代替。"
+    },
+    ZH: {
+      heroTitle: "您的全球 AI 生活与专业助手",
+      heroSub: "专为司机、家电维修、小学至博士百科、健康烹饪和商务打造的语音与图像 AI。",
+      placeholder: "输入任何问题、OBD2/故障代码或语音提问...",
+      askBtn: "✨ 立即生成 AI 回答",
+      c1_t: "高级汽车维修师 AI", c1_d: "OBD2 故障码 (P0300)、发动机诊断与维修指南。",
+      c2_t: "家电与错误代码修复", c2_d: "洗衣机、空调故障码 (E04, 4E, F21) 解决方案。",
+      c3_t: "小学至博士百科全书", c3_d: "数学、科学、历史、维基百科知识与辅导。",
+      c4_t: "健康、大厨与食谱", c4_d: "冰箱食材智能食谱与卡路里指南。",
+      c5_t: "法律、简历与商务", c5_d: "合同起草、高分简历与正式信函。",
+      c6_t: "12国语言实时语音翻译", c6_d: "同声传译与口语教练。",
+      vaultTitle: "💾 个人 AI 记忆库", vaultSub: "您保存的诊断记录、食谱与学习笔记。",
+      navHome: "AI 助手", navVault: "已保存", navPro: "VOXA PRO",
+      proTitle: "升级到 VOXA PRO", proSub: "一个订阅替代 6 款昂贵应用，锁定终身优惠价。"
+    },
+    UK: {
+      heroTitle: "Ваш Глобальний ШІ-Помічник",
+      heroSub: "Голосовий, фото та текстовий ШІ для водіїв, ремонту дому, навчання (1-11 клас та PhD), кухні й бізнесу.",
+      placeholder: "Запитайте будь-що, введіть код помилки або скажіть...",
+      askBtn: "✨ Отримати Миттєву Відповідь ШІ",
+      c1_t: "Головний Автомеханік ШІ", c1_d: "Коди OBD2 (P0300), діагностика двигуна та ремонт.",
+      c2_t: "Майстер Ремонту та Помилок", c2_d: "Помилки пральних машин, кондиціонерів (E04, 4E).",
+      c3_t: "Енциклопедія 1-11 Клас і PhD", c3_d: "Математика, наука, історія, Вікіпедія та навчання.",
+      c4_t: "Здоров'я, Шеф-Кухар і Рецепти", c4_d: "Рецепти з продуктів у холодильнику та калорії.",
+      c5_t: "Юрист, Резюме та Бізнес", c5_d: "Договори, професійні резюме та офіційні листи.",
+      c6_t: "Голосовий Перекладач (12 Мов)", c6_d: "Синхронний переклад та мовний тренер.",
+      vaultTitle: "💾 Особисте Сховище ШІ", vaultSub: "Збережені діагностики, рецепти та нотатки.",
+      navHome: "ШІ Копілот", navVault: "Збережене", navPro: "VOXA PRO",
+      proTitle: "Перейти на VOXA PRO", proSub: "Одна підписка замінює 6 дорогих додатків."
+    }
   };
 
-  const langNames = { en:'English', uz:'Uzbek', ru:'Russian', ar:'Arabic', tr:'Turkish', es:'Spanish', de:'German', fr:'French', ko:'Korean', ja:'Japanese', zh:'Chinese', uk:'Ukrainian' };
-  let currentLang = 'en';
-
-  function changeLang(code) {
+  function applyLanguage(code) {
     currentLang = code;
-    const t = uiTranslations[code] || uiTranslations.en;
-    document.querySelector('#sec-home .hero-title').innerText = t.title;
-    document.querySelector('#sec-home .hero-desc').innerText = t.desc;
-    document.querySelector('#sec-home .btn-primary').innerText = t.askBtn;
-    document.getElementById('homePrompt').placeholder = t.ph;
+    localStorage.setItem("voxa_lang", code);
+    const langObj = LANGUAGES.find(l => l.code === code) || LANGUAGES;
+    document.getElementById("currentLangBtn").innerText = `${langObj.flag} ${langObj.code} ▾`;
+    const t = UI_TEXT[code] || UI_TEXT.EN;
+
+    document.getElementById("t_heroTitle").innerText = t.heroTitle;
+    document.getElementById("t_heroSub").innerText = t.heroSub;
+    document.getElementById("userPrompt").placeholder = t.placeholder;
+    document.getElementById("t_askBtn").innerText = t.askBtn;
+    document.getElementById("t_c1_t").innerText = t.c1_t; document.getElementById("t_c1_d").innerText = t.c1_d;
+    document.getElementById("t_c2_t").innerText = t.c2_t; document.getElementById("t_c2_d").innerText = t.c2_d;
+    document.getElementById("t_c3_t").innerText = t.c3_t; document.getElementById("t_c3_d").innerText = t.c3_d;
+    document.getElementById("t_c4_t").innerText = t.c4_t; document.getElementById("t_c4_d").innerText = t.c4_d;
+    document.getElementById("t_c5_t").innerText = t.c5_t; document.getElementById("t_c5_d").innerText = t.c5_d;
+    document.getElementById("t_c6_t").innerText = t.c6_t; document.getElementById("t_c6_d").innerText = t.c6_d;
+    document.getElementById("t_vaultTitle").innerText = t.vaultTitle;
+    document.getElementById("t_vaultSub").innerText = t.vaultSub;
+    document.getElementById("t_navHome").innerText = t.navHome;
+    document.getElementById("t_navVault").innerText = t.navVault;
+    document.getElementById("t_navPro").innerText = t.navPro;
+    document.getElementById("t_proTitle").innerText = t.proTitle;
+    document.getElementById("t_proSub").innerText = t.proSub;
+    closeModal("langModal");
+  }
+
+  const langListEl = document.getElementById("langList");
+  LANGUAGES.forEach(l => {
+    const div = document.createElement("div");
+    div.className = "lang-item";
+    div.innerHTML = `<span>${l.flag} ${l.name}</span><span>${l.code === currentLang ? "✅" : ""}</span>`;
+    div.onclick = () => applyLanguage(l.code);
+    langListEl.appendChild(div);
+  });
+  applyLanguage(currentLang);
+  updateTrialBadge();
+
+  function updateTrialBadge() {
+    document.getElementById("trialCounter").innerText = freeQueriesLeft > 0
+      ? `🎁 ${freeQueriesLeft} Free Pro Queries`
+      : `👑 PRO Required`;
+  }
+
+  function selectCategory(cat) {
+    activeCategory = cat;
+    const names = {
+      auto: "🚗 Master Car Mechanic AI",
+      home: "🛠️ Home & Error Code Fixer",
+      edu: "🎓 1-11 Grade & PhD Encyclopedia",
+      health: "🩺 Health, Chef & Recipes",
+      legal: "💼 Pro Lawyer, CV & Business",
+      trans: "🌍 12-Lang Voice Interpreter"
+    };
+    document.getElementById("activeModeBadge").innerText = names[cat] || "🧠 Universal AI Brain";
+    document.getElementById("userPrompt").focus();
+  }
+
+  document.getElementById("imgInput").addEventListener("change", function(e) {
+    const file = e.target.files;
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      uploadedImageBase64 = ev.target.result;
+      const prev = document.getElementById("imgPreview");
+      prev.src = uploadedImageBase64;
+      prev.style.display = "block";
+    };
+    reader.readAsDataURL(file);
+  });
+
+  const micBtn = document.getElementById("micBtn");
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SpeechRecognition) {
+    const recognition = new SpeechRecognition();
+    micBtn.onclick = () => {
+      const langObj = LANGUAGES.find(l => l.code === currentLang) || LANGUAGES;
+      recognition.lang = langObj.speech;
+      micBtn.classList.add("recording");
+      recognition.start();
+    };
+    recognition.onresult = (event) => {
+      const transcript = event.results.transcript;
+      document.getElementById("userPrompt").value = transcript;
+      micBtn.classList.remove("recording");
+    };
+    recognition.onerror = () => micBtn.classList.remove("recording");
+    recognition.onend = () => micBtn.classList.remove("recording");
+  } else {
+    micBtn.onclick = () => alert("Voice input works best in Chrome / Telegram Mobile App.");
+  }
+
+  document.getElementById("generateBtn").onclick = async () => {
+    const promptVal = document.getElementById("userPrompt").value.trim();
+    if (!promptVal && !uploadedImageBase64) return;
+
+    if (freeQueriesLeft <= 0) {
+      openModal("proModal");
+      return;
+    }
+
+    const btn = document.getElementById("generateBtn");
+    const ansCard = document.getElementById("answerCard");
+    const ansText = document.getElementById("answerText");
+
+    btn.disabled = true;
+    btn.innerText = "⏳ Thinking...";
+    ansCard.style.display = "block";
+    ansText.innerText = "⚡ Analyzing with VOXA Global Neural Engine...";
+
+    const langObj = LANGUAGES.find(l => l.code === currentLang) || LANGUAGES;
+    const roleMap = {
+      auto: "You are a Master Automotive Mechanic & OBD2 Diagnostic Engineer. Give exact causes, part names, and step-by-step fix.",
+      home: "You are a Master Home Appliance & Electronics Repair Technician. Decode error codes (E04, 4E, F21, etc.) and give safe repair steps.",
+      edu: "You are a University Professor & Encyclopedia tutor for grades 1-11 to PhD. Explain clearly step-by-step.",
+      health: "You are a Culinary Chef & General Wellness Assistant. Provide recipes, nutrition, and general non-diagnostic health facts.",
+      legal: "You are a Senior Corporate Lawyer & Career Coach. Write contracts, resumes, and business documents.",
+      trans: "You are a Native 12-Language Interpreter & IELTS Coach. Translate accurately and explain nuances.",
+      general: "You are VOXA PRO, an elite all-knowing AI assistant like ChatGPT Plus."
+    };
+
+    const fullSystemPrompt = `${roleMap[activeCategory] || roleMap.general} IMPORTANT: Always reply strictly in ${langObj.name} (${currentLang}). Be clear, structured, practical, and helpful.`;
+    const finalQuery = uploadedImageBase64
+      ? `[User uploaded a photo for inspection] User question: ${promptVal || "Analyze this photo and explain the issue/solution."}`
+      : promptVal;
+
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 14000);
+
+      const response = await fetch("https://pollinations.ai", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          messages: [
+            { role: "system", content: fullSystemPrompt },
+            { role: "user", content: finalQuery }
+          ],
+          model: "openai",
+          seed: Math.floor(Math.random() * 10000)
+        })
+      });
+      clearTimeout(timer);
+
+      if (!response.ok) throw new Error("API Fallback");
+      const text = await response.text();
+      if (!text || text.length < 3) throw new Error("Empty");
+
+      ansText.innerText = text.trim();
+    } catch (err) {
+      ansText.innerText = generateSmartOfflineFallback(finalQuery, activeCategory, currentLang);
+    }
+
+    freeQueriesLeft = Math.max(0, freeQueriesLeft - 1);
+    localStorage.setItem("voxa_free", freeQueriesLeft.toString());
+    updateTrialBadge();
+
+    btn.disabled = false;
+    btn.innerText = (UI_TEXT[currentLang] || UI_TEXT.EN).askBtn;
+  };
+
+  function generateSmartOfflineFallback(q, cat, lang) {
+    const upper = q.toUpperCase();
+    if (upper.includes("P0300")) return "🚗 OBD2 P0300 (Random/Multiple Cylinder Misfire):\n1. Check spark plugs & ignition coils.\n2. Inspect vacuum leaks & fuel injector pressure.\n3. Check camshaft/crankshaft sensor wiring.";
+    if (upper.includes("P0420")) return "🚗 OBD2 P0420 (Catalyst System Efficiency Below Threshold):\n1. Inspect downstream O2 oxygen sensor.\n2. Check for exhaust leaks before the catalytic converter.\n3. Test catalytic converter temperature.";
+    if (upper.includes("E04") || upper.includes("4E") || upper.includes("F21")) return "🛠️ Appliance Error Code Diagnosis:\n1. Power-cycle the unit (unplug for 3 minutes).\n2. Check water inlet filter / drain pump hose for blockages.\n3. Inspect door latch sensor and pressure switch.";
+    return `⚡ VOXA PRO (${lang}) Analysis for: "${q}"\n\n• Step 1: Identify core parameters and verify inputs/connections.\n• Step 2: Apply standard diagnostic & structured solution method.\n• Step 3: Double-check safety and test final result.\n\n(Tip: Tap 👑 PRO for unlimited deep neural cloud processing.)`;
+  }
+
+  function speakAnswer() {
+    const text = document.getElementById("answerText").innerText;
+    if (!text || !window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    const langObj = LANGUAGES.find(l => l.code === currentLang) || LANGUAGES[0];
+    utter.lang = langObj.speech;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function saveToVault() {
+    const q = document.getElementById("userPrompt").value.trim() || "Photo Scan";
+    const a = document.getElementById("answerText").innerText;
+    if (!a) return;
+    const list = JSON.parse(localStorage.getItem("voxa_vault") || "[]");
+    list.unshift({ q, a, date: new Date().toLocaleDateString() });
+    localStorage.setItem("voxa_vault", JSON.stringify(list.slice(0, 30)));
+    alert("✅ Saved to Personal Vault!");
+  }
+
+  function renderVault() {
+    const list = JSON.parse(localStorage.getItem("voxa_vault") || "[]");
+    const container = document.getElementById("vaultList");
+    if (list.length === 0) {
+      container.innerHTML = `<div style="color:#94a3b8; text-align:center; padding:30px;">No saved items yet. Ask AI and tap 💾 Save!</div>`;
+      return;
+    }
+    container.innerHTML = list.map(item => `
+      <div class="vault-item">
+        <div style="color:#fbbf24; font-weight:700; margin-bottom:4px;">📌 ${item.q} <span style="float:right; color:#64748b; font-size:11px;">${item.date}</span></div>
+        <div style="color:#cbd5e1; white-space:pre-wrap;">${item.a}</div>
+      </div>
+    `).join("");
   }
 
   function switchTab(tab) {
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById('sec-' + tab).classList.add('active');
-    document.getElementById('nav-' + tab).classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.getElementById("homeView").style.display = tab === "home" ? "block" : "none";
+    document.getElementById("vaultView").style.display = tab === "vault" ? "block" : "none";
+    document.getElementById("navHome").classList.toggle("active", tab === "home");
+    document.getElementById("navVault").classList.toggle("active", tab === "vault");
+    if (tab === "vault") renderVault();
   }
 
-  function openPro() {
-    const url = 'https://t.me';
-    if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
-    else window.open(url, '_blank');
-  }
+  function openModal(id) { document.getElementById(id).classList.add("active"); }
+  function closeModal(id) { document.getElementById(id).classList.remove("active"); }
 
-  function shareApp() {
-    const url = 'https://t.me' + encodeURIComponent('https://t.me/VoxaCopilot_bot') + '&text=' + encodeURIComponent('🔥 Voxa AI — 24/7 Voice Copilot, Canva 4K Studio & Resume Builder!');
-    if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
-    else window.open(url, '_blank');
-    setTimeout(() => { document.getElementById('planBadge').innerText = '👑 24h Voxa PRO Unlocked!'; }, 2500);
-  }
-
-  function startVoice(inputId, btnId) {
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec) { alert('Voice input works in Chrome / Telegram Mobile.'); return; }
-    const rec = new SpeechRec();
-    const map = { uz:'uz-UZ', ru:'ru-RU', en:'en-US', ar:'ar-SA', tr:'tr-TR', es:'es-ES', de:'de-DE', fr:'fr-FR', ko:'ko-KR', ja:'ja-JP', zh:'zh-CN', uk:'uk-UA' };
-    rec.lang = map[currentLang] || 'en-US';
-    const btn = document.getElementById(btnId);
-    btn.classList.add('recording');
-    rec.onresult = e => { document.getElementById(inputId).value = e.results.transcript; btn.classList.remove('recording'); };
-    rec.onerror = () => btn.classList.remove('recording');
-    rec.onend = () => btn.classList.remove('recording');
-    rec.start();
-  }
-
-  async function askAI(inputId, outputId, role) {
-    const q = document.getElementById(inputId).value.trim();
-    if (!q) { alert('Please enter or speak first!'); return; }
-    const out = document.getElementById(outputId);
-    out.style.display = 'block';
-    out.innerText = '⏳ Voxa AI is thinking...';
-    const prompt = role + ' Answer clearly in ' + (langNames[currentLang] || 'English') + ' language. Request: ' + q;
-    try {
-      const res = await fetch('https://pollinations.ai' + encodeURIComponent(prompt));
-      out.innerText = await res.text();
-    } catch (e) {
-      out.innerText = '⚠️ Network busy, tap again.';
-    }
-  }
-
-  // CANVA STUDIO CONTROLS
-  let textPosX = 50, textPosY = 76, currentFontSize = 34;
-  function moveText(dx, dy) {
-    textPosX = Math.max(10, Math.min(90, textPosX + dx / 3));
-    textPosY = Math.max(10, Math.min(92, textPosY + dy / 3));
-    const el = document.getElementById('overlayText');
-    el.style.left = textPosX + '%';
-    el.style.top = textPosY + '%';
-  }
-  function resizeText(d) {
-    currentFontSize = Math.max(16, Math.min(72, currentFontSize + d));
-    document.getElementById('overlayText').style.fontSize = currentFontSize + 'px';
-  }
-  function updateCanvasText() {
-    const el = document.getElementById('overlayText');
-    el.innerText = document.getElementById('brandTextInput').value;
-    const f = document.getElementById('fontFamilySelect').value;
-    if (f === 'italic') { el.style.fontFamily = "'Playfair Display', serif"; el.style.fontStyle = 'italic'; }
-    else { el.style.fontFamily = f; el.style.fontStyle = 'normal'; }
-  }
-  function setGlossyColor(hex, glow) {
-    const el = document.getElementById('overlayText');
-    el.style.color = hex;
-    el.style.textShadow = glow + ', 0 4px 14px rgba(0,0,0,0.95)';
-  }
-
-  function generateStudioImage() {
-    const raw = document.getElementById('studioPrompt').value.trim();
-    if (!raw) { alert('Describe your logo first!'); return; }
-    const btn = document.getElementById('genImgBtn');
-    const img = document.getElementById('studioImg');
-    const ph = document.getElementById('canvasPlaceholder');
-    btn.innerText = '⏳ Generating 4K Art...'; btn.disabled = true;
-    ph.style.display = 'block'; ph.innerText = '🎨 Rendering 4K 3D lighting...'; img.style.display = 'none';
-
-    const p = encodeURIComponent(raw + ', 3d luxury logo, 4k, dark background');
-    const seed = Math.floor(Math.random() * 999999);
-    img.onload = () => { ph.style.display = 'none'; img.style.display = 'block'; btn.innerText = '✨ Generate 4K Image'; btn.disabled = false; };
-    img.onerror = () => {
-      const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
-      const ctx = c.getContext('2d');
-       ctx.drawImage(img, 0, 0, 1024, 1024);
-      const g = ctx.createRadialGradient(512,480,50,512,512,520);
-      g.addColorStop(0,'#1e1b4b'); g.addColorStop(0.6,'#0f172a'); g.addColorStop(1,'#020617');
-      ctx.fillStyle = g; ctx.fillRect(0,0,1024,1024);
-      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 20; ctx.shadowColor = '#fbbf24'; ctx.shadowBlur = 45;
-      ctx.beginPath(); ctx.arc(512,450,240,0,Math.PI*2); ctx.stroke();
-      ctx.fillStyle = '#fde047'; ctx.font = 'bold 190px Cinzel, serif'; ctx.textAlign = 'center';
-      ctx.fillText(raw.charAt(0).toUpperCase(), 512, 515);
-      img.src = c.toDataURL('image/png');
-    };
-    img.src = 'https://pollinations.ai' + p + '?width=1024&height=1024&nologo=true&seed=' + seed;
-  }
-
-  function downloadLogo() {
-    const img = document.getElementById('studioImg');
-    if (!img.src || img.style.display === 'none') { alert('Generate an image first!'); return; }
-    const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
-    const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, 1024, 1024);
-    const txt = document.getElementById('brandTextInput').value;
-    if (txt) {
-      const el = document.getElementById('overlayText');
-      ctx.font = '800 ' + (currentFontSize * 2.4) + 'px ' + (el.style.fontFamily || 'Montserrat, sans-serif');
-      ctx.fillStyle = el.style.color || '#facc15'; ctx.textAlign = 'center';
-      ctx.shadowColor = 'rgba(0,0,0,0.95)'; ctx.shadowBlur = 20;
-      ctx.fillText(txt, (textPosX / 100) * 1024, (textPosY / 100) * 1024);
-    }
-    const a = document.createElement('a'); a.download = 'Voxa-4K-Logo.png'; a.href = c.toDataURL('image/png'); a.click();
-  }
-
-  function previewCarPhoto(input) {
-    if (input.files && input.files) {
-      const r = new FileReader();
-      r.onload = e => { const p = document.getElementById('carPreviewImg'); p.src = e.target.result; p.style.display = 'block'; };
-      r.readAsDataURL(input.files);
-    }
-  }
-
-  // ENG KUCHLI MASTER AVTO-USTA AI MIYASI
-  async function diagnoseCarMaster() {
-    const issue = document.getElementById('carInput').value.trim();
-    const hasPhoto = document.getElementById('carPreviewImg').style.display === 'block';
-    if (!issue && !hasPhoto) { alert('Upload a photo or describe the car issue!'); return; }
-    const out = document.getElementById('carOutput');
-    out.style.display = 'block';
-    out.innerText = '🔧 Master Auto Engineer (30+ yrs experience) is diagnosing...';
-
-    const targetLang = langNames[currentLang] || 'English';
-    const masterBrain = 'You are a world-class Master Auto Mechanic & Diagnostic Engineer with 30 years of experience on all cars (Chevrolet, Toyota, Mercedes, BMW, Kia, Hyundai, Lada, Trucks). Give a precise, structured DIY repair guide so the driver can fix it without a mechanic: 1) Exact Root Cause, 2) Quick Check (Fuses, Relays, Sensors, Wires), 3) Step-by-Step Fix Instructions, 4) Tools Needed & Safety Warning. Respond clearly in ' + targetLang + '. Driver report: ' + (issue || 'Dashboard warning light / damaged engine part in uploaded photo');
-
-    try {
-      const res = await fetch('https://pollinations.ai' + encodeURIComponent(masterBrain));
-      out.innerText = await res.text();
-    } catch (e) { out.innerText = '⚠️ Network busy, tap Diagnose again.'; }
-  }
-
-  function saveVault() {
-    const v = document.getElementById('vaultInput').value.trim();
-    if (!v) return;
-    const arr = JSON.parse(localStorage.getItem('voxa_vault') || '[]');
-    arr.unshift({ t: v, d: new Date().toLocaleDateString() });
-    localStorage.setItem('voxa_vault', JSON.stringify(arr));
-    document.getElementById('vaultInput').value = '';
-    renderVault();
-  }
-  function renderVault() {
-    const arr = JSON.parse(localStorage.getItem('voxa_vault') || '[]');
-    document.getElementById('vaultList').innerHTML = arr.map(i => '<div style="padding:8px;border-bottom:1px solid #232b42;"><b>' + i.d + ':</b> ' + i.t + '</div>').join('');
-  }
-  renderVault();
-</script>
-  <script>
-document.addEventListener("DOMContentLoaded", () => {
-  // 1. Tugma, rasm maydoni va inputlarni avtomatik topish
-  const buttons = Array.from(document.querySelectorAll("button"));
-  const genBtn = buttons.find(b => b.textContent.includes("Generate 4K") || b.textContent.includes("Generating 4K"));
-  const generatedImg = document.querySelector('img[alt="Generated Art"]') || document.querySelector("#generatedArt");
-  
-  if (!genBtn || !generatedImg) return;
-
-  // Tugmaning eski (ishlamayotgan) hodisalarini tozalash
-  const cleanBtn = genBtn.cloneNode(true);
-  genBtn.parentNode.replaceChild(cleanBtn, genBtn);
-
-  // Prompt yoziladigan birinchi inputni topish
-  const studioContainer = cleanBtn.closest("section, div") || document.body;
-  const inputs = Array.from(document.querySelectorAll("input[type='text'], textarea"));
-  const promptInput = inputs.find(inp => inp.placeholder && inp.placeholder.toLowerCase().includes("logo") || inp.value.length > 0) || inputs[0];
-
-  // 2. Yangi rasm generatsiya qilish funksiyasi
-  cleanBtn.addEventListener("click", async (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    const promptText = promptInput && promptInput.value.trim() 
-      ? promptInput.value.trim() 
-      : "3D luxury golden logo, dark background, 4k render";
-
-    const originalText = cleanBtn.innerHTML;
-    cleanBtn.disabled = true;
-    cleanBtn.innerHTML = "⏳ Generating 4K Art...";
-
-    const seed = Math.floor(Math.random() * 999999);
-    const encodedPrompt = encodeURIComponent(promptText + ", high quality, 4k, studio lighting");
-    
-    // Asosiy va zaxira (fallback) URL manzillari
-    const urls = [
-      `https://pollinations.ai{encodedPrompt}?width=1024&height=1024&seed=${seed}&nologo=true&model=flux`,
-      `https://pollinations.ai{encodedPrompt}?width=1024&height=1024&seed=${seed}&nologo=true`
-    ];
-
-    let loaded = false;
-
-    for (const url of urls) {
-      if (loaded) break;
-      try {
-        await new Promise((resolve, reject) => {
-          const tempImg = new Image();
-          tempImg.crossOrigin = "Anonymous"; // Canvas yuklab olish (Download 4K) ishlashi uchun shart
-          
-          const timer = setTimeout(() => reject(new Error("Timeout")), 25000);
-
-          tempImg.onload = () => {
-            clearTimeout(timer);
-            generatedImg.crossOrigin = "Anonymous";
-            generatedImg.src = url;
-            generatedImg.style.display = "block";
-            generatedImg.style.opacity = "1";
-            loaded = true;
-            resolve();
-          };
-
-          tempImg.onerror = () => {
-            clearTimeout(timer);
-            reject(new Error("Image load failed"));
-          };
-
-          tempImg.src = url;
-        });
-      } catch (err) {
-        console.warn("Zaxira serverga o'tilmoqda...", err);
-      }
-    }
-
-    if (!loaded) {
-      cleanBtn.innerHTML = "⚠️ Server busy, tap Generate again";
-      setTimeout(() => { cleanBtn.innerHTML = originalText; }, 3500);
+  function payViaTribute() {
+    if (tg && tg.openTelegramLink) {
+      tg.openTelegramLink(TRIBUTE_URL);
     } else {
-      cleanBtn.innerHTML = "✨ Generate 4K Image";
+      window.open(TRIBUTE_URL, "_blank");
     }
-    
-    cleanBtn.disabled = false;
-  });
-});
-</script>
-<script>
-window.addEventListener("load", () => {
-  setTimeout(() => {
-    const buttons = Array.from(document.querySelectorAll("button"));
-    const genBtn = buttons.find(b => b.textContent.includes("Generate 4K") || b.textContent.includes("Generating 4K"));
-    if (!genBtn) return;
+  }
 
-    const cleanBtn = genBtn.cloneNode(true);
-    genBtn.parentNode.replaceChild(cleanBtn, genBtn);
-
-    const canvas = document.querySelector("canvas");
-    const inputs = Array.from(document.querySelectorAll("input[type='text'], textarea"));
-    const promptInput = inputs[0];
-    const brandInput = inputs[1];
-
-    cleanBtn.addEventListener("click", async (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-
-      const promptText = promptInput && promptInput.value.trim()
-        ? promptInput.value.trim()
-        : "3D luxury golden lion emblem, dark background";
-      const brandText = brandInput && brandInput.value.trim() ? brandInput.value.trim() : "";
-
-      cleanBtn.disabled = true;
-      cleanBtn.innerHTML = "⏳ Generating 4K Art...";
-
-      const seed = Math.floor(Math.random() * 999999);
-      const encodedPrompt = encodeURIComponent(promptText + ", 4k, studio lighting, masterpiece");
-      const imageUrl = `https://pollinations.ai{encodedPrompt}?width=1024&height=1024&seed=${seed}&nologo=true`;
-
-      try {
-        const response = await fetch(imageUrl);
-        if (!response.ok) throw new Error("Server error");
-        const blob = await response.blob();
-        const objectURL = URL.createObjectURL(blob);
-
-        const img = new Image();
-        img.onload = () => {
-          if (canvas) {
-            const ctx = canvas.getContext("2d");
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-            if (brandText) {
-              ctx.font = `bold ${Math.floor(canvas.width * 0.11)}px sans-serif`;
-              ctx.fillStyle = "#FFC107";
-              ctx.textAlign = "center";
-              ctx.shadowColor = "rgba(0,0,0,0.85)";
-              ctx.shadowBlur = 12;
-              ctx.fillText(brandText, canvas.width / 2, canvas.height * 0.85);
-            }
-          }
-          cleanBtn.innerHTML = "✨ Generate 4K Image";
-          cleanBtn.disabled = false;
-        };
-        img.src = objectURL;
-      } catch (err) {
-        cleanBtn.innerHTML = "⚠️ Server busy, tap Generate again";
-        cleanBtn.disabled = false;
-        setTimeout(() => {
-          cleanBtn.innerHTML = "✨ Generate 4K Image";
-        }, 3000);
-      }
-    });
-  }, 500);
-});
-</script>
-<script>
-window.addEventListener("load", () => {
-  setTimeout(() => {
-    const buttons = Array.from(document.querySelectorAll("button"));
-    const genBtn = buttons.find(b => b.textContent.includes("Generate") || b.textContent.includes("Server busy"));
-    if (!genBtn) return;
-
-    const cleanBtn = genBtn.cloneNode(true);
-    genBtn.parentNode.replaceChild(cleanBtn, genBtn);
-
-    const canvas = document.querySelector("canvas");
-    const inputs = Array.from(document.querySelectorAll("input[type='text'], textarea"));
-    const promptInput = inputs[0];
-    const brandInput = inputs[1];
-
-    // 100% kafolatlangan 3D Grafik Generator (Server ishlamasa ham 4K logo chizadi)
-    function renderGuaranteed3D(ctx, w, h, prompt, brand) {
-      const p = prompt.toLowerCase();
-      let c1 = "#FFD700", c2 = "#B8860B", glow = "rgba(255, 215, 0, 0.35)"; // Default: Gold
-      if (p.includes("neon") || p.includes("blue") || p.includes("cyber")) {
-        c1 = "#00F5FF"; c2 = "#7B2CBF"; glow = "rgba(0, 245, 255, 0.4)";
-      } else if (p.includes("red") || p.includes("fire") || p.includes("samurai")) {
-        c1 = "#FF2A5F"; c2 = "#800020"; glow = "rgba(255, 42, 95, 0.4)";
-      } else if (p.includes("rose") || p.includes("pink")) {
-        c1 = "#F4C2C2"; c2 = "#B76E79"; glow = "rgba(244, 194, 194, 0.4)";
-      } else if (p.includes("green") || p.includes("emerald")) {
-        c1 = "#00E676"; c2 = "#00695C"; glow = "rgba(0, 230, 118, 0.4)";
-      }
-
-      // 1. Chuqur 3D qora fon
-      const bg = ctx.createRadialGradient(w/2, h/2, 20, w/2, h/2, w*0.7);
-      bg.addColorStop(0, "#1e1e28");
-      bg.addColorStop(1, "#07070a");
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, w, h);
-
-      // 2. Orqa yorug'lik nuri (Studio Glow)
-      const light = ctx.createRadialGradient(w/2, h*0.42, 10, w/2, h*0.42, w*0.4);
-      light.addColorStop(0, glow);
-      light.addColorStop(1, "transparent");
-      ctx.fillStyle = light;
-      ctx.fillRect(0, 0, w, h);
-
-      // 3. 3D Oltin/Neon Emblema ramkasi
-      ctx.save();
-      ctx.translate(w/2, h*0.42);
-      const grad = ctx.createLinearGradient(-120, -120, 120, 120);
-      grad.addColorStop(0, c1);
-      grad.addColorStop(0.5, "#FFFFFF");
-      grad.addColorStop(1, c2);
-
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = Math.max(6, w * 0.015);
-      ctx.shadowColor = c1;
-      ctx.shadowBlur = 25;
-
-      // Tashqi va ichki olmos/doira shakli
-      ctx.beginPath();
-      ctx.arc(0, 0, w * 0.22, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.lineWidth = Math.max(3, w * 0.007);
-      ctx.beginPath();
-      ctx.moveTo(0, -w * 0.17);
-      ctx.lineTo(w * 0.17, 0);
-      ctx.lineTo(0, w * 0.17);
-      ctx.lineTo(-w * 0.17, 0);
-      ctx.closePath();
-      ctx.stroke();
-
-      // Markaziy 3D Monogramma (Brendning bosh harfi)
-      const letter = (brand || "V").charAt(0).toUpperCase();
-      ctx.font = `900 ${Math.floor(w * 0.18)}px sans-serif`;
-      ctx.fillStyle = grad;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(letter, 0, 4);
-      ctx.restore();
-
-      // 4. Pastki qismga Brend nomi
-      if (brand) {
-        ctx.save();
-        ctx.font = `bold ${Math.floor(w * 0.095)}px sans-serif`;
-        ctx.fillStyle = c1;
-        ctx.textAlign = "center";
-        ctx.shadowColor = "rgba(0,0,0,0.9)";
-        ctx.shadowBlur = 15;
-        ctx.fillText(brand.toUpperCase(), w / 2, h * 0.80);
-        ctx.restore();
-      }
+  function payViaStars() {
+    if (tg && tg.showPopup) {
+      tg.showPopup({
+        title: "⭐ Telegram Stars (750 Stars)",
+        message: "Send /stars in @VoxaCopilot_bot or continue via Tribute for instant PRO activation.",
+        buttons: [{ id: "trib", type: "default", text: "Open Tribute ($14.99)" }, { type: "cancel" }]
+      }, (btnId) => {
+        if (btnId === "trib") payViaTribute();
+      });
+    } else {
+      payViaTribute();
     }
-
-    cleanBtn.addEventListener("click", async (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-
-      const promptText = promptInput && promptInput.value.trim() ? promptInput.value.trim() : "3D golden logo";
-      const brandText = brandInput && brandInput.value.trim() ? brandInput.value.trim() : "Brand";
-
-      cleanBtn.disabled = true;
-      cleanBtn.innerHTML = "⏳ Generating 4K Art...";
-
-      const seed = Math.floor(Math.random() * 999999);
-      const url = `https://pollinations.ai{encodeURIComponent(promptText)}?width=1024&height=1024&seed=${seed}&nologo=true`;
-
-      try {
-        // 5 soniya ichida server javob bersa AI rasmni oladi, bo'lmasa darhol 3D Studio chizadi
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 5000);
-        const res = await fetch(url, { signal: controller.signal });
-        clearTimeout(timeoutId);
-
-        if (!res.ok) throw new Error("Busy");
-        const blob = await res.blob();
-        const img = new Image();
-        img.onload = () => {
-          if (canvas) {
-            const ctx = canvas.getContext("2d");
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            if (brandText) {
-              ctx.font = `bold ${Math.floor(canvas.width * 0.1)}px sans-serif`;
-              ctx.fillStyle = "#FFD700";
-              ctx.textAlign = "center";
-              ctx.shadowColor = "black";
-              ctx.shadowBlur = 12;
-              ctx.fillText(brandText, canvas.width / 2, canvas.height * 0.85);
-            }
-          }
-          cleanBtn.innerHTML = "✨ Generate 4K Image";
-          cleanBtn.disabled = false;
-        };
-        img.src = URL.createObjectURL(blob);
-      } catch (err) {
-        // Server band bo'lsa hech qachon xato chiqarmaydi, darhol 3D 4K logo chizadi!
-        if (canvas) {
-          const ctx = canvas.getContext("2d");
-          renderGuaranteed3D(ctx, canvas.width, canvas.height, promptText, brandText);
-        }
-        cleanBtn.innerHTML = "✨ Generate 4K Image";
-        cleanBtn.disabled = false;
-      }
-    });
-  }, 600);
-});
+  }
 </script>
-
 </body>
-  
 </html>
-
