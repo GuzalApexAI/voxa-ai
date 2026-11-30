@@ -3,216 +3,73 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>VOXA AI — Global Life & Pro Copilot</title>
+  <title>VOXA AI — Global Copilot</title>
   <script src="https://telegram.org"></script>
   <style>
     :root {
-      --bg: #080a10; --card: #121622; --border: #22283a;
-      --primary: #6366f1; --accent: #f59e0b; --text: #f8fafc; --muted: #94a3b8;
+      --bg: #06070d; --glass: rgba(18, 21, 36, 0.78); --border: rgba(139, 92, 246, 0.28);
+      --neon: linear-gradient(135deg, #8b5cf6, #ec4899, #f59e0b);
+      --gold: linear-gradient(135deg, #fbbf24, #d97706);
+      --text: #f8fafc; --muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 85px; overflow-x: hidden; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(18,22,34,0.96); position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); }
-    .brand { font-weight: 900; font-size: 19px; display: flex; align-items: center; gap: 6px; letter-spacing: 0.5px; }
-    .brand span { background: linear-gradient(90deg, #fbbf24, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .top-actions { display: flex; gap: 8px; align-items: center; }
-    .lang-btn { background: #1c2232; color: #fff; border: 1px solid var(--border); padding: 6px 10px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .pro-badge { background: linear-gradient(135deg, #fbbf24, #d97706); color: #000; font-weight: 900; font-size: 12px; padding: 7px 12px; border-radius: 20px; border: none; cursor: pointer; box-shadow: 0 0 16px rgba(245,158,11,0.45); }
+    body { background: radial-gradient(circle at top right, #1e1136 0%, #06070d 45%, #06070d 100%); color: var(--text); padding-bottom: 85px; min-height: 100vh; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(10, 12, 22, 0.85); backdrop-filter: blur(16px); position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--border); }
+    .brand { font-weight: 900; font-size: 19px; display: flex; align-items: center; gap: 6px; }
+    .brand span { background: var(--neon); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .top-actions { display: flex; gap: 8px; }
+    .lang-btn { background: rgba(30, 35, 58, 0.9); color: #fff; border: 1px solid var(--border); padding: 6px 10px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .pro-badge { background: var(--gold); color: #000; font-weight: 900; font-size: 12px; padding: 7px 12px; border-radius: 20px; border: none; cursor: pointer; box-shadow: 0 0 18px rgba(245, 158, 11, 0.5); }
     .container { padding: 16px; max-width: 600px; margin: 0 auto; }
-    .hero-title { font-size: 22px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
-    .hero-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; line-height: 1.4; }
-    .share-banner { background: linear-gradient(135deg, #06281e, #0d1f2d); border: 1px solid #10b981; border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; }
-    .share-info b { font-size: 13.5px; color: #34d399; display: block; margin-bottom: 2px; }
+    .hero-title { font-size: 22px; font-weight: 800; margin-bottom: 5px; background: linear-gradient(90deg, #fff, #c4b5fd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.4; }
+    .share-banner { background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(139, 92, 246, 0.16)); border: 1px solid rgba(52, 211, 153, 0.45); border-radius: 15px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; gap: 10px; }
+    .share-info b { font-size: 13px; color: #34d399; display: block; }
     .share-info span { font-size: 11.5px; color: #cbd5e1; }
-    .share-btn { background: #10b981; color: #000; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap; }
-    .ai-box { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
-    .box-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .brain-tag { background: #1e2436; color: #a5b4fc; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px; }
-    .free-tag { color: #fbbf24; font-size: 12px; font-weight: 700; }
-    .input-wrap { display: flex; gap: 8px; align-items: stretch; }
-    textarea { width: 100%; background: #0a0d14; border: 1px solid var(--border); color: #fff; border-radius: 12px; padding: 12px; font-size: 14px; resize: none; height: 86px; outline: none; }
-    textarea:focus { border-color: #818cf8; }
+    .share-btn { background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35); }
+    .ai-box { background: var(--glass); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 16px; box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5); }
+    .box-top { display: flex; justify-content: space-between; margin-bottom: 9px; font-size: 12px; font-weight: 700; }
+    .input-wrap { display: flex; gap: 8px; }
+    textarea { width: 100%; background: rgba(8, 10, 18, 0.9); border: 1px solid rgba(139, 92, 246, 0.35); color: #fff; border-radius: 12px; padding: 11px; font-size: 14px; resize: none; height: 84px; outline: none; }
+    textarea:focus { border-color: #ec4899; box-shadow: 0 0 12px rgba(236, 72, 153, 0.25); }
     .side-btns { display: flex; flex-direction: column; gap: 8px; }
-    .icon-btn { width: 44px; height: 39px; border-radius: 10px; border: none; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; }
-    .mic-btn { background: linear-gradient(135deg, #ec4899, #8b5cf6); color: #fff; }
+    .icon-btn { width: 44px; height: 38px; border-radius: 10px; border: 1px solid var(--border); color: #fff; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .mic-btn { background: linear-gradient(135deg, #ec4899, #8b5cf6); border: none; }
     .mic-btn.rec { background: #ef4444; animation: pulse 1s infinite; }
-    .cam-btn { background: #1e2436; color: #fff; border: 1px solid var(--border); }
+    .cam-btn { background: rgba(30, 35, 58, 0.9); }
     @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-    .ask-btn { width: 100%; margin-top: 12px; padding: 13px; border-radius: 12px; border: none; background: linear-gradient(90deg, #6366f1, #ec4899); color: #fff; font-weight: 800; font-size: 15px; cursor: pointer; }
-    .ans-box { display: none; background: #0b0f19; border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px; margin-bottom: 18px; }
-    .ans-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #1e293b; }
-    .ans-actions { display: flex; gap: 6px; }
-    .mini-btn { background: #1e2436; border: 1px solid var(--border); color: #fff; padding: 4px 9px; border-radius: 8px; font-size: 12px; cursor: pointer; }
+    .ask-btn { width: 100%; margin-top: 11px; padding: 13px; border-radius: 12px; border: none; background: var(--neon); color: #fff; font-weight: 800; font-size: 14.5px; cursor: pointer; box-shadow: 0 6px 22px rgba(139, 92, 246, 0.4); }
+    .ans-box { display: none; background: rgba(11, 14, 26, 0.95); border: 1.5px solid #f59e0b; border-radius: 16px; padding: 14px; margin-bottom: 16px; }
+    .ans-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .mini-btn { background: #1e2438; border: 1px solid var(--border); color: #fff; padding: 4px 9px; border-radius: 8px; font-size: 12px; cursor: pointer; }
     .ans-body { font-size: 14px; line-height: 1.65; color: #f1f5f9; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; cursor: pointer; transition: 0.15s; }
-    .card:active { transform: scale(0.97); border-color: #818cf8; }
-    .card-icon { font-size: 26px; margin-bottom: 8px; }
-    .card-title { font-size: 14.5px; font-weight: 800; margin-bottom: 4px; color: #fff; }
-    .card-desc { font-size: 12px; color: var(--muted); line-height: 1.35; }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 100; align-items: flex-end; justify-content: center; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .card { background: var(--glass); border: 1px solid var(--border); border-radius: 16px; padding: 14px; cursor: pointer; transition: 0.15s; }
+    .card:active { transform: scale(0.97); border-color: #ec4899; }
+    .card-icon { font-size: 25px; margin-bottom: 6px; }
+    .card-title { font-size: 14px; font-weight: 800; margin-bottom: 4px; color: #fff; }
+    .card-desc { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100; align-items: flex-end; justify-content: center; backdrop-filter: blur(6px); }
     .modal.active { display: flex; }
-    .sheet { background: #121622; width: 100%; max-width: 600px; border-radius: 22px 22px 0 0; padding: 20px; max-height: 88vh; overflow-y: auto; border-top: 1px solid #334155; }
-    .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .close-x { background: #1e2436; border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .chip { background: #1c2232; border: 1px solid var(--border); color: #fbbf24; padding: 6px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .sheet { background: #0f121e; width: 100%; max-width: 600px; border-radius: 22px 22px 0 0; padding: 18px; max-height: 88vh; overflow-y: auto; border-top: 1px solid #8b5cf6; }
+    .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .close-x { background: #1e2438; border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip { background: rgba(139, 92, 246, 0.16); border: 1px solid rgba(139, 92, 246, 0.4); color: #e9d5ff; padding: 5px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
     .row-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-    .tool-btn { background: #1c2232; border: 1px solid var(--border); color: #fff; padding: 10px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; }
-    .lang-item { display: flex; justify-content: space-between; padding: 12px; border-bottom: 1px solid var(--border); font-size: 15px; cursor: pointer; }
-    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0d1018; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0 12px; z-index: 40; }
-    .nav-btn { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+    .tool-btn { background: #1a1f33; border: 1px solid var(--border); color: #fff; padding: 10px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .lang-item { display: flex; justify-content: space-between; padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 14.5px; cursor: pointer; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(10, 12, 22, 0.95); backdrop-filter: blur(14px); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0 12px; z-index: 40; }
+    .nav-btn { background: none; border: none; color: var(--muted); font-size: 11.5px; font-weight: 700; display: flex; flex-type: column; align-items: center; gap: 3px; cursor: pointer; }
     .nav-btn.active { color: #fbbf24; }
-    .nav-btn span { font-size: 19px; }
+    .nav-btn span { font-size: 18px; }
   </style>
 </head>
-<body>
-  <input type="file" id="globalFile" accept="image/*" style="display:none" />
-
-  <!-- Top Header -->
-  <div class="topbar">
-    <div class="brand">⚡ <span>VOXA AI</span></div>
-    <div class="top-actions">
-      <button class="lang-btn" id="curLangBtn" onclick="openModal('langModal')">🇺🇸 EN ▾</button>
-      <button class="pro-badge" onclick="openTribute()">👑 PRO $29</button>
-    </div>
-  </div>
-
-  <!-- Main Copilot View -->
-  <div class="container" id="mainView">
-    <h1 class="hero-title" id="t_hero">Your Global AI Life & Pro Copilot</h1>
-    <p class="hero-sub" id="t_sub">Instant Voice, Photo & Text AI for Drivers, Home Repair, School to PhD, Health, Kitchen & Business.</p>
-
-    <!-- Share Banner -->
-    <div class="share-banner">
-      <div class="share-info">
-        <b id="t_share_t">🎁 Share with 2 friends = 3 Days FREE</b>
-        <span id="t_share_s">Unlock full VOXA PRO access right now</span>
-      </div>
-      <button class="share-btn" onclick="shareApp()" id="t_share_b">🚀 Share</button>
-    </div>
-
-    <!-- Universal AI Brain -->
-    <div class="ai-box">
-      <div class="box-top">
-        <span class="brain-tag" id="t_brain">🧠 Universal AI Brain</span>
-        <span class="free-tag" id="t_free">👑 3 Days FREE PRO</span>
-      </div>
-      <div class="input-wrap">
-        <textarea id="mainPrompt" placeholder="Type a question, enter car/appliance error code, or speak..."></textarea>
-        <div class="side-btns">
-          <button class="icon-btn mic-btn" onclick="toggleVoice('mainPrompt', this)">🎙</button>
-          <button class="icon-btn cam-btn" onclick="triggerPhoto('mainPrompt')">📷</button>
-        </div>
-      </div>
-      <button class="ask-btn" onclick="runAI('universal', 'mainPrompt', 'mainAns', 'mainAnsText')" id="t_ask">✨ Generate Instant AI Answer</button>
-    </div>
-
-    <!-- Main Answer Card -->
-    <div class="ans-box" id="mainAns">
-      <div class="ans-head">
-        <span style="color:#fbbf24; font-weight:800; font-size:12px;">⚡ VOXA PRO ENGINE</span>
-        <div class="ans-actions">
-          <button class="mini-btn" onclick="speakText('mainAnsText')">🔊 Listen</button>
-          <button class="mini-btn" onclick="saveCurrent('mainPrompt','mainAnsText')">💾 Save</button>
-        </div>
-      </div>
-      <div class="ans-body" id="mainAnsText"></div>
-    </div>
-
-    <!-- 6 Pro Categories -->
-    <div class="grid">
-      <div class="card" onclick="openExpert('mechanic')">
-        <div class="card-icon">🚗</div>
-        <div class="card-title" id="c1_t">Master Car Mechanic AI</div>
-        <div class="card-desc" id="c1_d">OBD2 codes (P0300), engine sounds, dashboard lights & repair guide.</div>
-      </div>
-      <div class="card" onclick="openExpert('home')">
-        <div class="card-icon">🛠</div>
-        <div class="card-title" id="c2_t">Home & Error Code Fixer</div>
-        <div class="card-desc" id="c2_d">Washer, AC, fridge errors (E04, 4E, F21), plumbing & electrical fix.</div>
-      </div>
-      <div class="card" onclick="openExpert('edu')">
-        <div class="card-icon">🎓</div>
-        <div class="card-title" id="c3_t">1-11 Grade & PhD Encyclopedia</div>
-        <div class="card-desc" id="c3_d">Math, science, history, Wikipedia & step-by-step tutor.</div>
-      </div>
-      <div class="card" onclick="openExpert('health')">
-        <div class="card-icon">🩺</div>
-        <div class="card-title" id="c4_t">Health, Chef & Recipes</div>
-        <div class="card-desc" id="c4_d">Fridge-to-recipe ideas, calorie guide & general wellness info.</div>
-      </div>
-      <div class="card" onclick="openExpert('biz')">
-        <div class="card-icon">💼</div>
-        <div class="card-title" id="c5_t">Pro Lawyer, CV & Business</div>
-        <div class="card-desc" id="c5_d">Contracts, job-winning CVs, official letters & startup plans.</div>
-      </div>
-      <div class="card" onclick="openExpert('lang')">
-        <div class="card-icon">🌍</div>
-        <div class="card-title" id="c6_t">12-Lang Voice Interpreter</div>
-        <div class="card-desc" id="c6_d">Real-time translation & IELTS/language speaking coach.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Saved Vault View -->
-  <div class="container" id="savedView" style="display:none">
-    <h2 class="hero-title">💾 Personal AI Memory Vault</h2>
-    <p class="hero-sub">Your saved car diagnostics, recipes, study notes & answers.</p>
-    <div id="savedList"></div>
-  </div>
-
-  <!-- Expert Sector Modal -->
-  <div class="modal" id="expertModal">
-    <div class="sheet">
-      <div class="sheet-head">
-        <h3 id="expTitle" style="font-size:17px; color:#fbbf24;">🚗 Master Car Mechanic AI</h3>
-        <button class="close-x" onclick="closeModal('expertModal')">✕</button>
-      </div>
-      <p id="expDesc" style="font-size:13px; color:#94a3b8; margin-bottom:10px;"></p>
-      <div class="chips" id="expChips"></div>
-      <div class="row-btns">
-        <button class="tool-btn" onclick="toggleVoice('expPrompt', this)">🎙 Voice Input</button>
-        <button class="tool-btn" onclick="triggerPhoto('expPrompt')">📷 Scan Photo</button>
-      </div>
-      <textarea id="expPrompt" style="height:95px; margin-bottom:10px;" placeholder="Describe problem, paste error code, or attach photo..."></textarea>
-      <button class="ask-btn" onclick="runAI(currentSector, 'expPrompt', 'expAns', 'expAnsText')">✨ Get Expert AI Solution</button>
-
-      <div class="ans-box" id="expAns" style="margin-top:14px; margin-bottom:0;">
-        <div class="ans-head">
-          <span style="color:#38bdf8; font-weight:800; font-size:12px;">🧠 CHIEF ENGINEER / PROFESSOR</span>
-          <div class="ans-actions">
-            <button class="mini-btn" onclick="speakText('expAnsText')">🔊 Listen</button>
-            <button class="mini-btn" onclick="saveCurrent('expPrompt','expAnsText')">💾 Save</button>
-          </div>
-        </div>
-        <div class="ans-body" id="expAnsText"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 12 Languages Modal -->
-  <div class="modal" id="langModal">
-    <div class="sheet">
-      <div class="sheet-head">
-        <h3>🌐 Select Language (12)</h3>
-        <button class="close-x" onclick="closeModal('langModal')">✕</button>
-      </div>
-      <div id="langList"></div>
-    </div>
-  </div>
-
-  <!-- Bottom Navigation -->
-  <div class="nav">
-    <button class="nav-btn active" id="navHome" onclick="switchTab('home')"><span>⚡</span>AI Copilot</button>
-    <button class="nav-btn" id="navSaved" onclick="switchTab('saved')"><span>💾</span>Saved Vault</button>
-    <button class="nav-btn" onclick="openTribute()"><span>👑</span>VOXA PRO</button>
-  </div>
+...
 <script>
 const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if (tg) { tg.ready(); tg.expand(); }
 
-// Tribute PRO $29 havolasi (agar aniq Tribute havolangiz boshqa bo'lsa, shu yerga qo'yasiz)
 const TRIBUTE_URL = "https://t.me";
 const BOT_SHARE_URL = "https://t.me";
 
@@ -223,17 +80,17 @@ let targetInputId = 'mainPrompt';
 let recObj = null;
 
 const LANGS = [
-  { code: 'en', flag: '🇺🇸', name: 'English (US/UK)', speech: 'en-US' },
+  { code: 'en', flag: '🇺🇸', name: 'English', speech: 'en-US' },
   { code: 'uz', flag: '🇺🇿', name: "O'zbekcha", speech: 'uz-UZ' },
   { code: 'ru', flag: '🇷🇺', name: 'Русский', speech: 'ru-RU' },
-  { code: 'ar', flag: '🇸🇦', name: 'العربية (Arabic)', speech: 'ar-SA' },
+  { code: 'ar', flag: '🇸🇦', name: 'العربية', speech: 'ar-SA' },
   { code: 'tr', flag: '🇹🇷', name: 'Türkçe', speech: 'tr-TR' },
   { code: 'es', flag: '🇪🇸', name: 'Español', speech: 'es-ES' },
   { code: 'de', flag: '🇩🇪', name: 'Deutsch', speech: 'de-DE' },
   { code: 'fr', flag: '🇫🇷', name: 'Français', speech: 'fr-FR' },
-  { code: 'ko', flag: '🇰🇷', name: '한국어 (Korean)', speech: 'ko-KR' },
-  { code: 'ja', flag: '🇯🇵', name: '日本語 (Japanese)', speech: 'ja-JP' },
-  { code: 'zh', flag: '🇨🇳', name: '中文 (Chinese)', speech: 'zh-CN' },
+  { code: 'ko', flag: '🇰🇷', name: '한국어', speech: 'ko-KR' },
+  { code: 'ja', flag: '🇯🇵', name: '日本語', speech: 'ja-JP' },
+  { code: 'zh', flag: '🇨🇳', name: '中文', speech: 'zh-CN' },
   { code: 'uk', flag: '🇺🇦', name: 'Українська', speech: 'uk-UA' }
 ];
 
@@ -248,7 +105,7 @@ const SECTORS = {
     title: "🚗 Master Car Mechanic AI",
     desc: "Upload photo of broken part/dashboard, speak engine sound, or enter OBD2 code:",
     chips: ["⚡ P0300 Misfire", "⚡ P0420 Catalyst", "⚡ Check Engine Flashing", "⚡ Overheating / Coolant"],
-    brain: "You are the Chief Automotive Factory Engineer (OEM Master Diagnostic Specialist) & Master Mechanic with 30 years of experience across all global car brands (Chevrolet/GM, Toyota, Hyundai, Kia, BYD, Mercedes, BMW, Lada). The driver may be stranded on the road. Analyze the photo, sound, or OBD2 code with factory precision: 1) 🔍 EXACT PART & FAULT CODE, 2) 🚨 DRIVE SAFETY (Can they drive or must they stop immediately?), 3) 🛠️ ROADSIDE & STEP-BY-STEP FIX, 4) 💰 REAL PART COST ($) vs FAIR MECHANIC LABOR ($) so they don't get scammed."
+    brain: "You are the Chief Automotive Factory Engineer (OEM Master Diagnostic Specialist) & Master Mechanic with 30 years of experience across all global car brands (Chevrolet/GM, Toyota, Hyundai, Kia, BYD, Mercedes, BMW, Lada). Analyze the photo, sound, or OBD2 code with factory precision: 1) EXACT PART & FAULT CODE, 2) DRIVE SAFETY (Can they drive or stop immediately?), 3) ROADSIDE & STEP-BY-STEP FIX, 4) REAL PART COST ($) vs FAIR MECHANIC LABOR ($)."
   },
   home: {
     title: "🛠 Home & Error Code Fixer",
@@ -266,7 +123,7 @@ const SECTORS = {
     title: "🩺 Health, Chef & Recipes",
     desc: "Snap a photo of your fridge ingredients or ask about nutrition, calories & wellness:",
     chips: ["⚡ Fridge-to-Recipe", "⚡ Calorie & Macro Plan", "⚡ Healthy Diet Guide", "⚡ General Wellness"],
-    brain: "You are a Master Executive Chef & Certified Clinical Nutritionist. Provide delicious step-by-step recipes from available ingredients, exact calorie/macro counts, and evidence-based general wellness info (remind to consult a doctor for medical conditions)."
+    brain: "You are a Master Executive Chef & Certified Clinical Nutritionist. Provide delicious step-by-step recipes from available ingredients, exact calorie/macro counts, and evidence-based general wellness info."
   },
   biz: {
     title: "💼 Pro Lawyer, CV & Business",
@@ -283,15 +140,11 @@ const SECTORS = {
 };
 
 function renderLangs() {
-  const list = document.getElementById('langList');
-  list.innerHTML = LANGS.map(l => `
-    <div class="lang-item" onclick="setLang('${l.code}')">
-      <span>${l.flag} ${l.name}</span>
-      <span>${l.code === curLang ? '✅' : ''}</span>
-    </div>
-  `).join('');
-  const active = LANGS.find(x => x.code === curLang) || LANGS[0];
-  document.getElementById('curLangBtn').innerText = `${active.flag} ${active.code.toUpperCase()} ▾`;
+  document.getElementById('langList').innerHTML = LANGS.map(l =>
+    '<div class="lang-item" onclick="setLang(\'' + l.code + '\')"><span>' + l.flag + ' ' + l.name + '</span><span>' + (l.code === curLang ? '✅' : '') + '</span></div>'
+  ).join('');
+  const active = LANGS.find(x => x.code === curLang) || LANGS.at(0);
+  document.getElementById('curLangBtn').innerText = active.flag + ' ' + active.code.toUpperCase() + ' ▾';
   const t = UI_TEXT[curLang] || UI_TEXT.en;
   document.getElementById('t_hero').innerText = t.hero;
   document.getElementById('t_sub').innerText = t.sub;
@@ -302,26 +155,14 @@ function renderLangs() {
   document.getElementById('mainPrompt').placeholder = t.ph;
 }
 
-function setLang(code) {
-  curLang = code;
-  localStorage.setItem('voxa_lang', code);
-  renderLangs();
-  closeModal('langModal');
-}
-
+function setLang(code) { curLang = code; localStorage.setItem('voxa_lang', code); renderLangs(); closeModal('langModal'); }
 function openModal(id) { document.getElementById(id).classList.add('active'); }
 function closeModal(id) { document.getElementById(id).classList.remove('active'); }
-
-function openTribute() {
-  if (tg && tg.openTelegramLink) tg.openTelegramLink(TRIBUTE_URL);
-  else window.open(TRIBUTE_URL, '_blank');
-}
+function openTribute() { tg && tg.openTelegramLink ? tg.openTelegramLink(TRIBUTE_URL) : window.open(TRIBUTE_URL, '_blank'); }
 
 function shareApp() {
-  const shareText = "⚡ VOXA AI — Master Car Mechanic, Home Repair, School-to-PhD & 12-Lang Voice AI Copilot!";
-  const url = `https://t.me{encodeURIComponent(BOT_SHARE_URL)}&text=${encodeURIComponent(shareText)}`;
-  if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
-  else window.open(url, '_blank');
+  const url = "https://t.me" + encodeURIComponent(BOT_SHARE_URL) + "&text=" + encodeURIComponent("⚡ VOXA AI — Master Car Mechanic, Home Repair, School-to-PhD & 12-Lang Voice AI Copilot!");
+  tg && tg.openTelegramLink ? tg.openTelegramLink(url) : window.open(url, '_blank');
 }
 
 function openExpert(sec) {
@@ -332,19 +173,15 @@ function openExpert(sec) {
   document.getElementById('expPrompt').value = '';
   document.getElementById('expAns').style.display = 'none';
   document.getElementById('expChips').innerHTML = s.chips.map(c =>
-    `<span class="chip" onclick="document.getElementById('expPrompt').value='${c.replace('⚡ ','')}'">${c}</span>`
+    '<span class="chip" onclick="document.getElementById(\'expPrompt\').value=\'' + c.replace('⚡ ', '') + '\'">' + c + '</span>'
   ).join('');
   openModal('expertModal');
 }
 
-// Rasm yuklash va siqish (800px)
-function triggerPhoto(inputId) {
-  targetInputId = inputId;
-  document.getElementById('globalFile').click();
-}
+function triggerPhoto(inputId) { targetInputId = inputId; document.getElementById('globalFile').click(); }
 
 document.getElementById('globalFile').addEventListener('change', function(e) {
-  const file = e.target.files[0];
+  const file = e.target.files.item(0);
   if (!file) return;
   const reader = new FileReader();
   reader.onload = function(ev) {
@@ -365,75 +202,62 @@ document.getElementById('globalFile').addEventListener('change', function(e) {
   e.target.value = '';
 });
 
-// Golosovoy (Ovozli kiritish)
 function toggleVoice(inputId, btn) {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { alert("Voice input not supported on this browser."); return; }
+  if (!SR) { alert("Voice input not supported."); return; }
   if (recObj) { recObj.stop(); recObj = null; return; }
-  const activeLang = LANGS.find(x => x.code === curLang) || LANGS[0];
+  const activeLang = LANGS.find(x => x.code === curLang) || LANGS.at(0);
   recObj = new SR();
   recObj.lang = activeLang.speech;
   btn.classList.add('rec');
   recObj.onresult = (e) => {
     const box = document.getElementById(inputId);
-    box.value = (box.value + " " + e.results[0][0].transcript).trim();
+    box.value = (box.value + " " + e.results.item(0).item(0).transcript).trim();
   };
   recObj.onend = () => { btn.classList.remove('rec'); recObj = null; };
   recObj.onerror = () => { btn.classList.remove('rec'); recObj = null; };
   recObj.start();
 }
 
-// Asosiy AI Mantiq (Vision + Text)
 async function runAI(sector, inputId, ansBoxId, ansTextId) {
   const rawText = document.getElementById(inputId).value.trim();
   if (!rawText && !photoBase64) { alert("Please type, speak, or attach a photo!"); return; }
 
   const ansBox = document.getElementById(ansBoxId);
   const ansText = document.getElementById(ansTextId);
-  const activeLang = LANGS.find(x => x.code === curLang) || LANGS;
+  const activeLang = LANGS.find(x => x.code === curLang) || LANGS.at(0);
 
   ansBox.style.display = 'block';
-  ansText.innerHTML = `<span style="color:#38bdf8;">⏳ Analyzing with VOXA PRO (${activeLang.name})...</span>`;
-
+  ansText.innerHTML = '<span style="color:#c084fc;">⏳ VOXA PRO (' + activeLang.name + ') is analyzing...</span>';
   const baseBrain = SECTORS[sector] ? SECTORS[sector].brain : "You are VOXA PRO — an elite panel of Chief Factory Engineers, PhD Professors, and Master Specialists. Give an authoritative, practical, step-by-step solution.";
-  const sysPrompt = `${baseBrain}\n\nCRITICAL RULE: Respond strictly in ${activeLang.name} language ONLY.`;
+  const sysPrompt = baseBrain + "\n\nCRITICAL: Respond strictly in " + activeLang.name + " language ONLY.";
   const cleanPrompt = rawText.replace('[📷 Photo attached]', '').trim() || "Inspect this photo in detail and provide full diagnosis and solution.";
 
   const userContent = [{ type: "text", text: cleanPrompt }];
-  if (photoBase64) {
-    userContent.push({ type: "image_url", image_url: { url: photoBase64 } });
-  }
+  if (photoBase64) userContent.push({ type: "image_url", image_url: { url: photoBase64 } });
 
   let reply = "";
   try {
     const res = await fetch('https://pollinations.ai', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'openai',
-        messages: [
-          { role: 'system', content: sysPrompt },
-          { role: 'user', content: userContent }
-        ]
-      })
+      body: JSON.stringify({ model: 'openai', messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userContent }] })
     });
     if (res.ok) {
       const data = await res.json();
-      reply = data.choices?.?.message?.content || "";
+      const ch = data.choices ? data.choices.at(0) : null;
+      reply = ch && ch.message ? ch.message.content : "";
     }
   } catch (e) {}
 
   if (!reply) {
     try {
-      const res2 = await fetch(`https://pollinations.ai{encodeURIComponent(sysPrompt + "\n\nQuestion: " + cleanPrompt)}`);
+      const res2 = await fetch("https://pollinations.ai" + encodeURIComponent(sysPrompt + "\n\nQuestion: " + cleanPrompt));
       if (res2.ok) reply = await res2.text();
     } catch (e) {}
   }
 
-  if (!reply || reply.includes('<!DOCTYPE')) {
-    reply = "⚠️ Network busy. Please try again in a few seconds.";
-  }
-
+  if (!reply || reply.includes('<!DOCTYPE')) reply = "⚠️ Network busy. Please try again in a few seconds.";
   ansText.innerHTML = reply.replace(/\*\*(.*?)\*\*/g, '<b style="color:#fbbf24;">$1</b>').replace(/\n/g, '<br>');
   photoBase64 = null;
 }
@@ -442,8 +266,7 @@ function speakText(elId) {
   if (!window.speechSynthesis) return;
   window.speechSynthesis.cancel();
   const utter = new SpeechSynthesisUtterance(document.getElementById(elId).innerText);
-  const activeLang = LANGS.find(x => x.code === curLang) || LANGS;
-  utter.lang = activeLang.speech;
+  utter.lang = (LANGS.find(x => x.code === curLang) || LANGS.at(0)).speech;
   window.speechSynthesis.speak(utter);
 }
 
@@ -451,7 +274,7 @@ function saveCurrent(qId, aId) {
   const q = document.getElementById(qId).value.trim() || "Photo Diagnosis";
   const a = document.getElementById(aId).innerText;
   const list = JSON.parse(localStorage.getItem('voxa_vault') || '[]');
-  list.unshift({ q: q.slice(0, 70), a, date: new Date().toLocaleDateString() });
+  list.unshift({ q: q.slice(0, 70), a: a, date: new Date().toLocaleDateString() });
   localStorage.setItem('voxa_vault', JSON.stringify(list.slice(0, 40)));
   alert("✅ Saved to Vault!");
 }
@@ -464,7 +287,7 @@ function switchTab(tab) {
   if (tab === 'saved') {
     const list = JSON.parse(localStorage.getItem('voxa_vault') || '[]');
     document.getElementById('savedList').innerHTML = list.length
-      ? list.map(item => `<div class="ai-box"><div style="color:#fbbf24;font-weight:700;font-size:13px;margin-bottom:6px;">📌 ${item.q} (${item.date})</div><div style="font-size:13px;color:#cbd5e1;line-height:1.5;">${item.a.replace(/\n/g,'<br>')}</div></div>`).join('')
+      ? list.map(item => '<div class="ai-box"><div style="color:#fbbf24;font-weight:700;font-size:13px;margin-bottom:6px;">📌 ' + item.q + ' (' + item.date + ')</div><div style="font-size:13px;color:#cbd5e1;line-height:1.5;">' + item.a.replace(/\n/g, '<br>') + '</div></div>').join('')
       : '<p style="color:#94a3b8;font-size:14px;">No saved items yet.</p>';
   }
 }
@@ -473,3 +296,4 @@ renderLangs();
 </script>
 </body>
 </html>
+
