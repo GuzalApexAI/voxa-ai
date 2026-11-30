@@ -1084,6 +1084,41 @@ window.addEventListener("load", () => {
   }, 400);
 });
 </script>
+<script>
+document.addEventListener("click", function(e) {
+  const isPro = e.target.closest("#proTopBtn") || e.target.closest("#directTributeBtn") || e.target.closest(".pay-btn-tribute") || (e.target.closest(".nav-item") && e.target.closest(".nav-item").textContent.includes("PRO"));
+  const isShare = e.target.closest("#homeShareBtn") || e.target.closest("#shareFreeBtn");
+
+  if (isPro) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const webTribute = "https://t.me";
+    const deepTribute = "tg://resolve?domain=tribute&appname=app&startapp=s1dI3";
+
+    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) {
+      window.Telegram.WebApp.openTelegramLink(webTribute);
+    } else {
+      window.location.href = deepTribute;
+    }
+  }
+
+  if (isShare) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const botUrl = encodeURIComponent("https://t.me");
+    const txt = encodeURIComponent("⚡ Try VOXA AI — Car Mechanic, Home Repair, School to PhD & 12-Lang Voice AI!");
+
+    localStorage.setItem("voxa_pro_until", (Date.now() + 3 * 86400000).toString());
+    localStorage.setItem("voxa_free", "999");
+
+    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) {
+      window.Telegram.WebApp.openTelegramLink(`https://t.me{botUrl}&text=${txt}`);
+    } else {
+      window.location.href = `tg://msg_url?url=${botUrl}&text=${txt}`;
+    }
+  }
+}, true);
+</script>
 
 </body>
 </html>
