@@ -1561,6 +1561,146 @@ renderLangs();
   };
 })();
 </script>
+<!-- VOXA TRAVEL INTERPRETER (RU/UZ <-> EN + DIALECTS) (</body> DAN OLDIN) -->
+<script>
+(function() {
+  const SPEECH_MAP = {
+    "Uzbek": "uz-UZ",
+    "English": "en-US",
+    "Russian": "ru-RU",
+    "Arabic": "ar-SA",
+    "Turkish": "tr-TR",
+    "Spanish": "es-ES",
+    "German": "de-DE",
+    "French": "fr-FR",
+    "Korean": "ko-KR",
+    "Japanese": "ja-JP",
+    "Chinese": "zh-CN",
+    "Ukrainian": "uk-UA"
+  };
+
+  // 1. Travel Interpreter oynasini o'rtada almashtirish (⇄) tugmasi bilan yaratish
+  window.setLangTool = function(mode) {
+    window._langSubMode = mode;
+    const box = document.getElementById('expPrompt');
+    let bar = document.getElementById('voxa-lang-pair');
+
+    if (mode === 'travel') {
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.id = 'voxa-lang-pair';
+        bar.style.cssText = 'display:grid; grid-template-columns:1fr auto 1fr; gap:6px; align-items:center; margin-bottom:10px;';
+        const opts =
+          '<option value="Russian">🇷🇺 Русский</option>' +
+          '<option value="Uzbek">🇺🇿 O\'zbekcha</option>' +
+          '<option value="English">🇺🇸 English</option>' +
+          '<option value="Arabic">🇸🇦 العربية</option>' +
+          '<option value="Turkish">🇹🇷 Türkçe</option>' +
+          '<option value="Spanish">🇪🇸 Español</option>' +
+          '<option value="German">🇩🇪 Deutsch</option>' +
+          '<option value="French">🇫🇷 Français</option>' +
+          '<option value="Korean">🇰🇷 한국어</option>' +
+          '<option value="Japanese">🇯🇵 日本語</option>' +
+          '<option value="Chinese">🇨🇳 中文</option>' +
+          '<option value="Ukrainian">🇺🇦 Українська</option>';
+        bar.innerHTML =
+          '<select id="voxaFromLang" style="background:#1a1f33;color:#fff;border:1px solid #8b5cf6;padding:8px;border-radius:10px;font-size:12.5px;">' + opts + '</select>' +
+          '<button type="button" onclick="swapTravelLangs()" style="background:#1e2438;border:1px solid #fbbf24;color:#fbbf24;padding:6px 10px;border-radius:10px;font-weight:900;cursor:pointer;">⇄</button>' +
+          '<select id="voxaToLang" style="background:#1a1f33;color:#fff;border:1px solid #34d399;padding:8px;border-radius:10px;font-size:12.5px;">' + opts.replace('value="English"', 'value="English" selected') + '</select>';
+        box.parentNode.insertBefore(bar, box);
+      }
+      bar.style.display = 'grid';
+      box.value = '';
+      box.placeholder = 'Gapiring (Voice Input) yoki yozing — tanlangan tilga tarjima qiladi...';
+    } else if (bar) {
+      bar.style.display = 'none';
+    }
+  };
+
+  window.swapTravelLangs = function() {
+    const f = document.getElementById('voxaFromLang');
+    const t = document.getElementById('voxaToLang');
+    if (f && t) {
+      const tmp = f.value;
+      f.value = t.value;
+      t.value = tmp;
+    }
+  };
+
+  // 2. Mikrofonni chap tomondagi (From) tilga 100% ulash
+  let travelRec = null;
+  const origVoice = window.toggleVoice;
+  window.toggleVoice = function(inputId, btn) {
+    const pairBar = document.getElementById('voxa-lang-pair');
+    const fromSel = document.getElementById('voxaFromLang');
+
+    if (inputId === 'expPrompt' && pairBar && pairBar.style.display !== 'none' && fromSel) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { alert("Chrome brauzerida oching!"); return; }
+      if (travelRec) { travelRec.stop(); travelRec = null; return; }
+
+      const rec = new SR();
+      rec.lang = SPEECH_MAP[fromSel.value] || 'ru-RU';
+      rec.interimResults = true;
+      rec.continuous = true;
+      travelRec = rec;
+
+      const oldHTML = btn.innerHTML;
+      btn.classList.add('rec');
+      btn.innerHTML = '🔴 Listening (' + fromSel.value + ')...';
+      const box = document.getElementById(inputId);
+      const base = box.value.trim();
+
+      rec.onresult = function(e) {
+        let txt = '';
+        for (let i = 0; i < e.results.length; i++) txt += e.results.item(i).item(0).transcript;
+        box.value = (base + ' ' + txt).trim();
+      };
+      rec.onend = function() { btn.classList.remove('rec'); btn.innerHTML = oldHTML; travelRec = null; };
+      rec.onerror = function() { btn.classList.remove('rec'); btn.innerHTML = oldHTML; travelRec = null; };
+      rec.start();
+      return;
+    }
+    return origVoice(inputId, btn);
+  };
+
+  // 3. Tarjima natijasini aniq o'ng tomondagi (To) tilda chiqarish (sheva bilan)
+  const prevRun = window.runAI;
+  window.runAI = async function(sector, inputId, ansBoxId, ansTextId) {
+    const pairBar = document.getElementById('voxa-lang-pair');
+    const fromSel = document.getElementById('voxaFromLang');
+    const toSel = document.getElementById('voxaToLang');
+    const box = document.getElementById(inputId);
+
+    if (sector === 'lang' && pairBar && pairBar.style.display !== 'none' && fromSel && toSel && box.value.trim()) {
+      const ansBox = document.getElementById(ansBoxId);
+      const ansText = document.getElementById(ansTextId);
+      const raw = box.value.trim();
+      ansBox.style.display = 'block';
+      ansText.innerHTML = '<span style="color:#c084fc;">⏳ ' + fromSel.value + ' ➔ ' + toSel.value + '...</span>';
+
+      const prompt = 'You are an elite Simultaneous Travel Interpreter. Understand all regional dialects, slang, and speech-to-text typos in ' + fromSel.value + ' (for example Uzbek "qatlisiz"="qayerliksiz", "w"="sh", or Russian colloquial speech). Translate the phrase below naturally into ' + toSel.value + ' ONLY. Format:\n**Translation:** [Natural ' + toSel.value + ' translation]\n**Pronunciation:** [Easy phonetic guide]\n\nPhrase: "' + raw + '"';
+
+      try {
+        const res = await fetch('https://' + 'text.pollinations.ai' + '/openai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ model: 'openai', messages: [{ role: 'user', content: prompt }] })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const out = data.choices?.at(0)?.message?.content || '';
+          if (out) {
+            ansText.innerHTML = out.replace(/\*\*(.*?)\*\*/g, '<b style="color:#fbbf24;">$1</b>').replace(/\n/g, '<br>');
+            return;
+          }
+        }
+      } catch (e) {}
+    }
+    return prevRun(sector, inputId, ansBoxId, ansTextId);
+  };
+})();
+</script>
 
 </body>
 </html>
