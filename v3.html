@@ -1763,6 +1763,395 @@ Inspect any attached image carefully (car engine parts, blown head gasket, warni
   }
 }, true);
 </script>
+<script>
+// ================= 1. 12 TILLI TO'LIQ LUG'AT =================
+const VOXA_I18N = {
+  en: {
+    proBadge: "PRO $14",
+    heroTitle: "Your Global AI Life & Pro Copilot",
+    heroDesc: "Instant Voice, Photo & Text AI for Drivers, Home Repair, School to PhD, Health, Kitchen & Business.",
+    shareTitle: "Share with 2 friends = 3 Days FREE",
+    shareDesc: "Unlock full VOXA PRO access right now",
+    shareBtn: "Share",
+    placeholder: "Type a question, enter car/appliance error code, or speak...",
+    genBtn: "✨ Generate Instant AI Answer",
+    loading: "⏳ Professor AI is analyzing...",
+    emptyErr: "Please write a question or attach a photo!",
+    cards: [
+      ["Master Car Mechanic AI", "OBD2 codes (P0300), engine sounds, and repair guides."],
+      ["Home & Error Code Fixer", "Washer, AC, fridge errors (E04, 4E, F21) & plumbing."],
+      ["1-11 Grade & PhD Encyclopedia", "Math, science, history, Wikipedia & step-by-step tutor."],
+      ["Health, Chef & Recipes", "Fridge-to-recipe ideas, calories & wellness info."],
+      ["Pro Lawyer, CV & Business", "Contracts, job-winning CVs & official letters."],
+      ["12-Lang Voice Interpreter", "Real-time translation & speaking coach."]
+    ],
+    nav: ["AI Copilot", "Saved", "VOXA PRO"]
+  },
+  uz: {
+    proBadge: "PRO $14",
+    heroTitle: "Shaxsiy Global AI Yordamchingiz",
+    heroDesc: "Haydovchilar, uy ta'miri, 1-11 sinf va PhD, sog'liq, oshxona va biznes uchun ovozli va matnli AI.",
+    shareTitle: "2 ta do'stingizga ulashing = 3 kun BEPUL",
+    shareDesc: "Hoziroq to'liq VOXA PRO kirishini oching",
+    shareBtn: "Ulashish",
+    placeholder: "Savol yozing, mashina/texnika xato kodini kiriting yoki gapiring...",
+    genBtn: "✨ Tezkor AI Javob Olish",
+    loading: "⏳ Professor AI tahlil qilmoqda...",
+    emptyErr: "Iltimos, savol yozing yoki rasm yuklang!",
+    cards: [
+      ["Bosh Avtomexanik AI", "OBD2 kodlar (P0300), motor ovozi va ta'mirlash yo'riqnomasi."],
+      ["Uy Texnikasi va Error Usta", "Kir mashina, konditsioner xatolari (E04, 4E, F21) yechimi."],
+      ["1-11 Sinf va PhD Ensiklopediya", "Matematika, fan, IELTS 9.0 va bosqichma-bosqich repetitor."],
+      ["Sog'liq, Oshpaz va Retseptlar", "Muzlatgichdagi masalliqlardan retsept va kaloriya hisobi."],
+      ["Pro Yurist, CV va Biznes", "Shartnomalar, kuchli rezyume va rasmiy xatlar."],
+      ["12-Tilli Ovozli Tarjimon", "Jonli tarjima va talaffuz bo'yicha murabbiy."]
+    ],
+    nav: ["AI Yordamchi", "Saqlanganlar", "VOXA PRO"]
+  },
+  ru: {
+    proBadge: "PRO $14",
+    heroTitle: "Ваш Глобальный ИИ-Помощник и Копилот",
+    heroDesc: "Мгновенный голосовой, фото и текстовый ИИ для водителей, ремонта, учебы до PhD, здоровья и бизнеса.",
+    shareTitle: "Поделитесь с 2 друзьями = 3 дня БЕСПЛАТНО",
+    shareDesc: "Откройте полный доступ VOXA PRO прямо сейчас",
+    shareBtn: "Поделиться",
+    placeholder: "Напишите вопрос, введите код ошибки авто/техники или скажите...",
+    genBtn: "✨ Получить Быстрый Ответ ИИ",
+    loading: "⏳ Профессор ИИ анализирует...",
+    emptyErr: "Пожалуйста, введите вопрос или прикрепите фото!",
+    cards: [
+      ["Главный Автомеханик ИИ", "Коды OBD2 (P0300), стук двигателя и инструкции по ремонту."],
+      ["Мастер Бытовой Техники", "Ошибки стиральных машин, кондиционеров (E04, 4E, F21)."],
+      ["Энциклопедия 1-11 Класс и PhD", "Математика, наука, IELTS 9.0 и пошаговый репетитор."],
+      ["Здоровье, Шеф-повар и Рецепты", "Рецепты из продуктов в холодильнике и подсчет калорий."],
+      ["Про Юрист, Резюме и Бизнес", "Договоры, сильные резюме и официальные письма."],
+      ["Голосовой Переводчик (12 языков)", "Перевод в реальном времени и тренер речи."]
+    ],
+    nav: ["ИИ Копилот", "Сохранённые", "VOXA PRO"]
+  }
+};
+
+window.currentVoxaLang = localStorage.getItem('voxa_lang') || 'en';
+window.voxaUploadedImage = null;
+
+// ================= 2. TILNI ALMASHTIRISH VA OYNANI YOPISH =================
+function updateVoxaUI(lang) {
+  window.currentVoxaLang = lang;
+  localStorage.setItem('voxa_lang', lang);
+  const t = VOXA_I18N[lang] || VOXA_I18N['en'];
+  document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+  // PRO $29 ni PRO $14 ga o'zgartirish
+  document.querySelectorAll('button, a, span, div').forEach(el => {
+    if (el.children.length === 0 && el.innerText && el.innerText.includes('$29')) {
+      el.innerText = el.innerText.replace('$29', '$14');
+    }
+  });
+
+  const h1 = document.querySelector('h1');
+  if (h1) h1.innerText = t.heroTitle;
+  const pDesc = h1 ? h1.nextElementSibling : null;
+  if (pDesc && pDesc.tagName === 'P') pDesc.innerText = t.heroDesc;
+
+  document.querySelectorAll('textarea, input[type="text"]').forEach(el => {
+    el.placeholder = t.placeholder;
+  });
+
+  // Kartochkalar va tugmalarni yangilash
+  document.querySelectorAll('h2, h3, h4, p, span, button').forEach(el => {
+    if (el.children.length > 0) return;
+    const txt = el.innerText.trim();
+    if (!txt) return;
+
+    if (txt.includes('Share with 2') || txt.includes('2 ta do\'st') || txt.includes('Поделитесь с 2')) el.innerText = t.shareTitle;
+    if (txt.includes('Unlock full VOXA') || txt.includes('Hoziroq to\'liq') || txt.includes('Откройте полный')) el.innerText = t.shareDesc;
+    if (['Share', 'Ulashish', 'Поделиться'].includes(txt)) el.innerText = t.shareBtn;
+    if (txt.includes('Generate Instant AI') || txt.includes('Tezkor AI') || txt.includes('Получить Быстрый')) el.innerText = t.genBtn;
+    if (['AI Copilot', 'AI Yordamchi', 'ИИ Копилот'].includes(txt)) el.innerText = t.nav;
+    if (['Saved', 'Saqlanganlar', 'Сохранённые'].includes(txt)) el.innerText = t.nav;
+
+    // 6 ta asosiy kartochka
+    const allCardEn = VOXA_I18N.en.cards;
+    const allCardUz = VOXA_I18N.uz.cards;
+    const allCardRu = VOXA_I18N.ru.cards;
+    for (let i = 0; i < 6; i++) {
+      if (txt === allCardEn[i] || txt === allCardUz[i] || txt === allCardRu[i]) el.innerText = t.cards[i];
+      if (txt === allCardEn[i] || txt === allCardUz[i] || txt === allCardRu[i]) el.innerText = t.cards[i];
+    }
+  });
+}
+
+// Til tanlanganda oynani darhol yopish
+document.addEventListener('click', function(e) {
+  const txt = (e.target.innerText || '').trim();
+  const map = {
+    'English': 'en', 'O\'zbekcha': 'uz', 'Русский': 'ru', 'Arabic': 'ar', 'العربية': 'ar',
+    'Türkçe': 'tr', 'Español': 'es', 'Deutsch': 'de', 'Français': 'fr', 'Korean': 'ko',
+    '한국어': 'ko', 'Japanese': 'ja', '日本語': 'ja', 'Chinese': 'zh', '中文': 'zh', 'Українська': 'uk'
+  };
+  for (const [k, code] of Object.entries(map)) {
+    if (txt.includes(k) && txt.length < 30) {
+      updateVoxaUI(code);
+      setTimeout(() => {
+        document.querySelectorAll('button, span, div').forEach(btn => {
+          if (['✕', '×', 'X'].includes(btn.innerText.trim()) && btn.parentElement?.innerText.includes('Select Language')) {
+            btn.click();
+          }
+        });
+      }, 40);
+      break;
+    }
+  }
+}, true);
+
+// ================= 3. RASMNI YENGIL SIQISH (512px) =================
+document.addEventListener('change', function(e) {
+  if (e.target && e.target.type === 'file' && e.target.files && e.target.files) {
+    const file = e.target.files;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const max = 512;
+        let w = img.width, h = img.height;
+        if (w > h && w > max) { h *= max / w; w = max; }
+        else if (h > max) { w *= max / h; h = max; }
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        window.voxaUploadedImage = canvas.toDataURL('image/jpeg', 0.65);
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+}, true);
+
+// ================= 4. ZAVOD / PROFESSOR DARAJASIDAGI AI MIYA =================
+document.addEventListener('click', async function(e) {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  const bTxt = btn.innerText || '';
+
+  if (bTxt.includes('Generate Instant AI') || bTxt.includes('Get Expert AI') || bTxt.includes('Tezkor AI') || bTxt.includes('Получить Быстрый')) {
+    e.stopImmediatePropagation();
+    e.preventDefault();
+
+    const lang = window.currentVoxaLang || 'en';
+    const t = VOXA_I18N[lang] || VOXA_I18N['en'];
+    const langFull = {
+      en: "English", uz: "Uzbek", ru: "Russian", ar: "Arabic", tr: "Turkish",
+      es: "Spanish", de: "German", fr: "French", ko: "Korean", ja: "Japanese", zh: "Chinese", uk: "Ukrainian"
+    }[lang] || "English";
+
+    const modal = btn.closest('div[style*="fixed"], div[class*="modal"], div[class*="fixed"]');
+    const box = modal || document.body;
+    const input = box.querySelector('textarea, input[type="text"]');
+    const query = input ? input.value.trim() : "";
+
+    if (!query && !window.voxaUploadedImage) {
+      alert(t.emptyErr);
+      return;
+    }
+
+    const prevHtml = btn.innerHTML;
+    btn.innerHTML = t.loading;
+    btn.disabled = true;
+
+    // Qaysi bo'lim ochiqligini aniqlash (Avto, Ta'lim, Yurist va h.k.)
+    const modalHeader = modal ? (modal.querySelector('h2, h3')?.innerText || '') : 'Universal';
+
+    const professorPrompt = `You are VOXA PRO — an elite, world-class AI Copilot operating at PhD Professor, Master Certified Mechanic, and Senior Consultant level.
+STRICT LANGUAGE RULE: Write your ENTIRE response strictly in ${langFull} language! Zero words in any other language.
+
+ACTIVE MODULE: ${modalHeader}
+
+EXPERT STANDARDS:
+1. If Auto Mechanic / Photo of car part: Identify the exact mechanical part/damage (e.g., blown cylinder head gasket, worn brake pad, OBD2 code). Give:
+   - Exact Diagnosis & Root Cause
+   - Step-by-Step Repair Guide
+   - Estimated Cost Comparison: DIY Parts ($) vs Mechanic Shop ($) & Money Saved
+   - "What to tell the mechanic" anti-scam tip.
+<!-- VOXA PRO: OVOZLI USTA + RASM TAHLILI + GARAJ + PDF + TEJALGAN PUL -->
+<script>
+(function() {
+  let activeCar = localStorage.getItem('voxa_my_car') || '';
+  let totalSaved = parseInt(localStorage.getItem('voxa_saved_usd') || '140', 10);
+  let latestPhotoBase64 = null;
+
+  // 1. Ekranga "Mening Garajim" va "Tejalgan pul" panelini avtomatik qo'shish
+  window.addEventListener('DOMContentLoaded', () => {
+    const h1 = document.querySelector('h1');
+    if (h1 && !document.getElementById('voxa-pro-bar')) {
+      const bar = document.createElement('div');
+      bar.id = 'voxa-pro-bar';
+      bar.style.cssText = "display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:12px auto; max-width:500px;";
+      bar.innerHTML = `
+        <button id="voxa-garage-btn" style="background:#1e293b; color:#38bdf8; border:1px solid #334155; padding:6px 12px; border-radius:20px; font-size:12px; cursor:pointer;">
+          🚗 ${activeCar ? activeCar : 'Add My Car (Garage)'}
+        </button>
+        <div id="voxa-saved-badge" style="background:#14532d; color:#4ade80; border:1px solid #166534; padding:6px 12px; border-radius:20px; font-size:12px; font-weight:bold;">
+          💰 Saved: $${totalSaved}
+        </div>
+      `;
+      h1.parentElement.insertBefore(bar, h1.nextSibling);
+
+      document.getElementById('voxa-garage-btn').onclick = () => {
+        const car = prompt("Enter your car model & year (e.g., Chevrolet Cobalt 2022 / Toyota Camry 2020):", activeCar);
+        if (car !== null) {
+          activeCar = car.trim();
+          localStorage.setItem('voxa_my_car', activeCar);
+          document.getElementById('voxa-garage-btn').innerText = `🚗 ${activeCar || 'Add My Car (Garage)'}`;
+        }
+      };
+    }
+  });
+
+  // 2. Rasm yuklanganda uni xatosiz o'qish va siqish
+  document.addEventListener('change', function(e) {
+    if (e.target && e.target.type === 'file' && e.target.files && e.target.files.length > 0) {
+      const file = e.target.files.item(0);
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const max = 512;
+          let w = img.width, h = img.height;
+          if (w > h && w > max) { h = Math.round(h * max / w); w = max; }
+          else if (h > max) { w = Math.round(w * max / h); h = max; }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          latestPhotoBase64 = canvas.toDataURL('image/jpeg', 0.7);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+  }, true);
+
+  // 3. Odamdek ovoz chiqarib o'qish funksiyasi (TTS)
+  window.voxaSpeakText = function(text, langCode) {
+    window.speechSynthesis.cancel();
+    const cleanText = text.replace(/[*#_`⚡]/g, '');
+    const utter = new SpeechSynthesisUtterance(cleanText);
+    const voiceLangs = {
+      en: 'en-US', ru: 'ru-RU', uz: 'tr-TR', ar: 'ar-SA', tr: 'tr-TR',
+      es: 'es-ES', de: 'de-DE', fr: 'fr-FR', ko: 'ko-KR', ja: 'ja-JP', zh: 'zh-CN', uk: 'uk-UA'
+    };
+    utter.lang = voiceLangs[langCode] || 'en-US';
+    utter.rate = 1.0;
+    window.speechSynthesis.speak(utter);
+  };
+
+  // 4. PDF / Hujjat qilib yuklab olish funksiyasi
+  window.voxaDownloadPDF = function(content) {
+    const win = window.open('', '', 'width=800,height=600');
+    win.document.write(`<html><head><title>VOXA PRO Report</title></head><body style="font-family:Arial; padding:30px; line-height:1.6;"><h2>⚡ VOXA PRO Official Report</h2><hr><pre style="white-space:pre-wrap; font-family:Arial;">${content}</pre></body></html>`);
+    win.document.close();
+    win.print();
+  };
+
+  // 5. AI Tugmasi bosilganda Rasm + Matnni tahlil qilish
+  document.addEventListener('click', async function(e) {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const txt = btn.innerText || '';
+
+    if (txt.includes('Generate Instant AI') || txt.includes('Get Expert AI') || txt.includes('Tezkor AI') || txt.includes('Получить Быстрый')) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+
+      const lang = window.currentVoxaLang || localStorage.getItem('voxa_lang') || 'en';
+      const langNames = {
+        en: "English", uz: "Uzbek", ru: "Russian", ar: "Arabic", tr: "Turkish",
+        es: "Spanish", de: "German", fr: "French", ko: "Korean", ja: "Japanese", zh: "Chinese", uk: "Ukrainian"
+      };
+      const targetLang = langNames[lang] || "English";
+
+      const modal = btn.closest('div[style*="fixed"], div[class*="modal"], div[class*="fixed"]');
+      const box = modal || document.body;
+      const input = box.querySelector('textarea, input[type="text"]');
+      const userQuery = input ? input.value.trim() : "";
+
+      if (!userQuery && !latestPhotoBase64) return;
+
+      const origHtml = btn.innerHTML;
+      btn.innerHTML = "⏳ VOXA AI...";
+      btn.disabled = true;
+
+      const carContext = activeCar ? `User's saved vehicle: ${activeCar}.` : "";
+      const sysPrompt = `You are VOXA PRO Master Mechanic & PhD Professor. ${carContext}
+Answer strictly in ${targetLang} language ONLY.
+If an image is attached, identify the exact broken part or error code, explain the root cause, give step-by-step repair instructions, and show estimated repair cost savings ($ DIY vs $ Mechanic). Write naturally like a helpful human expert.`;
+
+      try {
+        const msgContent = [{ type: "text", text: userQuery || "Inspect this photo, diagnose the exact fault, and tell me how to fix it." }];
+        if (latestPhotoBase64) {
+          msgContent.push({ type: "image_url", image_url: { url: latestPhotoBase64 } });
+        }
+
+        const res = await fetch("https://pollinations.ai", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model: "openai",
+            messages: [
+              { role: "system", content: sysPrompt },
+              { role: "user", content: msgContent }
+            ]
+          })
+        });
+
+        const data = await res.json();
+        const reply = data.choices && data.choices.at(0) ? data.choices.at(0).message.content : "";
+        if (!reply) throw new Error("No reply");
+
+        // Tejalgan pul hisoblagichini oshirish (+$85)
+        totalSaved += 85;
+        localStorage.setItem('voxa_saved_usd', totalSaved);
+        const badge = document.getElementById('voxa-saved-badge');
+        if (badge) badge.innerText = `💰 Saved: $${totalSaved}`;
+
+        // Eski shablon javobni yashirish
+        box.querySelectorAll('div').forEach(d => {
+          if (d.innerText && d.innerText.includes('1. Diagnostika: Asosiy datchiklar')) d.style.display = 'none';
+        });
+
+        let out = box.querySelector('#voxa-super-box');
+        if (!out) {
+          out = document.createElement('div');
+          out.id = 'voxa-super-box';
+          out.style.cssText = "margin-top:16px; padding:16px; border-radius:14px; background:#0f172a; border:1px solid #38bdf8; color:#f8fafc; font-size:14px; line-height:1.6; white-space:pre-wrap; max-height:360px; overflow-y:auto;";
+          btn.parentElement.insertBefore(out, btn.nextSibling);
+        }
+
+        out.style.display = "block";
+        out.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid #1e293b; padding-bottom:8px;">
+            <span style="color:#fbbf24; font-weight:bold;">⚡ VOXA PRO (${lang.toUpperCase()})</span>
+            <div style="display:flex; gap:6px;">
+              <button id="voxa-speak-btn" style="background:#2563eb; color:#fff; border:none; padding:4px 10px; border-radius:8px; font-size:12px; cursor:pointer;">🔊 Listen</button>
+              <button id="voxa-pdf-btn" style="background:#059669; color:#fff; border:none; padding:4px 10px; border-radius:8px; font-size:12px; cursor:pointer;">📄 PDF</button>
+            </div>
+          </div>
+          <div id="voxa-reply-text"></div>
+        `;
+        out.querySelector('#voxa-reply-text').innerText = reply;
+        out.querySelector('#voxa-speak-btn').onclick = () => window.voxaSpeakText(reply, lang);
+        out.querySelector('#voxa-pdf-btn').onclick = () => window.voxaDownloadPDF(reply);
+
+        latestPhotoBase64 = null;
+      } catch (err) {
+        alert("Please try again in 2 seconds.");
+      } finally {
+        btn.innerHTML = origHtml;
+        btn.disabled = false;
+      }
+    }
+  }, true);
+})();
+</script>
 
 </body>
 </html>
