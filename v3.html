@@ -1255,6 +1255,267 @@ window.addEventListener("load", () => {
   }, 500);
 });
 </script>
+<script>
+const voxaTranslations = {
+  en: {
+    heroTitle: "Your Personal Global AI Assistant",
+    heroDesc: "Voice & text AI for drivers, home repair, 1-11 grade & professors, kitchen, health, and business.",
+    shareTitle: "Share with 2 friends = 3 Days FREE",
+    shareDesc: "Unlock full VOXA PRO access right now",
+    shareBtn: "Share",
+    placeholder: "Type a question, enter car/appliance error code, or speak...",
+    generateBtn: "✨ Generate Instant AI Answer",
+    autoTitle: "Master Auto Mechanic AI",
+    autoDesc: "OBD2 codes (P0300), engine sounds, and repair guides.",
+    homeTitle: "Home Appliance & Error Master",
+    homeDesc: "Washing machine, AC error codes (E04, 4E, F21) solutions.",
+    navAssistant: "AI Assistant",
+    navSaved: "Saved"
+  },
+  uz: {
+    heroTitle: "Shaxsiy Global AI Yordamchingiz",
+    heroDesc: "Haydovchilar, uy ta'miri, 1-11 sinf va professorlar, oshxona, sog'liq va biznes uchun ovozli va matnli AI.",
+    shareTitle: "2 ta do'stingizga ulashing = 3 kun BEPUL",
+    shareDesc: "Hoziroq to'liq VOXA PRO kirishini oching",
+    shareBtn: "Ulashish",
+    placeholder: "Savol yozing, mashina/texnika xato kodini kiriting yoki gapiring...",
+    generateBtn: "✨ Tezkor AI Javob Olish",
+    autoTitle: "Bosh Avtomexanik AI",
+    autoDesc: "OBD2 kodlar (P0300), motor ovozi va ta'mirlash yo'riqnomasi.",
+    homeTitle: "Uy Texnikasi va Error Usta",
+    homeDesc: "Kir mashina, konditsioner xatolari (E04, 4E, F21) yechimi.",
+    navAssistant: "AI Yordamchi",
+    navSaved: "Saqlanganlar"
+  },
+  ru: {
+    heroTitle: "Ваш Персональный Глобальный ИИ-Помощник",
+    heroDesc: "Голосовой и текстовый ИИ для водителей, ремонта дома, 1-11 классов и профессоров, кухни, здоровья и бизнеса.",
+    shareTitle: "Поделитесь с 2 друзьями = 3 дня БЕСПЛАТНО",
+    shareDesc: "Откройте полный доступ VOXA PRO прямо сейчас",
+    shareBtn: "Поделиться",
+    placeholder: "Напишите вопрос, введите код ошибки авто/техники или скажите...",
+    generateBtn: "✨ Получить Быстрый Ответ ИИ",
+    autoTitle: "Главный Автомеханик ИИ",
+    autoDesc: "Коды OBD2 (P0300), стук двигателя и инструкции по ремонту.",
+    homeTitle: "Мастер Бытовой Техники",
+    homeDesc: "Решение ошибок стиральных машин и кондиционеров (E04, 4E, F21).",
+    navAssistant: "ИИ Помощник",
+    navSaved: "Сохранённые"
+  },
+  ar: {
+    heroTitle: "مساعدك الشخصي العالمي بالذكاء الاصطناعي",
+    heroDesc: "ذكاء اصطناعي صوتي ونصي للسائقين، إصلاح المنازل، الطلاب والأساتذة، المطبخ، الصحة والأعمال.",
+    shareTitle: "شارك مع صديقين = 3 أيام مجاناً",
+    shareDesc: "افتح الوصول الكامل إلى VOXA PRO الآن",
+    shareBtn: "مشاركة",
+    placeholder: "اكتب سؤالاً، أدخل رمز خطأ السيارة/الجهاز، أو تحدث...",
+    generateBtn: "✨ احصل على إجابة فورية",
+    autoTitle: "كبير ميكانيكي السيارات AI",
+    autoDesc: "أكواد OBD2، أصوات المحرك وأدلة الإصلاح.",
+    homeTitle: "خبير الأجهزة المنزلية والأعطال",
+    homeDesc: "حلول أخطاء الغسالات والمكيفات (E04, 4E, F21).",
+    navAssistant: "مساعد AI",
+    navSaved: "المحفوظات"
+  },
+  tr: {
+    heroTitle: "Kişisel Küresel Yapay Zeka Asistanınız",
+    heroDesc: "Sürücüler, ev tamiri, öğrenciler ve profesörler, mutfak, sağlık ve iş için sesli ve yazılı AI.",
+    shareTitle: "2 arkadaşınla paylaş = 3 Gün ÜCRETSİZ",
+    shareDesc: "Tam VOXA PRO erişimini hemen açın",
+    shareBtn: "Paylaş",
+    placeholder: "Soru yazın, araç/cihaz hata kodunu girin veya konuşun...",
+    generateBtn: "✨ Anında AI Yanıtı Al",
+    autoTitle: "Baş Oto Tamircisi AI",
+    autoDesc: "OBD2 kodları (P0300), motor sesleri ve tamir rehberi.",
+    homeTitle: "Ev Aletleri ve Hata Ustası",
+    homeDesc: "Çamaşır makinesi, klima hata kodları (E04, 4E, F21) çözümleri.",
+    navAssistant: "AI Asistan",
+    navSaved: "Kaydedilenler"
+  },
+  es: {
+    heroTitle: "Tu Asistente Global Personal con IA",
+    heroDesc: "IA de voz y texto para conductores, reparaciones del hogar, estudiantes, cocina, salud y negocios.",
+    shareTitle: "Comparte con 2 amigos = 3 Días GRATIS",
+    shareDesc: "Desbloquea el acceso completo a VOXA PRO ahora",
+    shareBtn: "Compartir",
+    placeholder: "Escribe una pregunta, código de error de auto/equipo o habla...",
+    generateBtn: "✨ Generar Respuesta IA",
+    autoTitle: "Maestro Mecánico Automotriz IA",
+    autoDesc: "Códigos OBD2 (P0300), ruidos de motor y guías de reparación.",
+    homeTitle: "Experto en Electrodomésticos",
+    homeDesc: "Soluciones de códigos de error de lavadoras y A/C (E04, 4E, F21).",
+    navAssistant: "Asistente IA",
+    navSaved: "Guardados"
+  },
+  de: {
+    heroTitle: "Ihr Persönlicher Globaler KI-Assistent",
+    heroDesc: "Sprach- und Text-KI für Fahrer, Hausreparatur, Schüler & Professoren, Küche, Gesundheit und Business.",
+    shareTitle: "Mit 2 Freunden teilen = 3 Tage GRATIS",
+    shareDesc: "Jetzt vollen VOXA PRO-Zugang freischalten",
+    shareBtn: "Teilen",
+    placeholder: "Frage eingeben, Auto-/Geräte-Fehlercode eingeben oder sprechen...",
+    generateBtn: "✨ Sofortige KI-Antwort",
+    autoTitle: "Kfz-Meistermechaniker KI",
+    autoDesc: "OBD2-Codes (P0300), Motorgeräusche und Reparaturanleitungen.",
+    homeTitle: "Haushaltsgeräte- & Fehler-Meister",
+    homeDesc: "Lösungen für Waschmaschinen- und Klimaanlagenfehler (E04, 4E, F21).",
+    navAssistant: "KI-Assistent",
+    navSaved: "Gespeichert"
+  },
+  fr: {
+    heroTitle: "Votre Assistant Personnel Global IA",
+    heroDesc: "IA vocale et textuelle pour conducteurs, bricolage, étudiants, cuisine, santé et affaires.",
+    shareTitle: "Partagez avec 2 amis = 3 Jours GRATUITS",
+    shareDesc: "Débloquez l'accès complet VOXA PRO maintenant",
+    shareBtn: "Partager",
+    placeholder: "Posez une question, entrez un code d'erreur auto/appareil ou parlez...",
+    generateBtn: "✨ Générer une Réponse IA",
+    autoTitle: "Maître Mécanicien Auto IA",
+    autoDesc: "Codes OBD2 (P0300), bruits moteur et guides de réparation.",
+    homeTitle: "Expert Électroménager & Erreurs",
+    homeDesc: "Solutions codes erreur lave-linge et climatiseur (E04, 4E, F21).",
+    navAssistant: "Assistant IA",
+    navSaved: "Enregistrés"
+  },
+  ko: {
+    heroTitle: "나만의 글로벌 AI 어시스턴트",
+    heroDesc: "운전자, 집 수리, 학생 및 교수, 요리, 건강, 비즈니스를 위한 음성 및 텍스트 AI.",
+    shareTitle: "친구 2명에게 공유 = 3일 무료",
+    shareDesc: "지금 바로 VOXA PRO 전체 액세스 잠금 해제",
+    shareBtn: "공유하기",
+    placeholder: "질문을 입력하거나 자동차/가전 오류 코드를 입력하세요...",
+    generateBtn: "✨ 즉시 AI 답변 받기",
+    autoTitle: "마스터 자동차 정비사 AI",
+    autoDesc: "OBD2 코드(P0300), 엔진 소음 및 수리 가이드.",
+    homeTitle: "가전제품 및 오류 마스터",
+    homeDesc: "세탁기, 에어컨 오류 코드(E04, 4E, F21) 해결 방법.",
+    navAssistant: "AI 어시스턴트",
+    navSaved: "저장됨"
+  },
+  ja: {
+    heroTitle: "パーソナル・グローバルAIアシスタント",
+    heroDesc: "ドライバー、住宅修理、学生・教授、料理、健康、ビジネスのための音声・テキストAI。",
+    shareTitle: "友達2人にシェア = 3日間無料",
+    shareDesc: "今すぐVOXA PROの全機能を解除",
+    shareBtn: "シェア",
+    placeholder: "質問を入力、車や家電のエラーコードを入力、または話す...",
+    generateBtn: "✨ AI回答を即座に生成",
+    autoTitle: "マスター自動車整備士 AI",
+    autoDesc: "OBD2コード(P0300)、エンジン音、修理ガイド。",
+    homeTitle: "家電・エラー修理マスター",
+    homeDesc: "洗濯機・エアコンのエラーコード(E04, 4E, F21)解決策。",
+    navAssistant: "AIアシスタント",
+    navSaved: "保存済み"
+  },
+  zh: {
+    heroTitle: "您的个人全球 AI 助手",
+    heroDesc: "面向驾驶员、家居维修、师生、厨房、健康和商务的语音及文本 AI。",
+    shareTitle: "分享给 2 位好友 = 免费 3 天",
+    shareDesc: "立即解锁完整 VOXA PRO 权限",
+    shareBtn: "分享",
+    placeholder: "输入问题、汽车/家电错误代码或语音输入...",
+    generateBtn: "✨ 立即生成 AI 回答",
+    autoTitle: "首席汽车技师 AI",
+    autoDesc: "OBD2 代码 (P0300)、发动机异响及维修指南。",
+    homeTitle: "家电与故障维修大师",
+    homeDesc: "洗衣机、空调错误代码 (E04, 4E, F21) 解决方案。",
+    navAssistant: "AI 助手",
+    navSaved: "已保存"
+  },
+  uk: {
+    heroTitle: "Ваш Персональний Глобальний ШІ-Помічник",
+    heroDesc: "Голосовий та текстовий ШІ для водіїв, ремонту дому, учнів і професорів, кухні, здоров'я та бізнесу.",
+    shareTitle: "Поділіться з 2 друзями = 3 дні БЕЗКОШТОВНО",
+    shareDesc: "Відкрийте повний доступ VOXA PRO прямо зараз",
+    shareBtn: "Поділитися",
+    placeholder: "Напишіть питання, введіть код помилки авто/техніки або скажіть...",
+    generateBtn: "✨ Отримати Швидку Відповідь ШІ",
+    autoTitle: "Головний Автомеханік ШІ",
+    autoDesc: "Коди OBD2 (P0300), стукіт двигуна та інструкції з ремонту.",
+    homeTitle: "Майстер Побутової Техніки",
+    homeDesc: "Вирішення помилок пральних машин та кондиціонерів (E04, 4E, F21).",
+    navAssistant: "ШІ Помічник",
+    navSaved: "Збережені"
+  }
+};
+</script>
+<script>
+window.currentVoxaLang = localStorage.getItem('voxa_lang') || 'uz';
+
+function closeLanguageModal() {
+  document.querySelectorAll('button, span, div').forEach(el => {
+    const txt = el.innerText ? el.innerText.trim() : '';
+    if ((txt === '✕' || txt === '×' || txt === 'X') && el.closest('div')?.innerText.includes('Select Language')) {
+      el.click();
+    }
+  });
+}
+
+function applyVoxaTranslation(langCode) {
+  const t = voxaTranslations[langCode] || voxaTranslations['en'];
+  window.currentVoxaLang = langCode;
+  localStorage.setItem('voxa_lang', langCode);
+  document.documentElement.dir = (langCode === 'ar') ? 'rtl' : 'ltr';
+
+  const h1 = document.querySelector('h1');
+  if (h1) h1.innerText = t.heroTitle;
+
+  const subP = h1 ? h1.nextElementSibling : null;
+  if (subP && subP.tagName === 'P') subP.innerText = t.heroDesc;
+
+  document.querySelectorAll('textarea, input[type="text"]').forEach(inp => {
+    inp.placeholder = t.placeholder;
+  });
+
+  const textMap = [
+    { keys: ['Share with 2 friends', '2 ta do\'stingizga', 'Поделитесь с 2', 'شارك مع', '2 arkadaşınla', 'Comparte con 2', 'Mit 2 Freunden', 'Partagez avec 2', '친구 2명에게', '友達2人に', '分享给 2', 'Поділіться з 2'], val: t.shareTitle },
+    { keys: ['Unlock full VOXA PRO', 'Hoziroq to\'liq VOXA', 'Откройте полный доступ', 'افتح الوصول', 'Tam VOXA PRO', 'Desbloquea el acceso', 'Jetzt vollen VOXA', 'Débloquez l\'accès', '지금 바로 VOXA', '今すぐVOXA', '立即解锁完整', 'Відкрийте повний'], val: t.shareDesc },
+    { keys: ['Generate Instant AI', 'Tezkor AI Javob', 'Получить Быстрый Ответ', 'احصل على إجابة', 'Anında AI Yanıtı', 'Generar Respuesta', 'Sofortige KI-Antwort', 'Générer une Réponse', '즉시 AI 답변', 'AI回答を即座に', '立即生成 AI', 'Отримати Швидку'], val: t.generateBtn },
+    { keys: ['Bosh Avtomexanik', 'Master Auto Mechanic', 'Главный Автомеханик', 'كبير ميكانيكي', 'Baş Oto Tamircisi', 'Maestro Mecánico', 'Kfz-Meistermechaniker', 'Maître Mécanicien', '마스터 자동차 정비사', 'マスター自動車整備士', '首席汽车技师', 'Головний Автомеханік'], val: t.autoTitle },
+    { keys: ['OBD2 kodlar', 'OBD2 codes', 'Коды OBD2', 'أكواد OBD2', 'OBD2 kodları', 'Códigos OBD2', 'OBD2-Codes', 'Codes OBD2', 'OBD2 코드', 'OBD2コード', 'OBD2 代码', 'Коди OBD2'], val: t.autoDesc },
+    { keys: ['Uy Texnikasi va Error', 'Home Appliance & Error', 'Мастер Бытовой Техники', 'خبير الأجهزة المنزلية', 'Ev Aletleri ve Hata', 'Experto en Electrodomésticos', 'Haushaltsgeräte- & Fehler', 'Expert Électroménager', '가전제품 및 오류', '家電・エラー修理', '家电与故障维修', 'Майстер Побутової'], val: t.homeTitle },
+    { keys: ['Kir mashina, konditsioner', 'Washing machine, AC', 'Решение ошибок стиральных', 'حلول أخطاء الغسالات', 'Çamaşır makinesi, klima', 'Soluciones de códigos', 'Lösungen für Waschmaschinen', 'Solutions codes erreur', '세탁기, 에어컨', '洗濯機・エアコン', '洗衣机、空调', 'Вирішення помилок'], val: t.homeDesc },
+    { keys: ['AI Yordamchi', 'AI Assistant', 'ИИ Помощник', 'مساعد AI', 'AI Asistan', 'Asistente IA', 'KI-Assistent', 'Assistant IA', 'AI 어시스턴트', 'AIアシスタント', 'AI 助手', 'ШІ Помічник'], val: t.navAssistant },
+    { keys: ['Saqlanganlar', 'Saved', 'Сохранённые', 'المحفوظات', 'Kaydedilenler', 'Guardados', 'Gespeichert', 'Enregistrés', '저장됨', '保存済み', '已保存', 'Збережені'], val: t.navSaved }
+  ];
+
+  document.querySelectorAll('h1, h2, h3, h4, p, span, button, div').forEach(el => {
+    if (el.children.length === 0 && el.innerText.trim().length > 1) {
+      const txt = el.innerText.trim();
+      for (let item of textMap) {
+        if (item.keys.some(k => txt.includes(k))) {
+          el.innerText = item.val;
+          break;
+        }
+      }
+      if (['Share', 'Ulashish', 'Поделиться', 'مشاركة', 'Paylaş', 'Compartir', 'Teilen', 'Partager', '공유하기', 'シェア', '分享', 'Поділитися'].includes(txt)) {
+        el.innerText = t.shareBtn;
+      }
+    }
+  });
+}
+
+document.addEventListener('click', function(e) {
+  const targetText = e.target.innerText || '';
+  const langMap = {
+    'English': 'en', 'O\'zbekcha': 'uz', 'Русский': 'ru', 'Arabic': 'ar', 'العربية': 'ar',
+    'Türkçe': 'tr', 'Español': 'es', 'Deutsch': 'de', 'Français': 'fr', 'Korean': 'ko',
+    '한국어': 'ko', 'Japanese': 'ja', '日本語': 'ja', 'Chinese': 'zh', '中文': 'zh', 'Українська': 'uk'
+  };
+
+  for (const [label, code] of Object.entries(langMap)) {
+    if (targetText.includes(label) && targetText.length < 30) {
+      applyVoxaTranslation(code);
+      setTimeout(closeLanguageModal, 50);
+      break;
+    }
+  }
+}, true);
+
+window.addEventListener('DOMContentLoaded', () => {
+  applyVoxaTranslation(window.currentVoxaLang);
+});
+</script>
 
 </body>
 </html>
