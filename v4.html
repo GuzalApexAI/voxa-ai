@@ -419,6 +419,38 @@ if (!document.getElementById('vaultNavBtn')) {
 
 setLang('uz');
 </script>
+  <script>
+(function() {
+  const L12 = [
+    ['en','🇺🇸 EN ▾','🇺🇸 English'],['uz','🇺🇿 UZ ▾','🇺🇿 O\'zbekcha'],['ru','🇷🇺 RU ▾','🇷🇺 Русский'],
+    ['ar','🇸🇦 AR ▾','🇸🇦 العربية'],['de','🇩🇪 DE ▾','🇩🇪 Deutsch'],['tr','🇹🇷 TR ▾','🇹🇷 Türkçe'],
+    ['es','🇪🇸 ES ▾','🇪🇸 Español'],['fr','🇫🇷 FR ▾','🇫🇷 Français'],['zh','🇨🇳 ZH ▾','🇨🇳 中文'],
+    ['hi','🇮🇳 HI ▾','🇮🇳 हिन्दी'],['ja','🇯🇵 JA ▾','🇯🇵 日本語'],['ko','🇰🇷 KO ▾','🇰🇷 한국어']
+  ];
+
+  const lm = document.getElementById('langModal');
+  if (lm) {
+    lm.style.justifyContent = 'flex-end';
+    lm.style.alignItems = 'flex-start';
+    lm.innerHTML = `<div class="sheet" style="width:240px;border-radius:16px;margin:56px 14px 0 0;max-height:75vh;padding:12px;">
+      <div class="sheet-head" style="margin-bottom:6px;"><b style="font-size:14px;">🌐 12 Languages</b><button class="close-x" style="width:26px;height:26px;font-size:13px;" onclick="closeModal('langModal')">✕</button></div>
+      ${L12.map(x => `<div class="lang-item" style="padding:9px 6px;font-size:13px;" onclick="pick12('${x[0]}','${x[1]}')"><span>${x[2]}</span><span style="color:#fbbf24">${x[0].toUpperCase()}</span></div>`).join('')}
+    </div>`;
+  }
+
+  window.pick12 = function(c, flag) {
+    if (typeof LANGS !== 'undefined' && LANGS[c]) {
+      setLang(c);
+    } else if (typeof setLang === 'function') {
+      setLang('en');
+      if (typeof curLang !== 'undefined') curLang = c;
+      document.getElementById('curLangBtn').innerText = flag;
+      closeModal('langModal');
+    }
+  };
+})();
+</script>
+
 </body>
 </html>
 
