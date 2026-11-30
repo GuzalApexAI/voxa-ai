@@ -329,23 +329,96 @@ function handlePhoto(inp) {
   }
 }
 
-function runMainAI() {
-  const q = document.getElementById('mainPrompt').value.trim(); if (!q) return;
-  const b = document.getElementById('mainAnsBox'); b.style.display = 'block';
-  b.innerText = `⚡ VOXA AI [${curLang.toUpperCase()}]:\n"${q}" bo'yicha javob tayyor.`;
+function renderReply(boxId, text) {
+  const b = document.getElementById(boxId);
+  b.style.display = 'block';
+  const safe = text.replace(/`/g, "'");
+  b.innerHTML = `<div style="display:flex;gap:6px;margin-bottom:8px;justify-content:flex-end;">
+    <button class="tool-btn" style="padding:4px 8px;font-size:11px;" onclick="speakText(\`${safe}\`)">🔊 Listen</button>
+    <button class="tool-btn" style="padding:4px 8px;font-size:11px;" onclick="speechSynthesis.cancel()">⏹️ Stop</button>
+    <button class="tool-btn" style="padding:4px 8px;font-size:11px;" onclick="saveVault(\`${safe}\`)">💾 Save</button>
+  </div><div>${text}</div>`;
 }
 
-function runModalAI() {
+function speakText(txt) {
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(txt);
+  u.lang = curLang === 'uz' ? 'uz-UZ' : curLang === 'ru' ? 'ru-RU' : curLang === 'ar' ? 'ar-SA' : curLang === 'de' ? 'de-DE' : 'en-US';
+  speechSynthesis.speak(u);
+}
+
+async function askSmartEngine(prompt, context) {
+  try {
+    const sys = `You are VOXA AI (${context}). Reply strictly in language: ${curLang}. Give real prices, statistics & practical steps.`;
+    const res = await fetch(`https://pollinations.ai{encodeURIComponent(sys + "\nUser: " + prompt)}`);
+    if (res.ok) return await res.text();
+  } catch (e) {}
+  return `⚡ VOXA AI [${curLang.toUpperCase()}]: ${prompt}`;
+}
+
+async function runMainAI() {
+  const q = document.getElementById('mainPrompt').value.trim(); if (!q) return;
+  renderReply('mainAnsBox', '⏳ AI...');
+  renderReply('mainAnsBox', await askSmartEngine(q, 'Universal Copilot'));
+}
+
+async function runModalAI() {
   const q = document.getElementById('mPrompt').value.trim(); if (!q) return;
-  const b = document.getElementById('mAnsBox'); b.style.display = 'block';
-  b.innerText = `${activeCat.icon} ${activeCat.title}:\n"${q}" bo'yicha ekspert tahlili va statistika tayyor.`;
+  renderReply('mAnsBox', '⏳ AI...');
+  renderReply('mAnsBox', await askSmartEngine(q, activeCat ? activeCat.title : 'Expert'));
+}
+
+function saveVault(t) {
+  const arr = JSON.parse(localStorage.getItem('voxa_v') || '[]');
+  arr.unshift(t); localStorage.setItem('voxa_v', JSON.stringify(arr));
+  alert('✅ Saqlandi! Print / Word uchun "Saqlanganlar"ga kiring.');
+}
+
+function showVault() {
+  const arr = JSON.parse(localStorage.getItem('voxa_v') || '[]');
+  if (!arr.length) return alert('Hozircha saqlangan hujjatlar yo‘q.');
+  const b = document.getElementById('mainAnsBox'); b.style.display = 'block';
+  b.innerHTML = `<div style="font-weight:800;color:#fbbf24;margin-bottom:8px;">💾 Saqlangan Hujjatlar (${arr.length}):</div>` +
+    arr.map((txt, idx) => `<div style="background:#15192b;padding:10px;border-radius:12px;margin-bottom:8px;">
+      <div style="font-size:12px;margin-bottom:8px;max-height:90px;overflow:hidden;">${txt}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="tool-btn" style="padding:5px 9px;font-size:11px;background:#10b981;" onclick="printDoc(${idx})">🖨️ Print / PDF</button>
+        <button class="tool-btn" style="padding:5px 9px;font-size:11px;background:#3b82f6;" onclick="downloadWord(${idx})">📄 Word (.doc)</button>
+        <button class="tool-btn" style="padding:5px 9px;font-size:11px;" onclick="sendToTG(${idx})">📤 Telegram / PC</button>
+      </div></div>`).join('');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function printDoc(i) {
+  const txt = JSON.parse(localStorage.getItem('voxa_v') || '[]')[i];
+  const w = window.open('', '_blank');
+  w.document.write(`<html><body style="font-family:Arial;padding:40px;line-height:1.6;white-space:pre-line;">${txt}</body></html>`);
+  w.document.close(); w.print();
+}
+
+function downloadWord(i) {
+  const txt = JSON.parse(localStorage.getItem('voxa_v') || '[]')[i];
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff', txt], { type: 'application/msword' }));
+  a.download = `VOXA_AI_Doc_${i + 1}.doc`; a.click();
+}
+
+function sendToTG(i) {
+  const txt = JSON.parse(localStorage.getItem('voxa_v') || '[]')[i];
+  window.open(`https://t.me{encodeURIComponent(txt)}`, '_blank');
 }
 
 function shareApp() { window.open("https://t.me!", "_blank"); }
 function openModal(id) { document.getElementById(id).classList.add('active'); }
 function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
+if (!document.getElementById('vaultNavBtn')) {
+  const nav = document.querySelector('.nav');
+  if (nav) nav.insertAdjacentHTML('beforeend', `<button class="nav-btn" id="vaultNavBtn" onclick="showVault()"><span>💾</span><span>Print / Vault</span></button>`);
+}
+
 setLang('uz');
 </script>
 </body>
 </html>
+
