@@ -940,6 +940,182 @@ renderLangs();
   window.renderAllLangs();
 })();
 </script>
+<!-- VOXA PRO FIX (</body> DAN OLDIN QO'YING) -->
+<script>
+(function() {
+  // openrouter.ai saytidan olgan bepul kalitingizni shu qo'shtirnoq ichiga qo'ying:
+  const OPENROUTER_KEY = "";
+
+  const ALL_LANGS = [
+    { code: 'en', flag: '🇺🇸', name: 'English', speech: 'en-US', hero: 'Your Global AI Life & Pro Copilot' },
+    { code: 'uz', flag: '🇺🇿', name: "O'zbekcha", speech: 'uz-UZ', hero: 'Global AI Hayot va Pro Yordamchingiz' },
+    { code: 'ru', flag: '🇷🇺', name: 'Русский', speech: 'ru-RU', hero: 'Ваш Глобальный AI Помощник' },
+    { code: 'ar', flag: '🇸🇦', name: 'العربية', speech: 'ar-SA', hero: 'مساعد الذكاء الاصطناعي العالمي' },
+    { code: 'tr', flag: '🇹🇷', name: 'Türkçe', speech: 'tr-TR', hero: 'Küresel Yapay Zeka Asistanınız' },
+    { code: 'es', flag: '🇪🇸', name: 'Español', speech: 'es-ES', hero: 'Tu Copiloto Global de IA' },
+    { code: 'de', flag: '🇩🇪', name: 'Deutsch', speech: 'de-DE', hero: 'Ihr Globaler KI-Assistent' },
+    { code: 'fr', flag: '🇫🇷', name: 'Français', speech: 'fr-FR', hero: 'Votre Copilote IA Global' },
+    { code: 'ko', flag: '🇰🇷', name: '한국어', speech: 'ko-KR', hero: '글로벌 AI 라이프 코파일럿' },
+    { code: 'ja', flag: '🇯🇵', name: '日本語', speech: 'ja-JP', hero: 'グローバルAIライフコパイロット' },
+    { code: 'zh', flag: '🇨🇳', name: '中文', speech: 'zh-CN', hero: '您的全球 AI 生活助手' },
+    { code: 'uk', flag: '🇺🇦', name: 'Українська', speech: 'uk-UA', hero: 'Ваш Глобальний AI Помічник' }
+  ];
+
+  let fixedPhotoBase64 = null;
+  let fixedPhotoFile = null;
+
+  window.renderAllLangs = function() {
+    const code = localStorage.getItem('voxa_lang') || 'en';
+    const list = document.getElementById('langList');
+    if (list) {
+      list.innerHTML = ALL_LANGS.map(function(l) {
+        return '<div class="lang-item" onclick="setLang(\'' + l.code + '\')"><span>' + l.flag + ' ' + l.name + '</span><span>' + (l.code === code ? '✅' : '') + '</span></div>';
+      }).join('');
+    }
+    const active = ALL_LANGS.find(function(x) { return x.code === code; }) || ALL_LANGS.at(0);
+    const btn = document.getElementById('curLangBtn');
+    if (btn) btn.innerText = active.flag + ' ' + active.code.toUpperCase() + ' ▾';
+    const heroEl = document.getElementById('t_hero');
+    if (heroEl) heroEl.innerText = active.hero;
+  };
+
+  window.setLang = function(code) {
+    localStorage.setItem('voxa_lang', code);
+    window.renderAllLangs();
+    closeModal('langModal');
+  };
+
+  window.openModal = function(id) {
+    if (id === 'langModal') window.renderAllLangs();
+    document.getElementById(id).classList.add('active');
+  };
+  window.closeModal = function(id) { document.getElementById(id).classList.remove('active'); };
+
+  window.openTribute = function() {
+    const u = 'https://' + 't.me/tribute/app?startapp=s1dl3';
+    window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp.openTelegramLink(u) : window.open(u, '_blank');
+  };
+
+  window.shareApp = function() {
+    const u = 'https://' + 't.me/share/url?url=' + encodeURIComponent('https://' + 't.me/VoxaCopilot_bot') + '&text=' + encodeURIComponent('⚡ VOXA AI — Master Car Mechanic, Home Repair, School-to-PhD & 12-Lang Voice AI Copilot!');
+    window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp.openTelegramLink(u) : window.open(u, '_blank');
+  };
+
+  window.triggerPhoto = function(inputId) {
+    window.targetInputId = inputId;
+    document.getElementById('globalFile').click();
+  };
+
+  const gf = document.getElementById('globalFile');
+  if (gf) {
+    gf.onchange = function(e) {
+      const file = e.target.files.item(0);
+      if (!file) return;
+      fixedPhotoFile = file;
+      const box = document.getElementById(window.targetInputId || 'expPrompt');
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, 512 / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          fixedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.78);
+          if (box && !box.value.includes('Photo Ready')) {
+            box.value = "[📷 Photo Ready ✅] " + box.value;
+          }
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    };
+  }
+
+  window.runAI = async function(sector, inputId, ansBoxId, ansTextId) {
+    const rawText = document.getElementById(inputId).value.trim();
+    if (!rawText && !fixedPhotoBase64) { alert("Please type, speak, or attach a photo!"); return; }
+
+    const ansBox = document.getElementById(ansBoxId);
+    const ansText = document.getElementById(ansTextId);
+    const code = localStorage.getItem('voxa_lang') || 'en';
+    const active = ALL_LANGS.find(function(x) { return x.code === code; }) || ALL_LANGS.at(0);
+
+    ansBox.style.display = 'block';
+    ansText.innerHTML = '<span style="color:#c084fc;">⏳ VOXA PRO (' + active.name + ') analyzing...</span>';
+
+    const sysPrompt = "You are VOXA PRO — Chief Automotive Factory Engineer, Electronics ECU Specialist & Harvard Professor. CRITICAL: Write your ENTIRE response strictly in " + active.name + " language ONLY.";
+    const cleanPrompt = rawText.replace('[📷 Photo Ready ✅]', '').replace('[📷 Photo attached]', '').trim() || "Inspect this component or problem in detail, identify exact damage, safety risk, step-by-step repair, and fair cost.";
+
+    let reply = "";
+
+    // 1-KANAL: OpenRouter Vision API (ko'z bilan 100% ko'radi)
+    if (OPENROUTER_KEY) {
+      try {
+        const userContent = [{ type: "text", text: cleanPrompt }];
+        if (fixedPhotoBase64) userContent.push({ type: "image_url", image_url: { url: fixedPhotoBase64 } });
+        const orRes = await fetch('https://' + 'openrouter.ai/api/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + OPENROUTER_KEY },
+          body: JSON.stringify({
+            model: 'google/gemini-2.0-flash-exp:free',
+            messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userContent }]
+          })
+        });
+        if (orRes.ok) {
+          const orData = await orRes.json();
+          reply = orData.choices?.at(0)?.message?.content || "";
+        }
+      } catch (e) {}
+    }
+
+    // 2-KANAL: Zaxira
+    if (!reply) {
+      let ocrText = "";
+      if (fixedPhotoFile) {
+        try {
+          const fd = new FormData();
+          fd.append('file', fixedPhotoFile);
+          fd.append('apikey', 'helloworld');
+          const oRes = await fetch('https://' + 'api.ocr.space/parse/image', { method: 'POST', body: fd });
+          const oJson = await oRes.json();
+          ocrText = oJson.ParsedResults?.at(0)?.ParsedText || "";
+        } catch (e) {}
+      }
+
+      const finalQuery = fixedPhotoFile
+        ? sysPrompt + "\n\nUser uploaded an automotive part photo. Scanned markings: \"" + ocrText.trim() + "\". User note: \"" + cleanPrompt + "\". Identify this exact component, explain failure, safety warning, repair steps, and fair cost."
+        : sysPrompt + "\n\nQuestion: " + cleanPrompt;
+
+      try {
+        const res = await fetch('https://' + 'text.pollinations.ai' + '/' + encodeURIComponent(finalQuery));
+        if (res.ok) reply = await res.text();
+      } catch (e) {}
+    }
+
+    ansText.innerHTML = (reply || "⚠️ Network busy, please try again.").replace(/\*\*(.*?)\*\*/g, '<b style="color:#fbbf24;">$1</b>').replace(/\n/g, '<br>');
+    fixedPhotoBase64 = null;
+    fixedPhotoFile = null;
+  };
+
+  window.speakText = function(elId) {
+    const fullText = document.getElementById(elId).innerText.replace(/[#*•🔍🚨🛠️💰⚡]/g, '').trim();
+    if (!fullText) return;
+    const code = localStorage.getItem('voxa_lang') || 'en';
+    const active = ALL_LANGS.find(function(x) { return x.code === code; }) || ALL_LANGS.at(0);
+    if (window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(fullText);
+      utter.lang = active.speech;
+      window.speechSynthesis.speak(utter);
+    }
+  };
+
+  window.renderAllLangs();
+})();
+</script>
 
 </body>
 </html>
