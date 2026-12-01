@@ -3692,6 +3692,85 @@ renderLangs();
   setTimeout(applyClean12, 150);
 })();
 </script>
+<script>
+(function() {
+  for (let i = 1; i < 9999; i++) clearInterval(i);
+
+  const L = {
+    en: { sh:"🚀 Share", br:"🧠 Universal AI Brain", fr:"👑 3 Days FREE PRO", ph:"Type question or speak...", ask:"✨ Generate Instant AI Answer", vo:"🎙️ Voice Input", po:"📷 Scan Photo", ex:"✨ Get Expert AI Solution", n1:"AI Copilot", n2:"Saved Vault", n3:"VOXA PRO",
+      c1:"Voice Calculator & Savings|Speak income & expenses — AI calculates savings.", c2:"Pro Resume (CV) Builder|Create a job-winning CV in 12 languages.", c3:"Master Car Mechanic AI|OBD2 codes, engine sounds & repair prices.", c4:"Home & Error Code Fixer|Washer, AC, fridge errors & plumbing.", c5:"1-11 Grade & PhD Tutor|Photo math solver, formulas & step-by-step tutor.", c6:"Health, Chef & Recipes|Lab test analysis, fridge recipes & calories.", c7:"Pro Lawyer, CV & Business|Contract risk scanner, letters & business ROI.", c8:"12-Lang Voice Interpreter|Live arrow translator & IELTS 9.0 coach.",
+      b_fin:"🎙️ Voice Income/Expense|🏦 Savings Plan (20%)|📊 Monthly Stats|🧾 Tax & Profit %", b_cv:"📝 Instant Resume (CV)|🌍 EU / US Format CV|💼 Cover Letter|🎯 Interview Prep", b_car:"🔌 OBD2 Code Check|🔊 Engine Sound AI|💵 Fair Part Prices|⛽ Fuel Tracker", b_home:"🧺 Washer / AC Codes|⚡ Plumbing & Electric|💰 Repair Price Stats|📸 Identify Part", b_edu:"📸 Photo Math Solver|📚 Essay & Thesis|📐 Formula Base|📝 Practice Exam", b_health:"🧪 Lab Test Explainer|🧊 Fridge-to-Recipe|🔥 Calorie Counter|🥗 Diet Planner", b_law:"🔍 Contract Risk Scan|📄 Legal Letter|💼 Business Plan & ROI|📑 Official Notice", b_travel:"🌐 Live Translate + Pronunciation|🗣️ IELTS Speaking|✍️ IELTS Writing|📖 Reading & Listening" },
+    uz: { sh:"🚀 Ulashish", br:"🧠 Universal AI Miyasi", fr:"👑 3 Kun BEPUL PRO", ph:"Savol yozing yoki gapiring...", ask:"✨ Tezkor AI Javobini Olish", vo:"🎙️ Ovozli Kiritish", po:"📷 Rasm Skanerlash", ex:"✨ Ekspert Yechimini Olish", n1:"AI Yordamchi", n2:"Saqlanganlar", n3:"VOXA PRO",
+      c1:"Og'zaki Kalkulyator & Tejash|Gapirib kirim-chiqim va tejashni hisoblovchi AI.", c2:"Rezyume (CV) Yaratuvchi|12 tilda 1 daqiqada tayyor xalqaro CV.", c3:"Avto Mexanik AI|OBD2 kodlar, motor ovozi va detal bozor narxi.", c4:"Uy & Texnika Ustasi|Kir mashina, konditsioner kodlari va santexnika.", c5:"1-11 Sinf & PhD Tutor|Rasmdan masala yechish, formulalar va ilmiy ish.", c6:"Salomatlik & Aqlli Oshxona|Analiz tahlili, muzlatgichdan retsept va kaloriya.", c7:"Yurist, CV & Biznes|Shartnoma xavf tahlili, ariza va biznes reja.", c8:"12-Til Ovozli Tarjimon|Strelkali jonli tarjimon va IELTS 9.0 murabbiyi.",
+      b_fin:"🎙️ Og'zaki Kirim-Chiqim|🏦 Tejash Rejasi (20%)|📊 Oylik Statistika|🧾 Soliq & Foyda %", b_cv:"📝 Tezkor Rezyume (CV)|🌍 Inglizcha CV (EU/US)|💼 Ishga Kirish Xati|🎯 Suhbat Savollari", b_car:"🔌 OBD2 Xato Kodi|🔊 Dvigatel Ovozi|💵 Detal Bozor Narxi|⛽ Yoqilg'i Xarajati", b_home:"🧺 Kir mashina / Konditsioner|⚡ Santexnika & Elektr|💰 Usta Narxi Statistikasi|📸 Detalni Aniqlash", b_edu:"📸 Foto Masala Yechish|📚 Insho & Dissertatsiya|📐 Formulalar Bazasi|📝 Imtihon Testi", b_health:"🧪 Analiz Tahlili|🧊 Muzlatgichdan Retsept|🔥 Kaloriya Kalkulyatori|🥗 Sog'lom Parhez", b_law:"🔍 Shartnoma Xavf Tahlili|📄 Ariza & Da'vo Yozish|💼 Biznes Reja & ROI|📑 Rasmiy Xat", b_travel:"🌐 Tarjima + Talaffuz|🗣️ IELTS Speaking|✍️ IELTS Writing|📖 Reading & Listening" },
+    ru: { sh:"🚀 Поделиться", br:"🧠 Универсальный ИИ Мозг", fr:"👑 3 Дня БЕСПЛАТНО", ph:"Напишите вопрос или говорите...", ask:"✨ Получить Ответ ИИ", vo:"🎙️ Голосовой Ввод", po:"📷 Сканировать Фото", ex:"✨ Решение Эксперта", n1:"ИИ Помощник", n2:"Сохраненное", n3:"VOXA PRO",
+      c1:"Голосовой Калькулятор|Диктуйте доходы и расходы — ИИ считает прибыль.", c2:"Создатель Резюме (CV)|Готовое резюме на 12 языках за 1 минуту.", c3:"Автомеханик Эксперт ИИ|Коды OBD2, звук мотора и цены запчастей.", c4:"Домашний Мастер & Коды|Ошибки стиральных машин, кондиционеров и сантехника.", c5:"Репетитор 1-11 Класс & PhD|Решение задач по фото, формулы и научные работы.", c6:"Здоровье & Умный Шеф|Расшифровка анализов, рецепты из холодильника и калории.", c7:"Юрист, Резюме и Бизнес|Проверка рисков в договорах, иски и бизнес-планы.", c8:"Голосовой Переводчик 12 Яз.|Живой перевод и тренажер IELTS 9.0.",
+      b_fin:"🎙️ Голосовой Учет|🏦 План Накоплений (20%)|📊 Статистика за Месяц|🧾 Налоги и Прибыль %", b_cv:"📝 Быстрое Резюме (CV)|🌍 Резюме на Английском|💼 Сопроводительное Письмо|🎯 Вопросы Собеседования", b_car:"🔌 Код Ошибки OBD2|🔊 Звук Двигателя|💵 Рыночная Цена Детали|⛽ Расход Топлива", b_home:"🧺 Стиралка / Кондиционер|⚡ Электрика и Сантехника|💰 Статистика Цен|📸 Определить Деталь", b_edu:"📸 Решение по Фото|📚 Эссе и Диссертация|📐 База Формул|📝 Тест для Проверки", b_health:"🧪 Расшифровка Анализов|🧊 Рецепт из Холодильника|🔥 Калькулятор Калорий|🥗 План Питания", b_law:"🔍 Проверка Договора|📄 Заявление / Иск|💼 Бизнес-план и ROI|📑 Официальное Письмо", b_travel:"🌐 Перевод + Произношение|🗣️ IELTS Speaking|✍️ IELTS Writing|📖 Reading & Listening" }
+  };
+
+  function getCode() {
+    const raw = (document.getElementById('curLangBtn')?.innerText || '').toLowerCase();
+    return raw.includes('uz') ? 'uz' : raw.includes('ru') ? 'ru' : 'en';
+  }
+
+  function fixAllNow() {
+    const c = getCode();
+    const d = L[c] || L.en;
+
+    const sh = document.querySelector('.share-btn'); if (sh) sh.innerText = d.sh;
+    const bs = document.querySelectorAll('.box-top span');
+    if (bs.length >= 2) { bs.item(0).innerText = d.br; bs.item(1).innerText = d.fr; }
+    const mTa = document.querySelector('#mainView textarea'); if (mTa) mTa.placeholder = d.ph;
+    const mAsk = document.querySelector('#mainView .ask-btn'); if (mAsk) mAsk.innerText = d.ask;
+
+    const navs = document.querySelectorAll('.nav-btn');
+    if (navs.length >= 3) {
+      const s0 = navs.item(0).querySelectorAll('span'); if (s0.length >= 2) s0.item(1).innerText = d.n1;
+      const s1 = navs.item(1).querySelectorAll('span'); if (s1.length >= 2) s1.item(1).innerText = d.n2;
+      const s2 = navs.item(2).querySelectorAll('span'); if (s2.length >= 2) s2.item(1).innerText = d.n3;
+    }
+
+    const cards = document.querySelectorAll('.grid .card');
+    cards.forEach((card, idx) => {
+      const pair = d['c' + (idx + 1)];
+      if (pair) {
+        const p = pair.split('|');
+        const t = card.querySelector('.card-title'), desc = card.querySelector('.card-desc');
+        if (t) t.innerText = p.at(0);
+        if (desc) desc.innerText = p.at(1);
+      }
+    });
+
+    const modal = document.querySelector('.modal.active');
+    if (!modal || modal.id === 'langModal' || modal.id === 'proModal') return;
+    const sheet = modal.querySelector('.sheet');
+    const tb = sheet.querySelectorAll('.tool-btn');
+    if (tb.length >= 2) { tb.item(0).innerText = d.vo; tb.item(1).innerText = d.po; }
+    const ma = sheet.querySelector('.ask-btn'); if (ma) ma.innerText = d.ex;
+
+    const h3 = (sheet.querySelector('h3')?.innerText || '').toLowerCase();
+    const key = h3.includes('calc') || h3.includes('kalk') || h3.includes('кальк') ? 'fin'
+      : h3.includes('cv') || h3.includes('rez') || h3.includes('рез') ? 'cv'
+      : h3.includes('car') || h3.includes('avto') || h3.includes('авто') ? 'car'
+      : h3.includes('home') || h3.includes('uy') || h3.includes('домаш') ? 'home'
+      : h3.includes('grade') || h3.includes('sinf') || h3.includes('репет') ? 'edu'
+      : h3.includes('health') || h3.includes('salomat') || h3.includes('здоров') ? 'health'
+      : h3.includes('lawyer') || h3.includes('yurist') || h3.includes('юрист') ? 'law' : 'travel';
+
+    const cBox = sheet.querySelector('.voxa-clean-chips');
+    if (cBox && d['b_' + key]) {
+      const sig = c + '_' + key;
+      if (cBox.dataset.okSig !== sig) {
+        cBox.dataset.okSig = sig;
+        cBox.innerHTML = d['b_' + key].split('|').map((txt, i) => `<div class="chip ${i===0?'active':''}" onclick="voxaPickChip(this,'${txt}')">${txt}</div>`).join('');
+      }
+    }
+  }
+
+  document.addEventListener('click', () => setTimeout(fixAllNow, 30));
+  setTimeout(fixAllNow, 150);
+})();
+</script>
 
 </body>
 </html>
