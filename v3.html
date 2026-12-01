@@ -3006,6 +3006,515 @@ renderLangs();
 </script>
 </body>
 </html>
+<script>
+(function() {
+  window.VOXA_DICT_12 = {
+    en: {
+      ui: ["🚀 Share","🧠 Universal AI Brain","👑 3 Days FREE PRO","Type a question, enter error code, or speak...","✨ Generate Instant AI Answer","🎙️ Voice Input","📷 Scan Photo","✨ Get Expert AI Solution","Describe problem or speak...","AI Copilot","Saved Vault","VOXA PRO","Income (+)","Expense (-)","Savings"],
+      cards: {
+        fin: ["Voice Calculator & Savings","Speak income & expenses — AI calculates tax & savings."],
+        cv: ["Pro Resume (CV) Builder","Create a job-winning CV in 12 languages in 1 min."],
+        car: ["Master Car Mechanic AI","OBD2 codes, engine sounds & repair market prices."],
+        home: ["Home & Error Code Fixer","Washer, AC, fridge errors, plumbing & electrical."],
+        edu: ["1-11 Grade & PhD Tutor","Photo math solver, formulas & step-by-step tutor."],
+        health: ["Health, Chef & Recipes","Lab test analysis, fridge recipes & calories."],
+        law: ["Pro Lawyer, CV & Business","Contract risk scanner, legal letters & business ROI."],
+        travel: ["12-Lang Voice Interpreter","Live arrow translator & IELTS 9.0 speaking coach."]
+      },
+      notes: {
+        fin: "🎙️ Say e.g. 'Sales 1200, fuel 45' — auto calculates income, expense & savings!",
+        cv: "📄 Say your name, role & experience — international CV ready!",
+        car: "🚗 Check real part prices and average mechanic labor rates.",
+        home: "🛠️ Enter washer/AC error code or scan broken part.",
+        edu: "🎓 Snap a photo of any math problem or write topic.",
+        health: "🩺 Scan lab results or ingredients in your fridge.",
+        law: "⚖️ Scan any contract to highlight hidden risky clauses.",
+        travel: "🌍 Switch languages (⇄) for live translation & pronunciation."
+      },
+      chips: {
+        fin: ["🎙️ Voice Income/Expense","🏦 Savings Plan (20%)","📊 Monthly Stats","🧾 Tax & Profit %"],
+        cv: ["📝 Instant Resume (CV)","🌍 EU / US Format CV","💼 Cover Letter","🎯 Interview Prep"],
+        car: ["🔌 OBD2 Code Check","🔊 Engine Sound AI","💵 Fair Part Prices","⛽ Fuel Tracker"],
+        home: ["🧺 Washer / AC Codes","⚡ Plumbing & Electric","💰 Repair Price Stats","📸 Identify Part"],
+        edu: ["📸 Photo Math Solver","📚 Essay & Thesis","📐 Formula Base","📝 Practice Exam"],
+        health: ["🧪 Lab Test Explainer","🧊 Fridge-to-Recipe","🔥 Calorie Counter","🥗 Diet Planner"],
+        law: ["🔍 Contract Risk Scan","📄 Legal Letter","💼 Business Plan & ROI","📑 Official Notice"],
+        travel: ["🌐 Live Translate + Pronunciation","🗣️ IELTS Speaking","✍️ IELTS Writing","📖 Reading & Listening"]
+      }
+    },
+    uz: {
+      ui: ["🚀 Ulashish","🧠 Universal AI Miyasi","👑 3 Kun BEPUL PRO","Savol yozing, xato kodini kiriting yoki gapiring...","✨ Tezkor AI Javobini Olish","🎙️ Ovozli Kiritish","📷 Rasm Skanerlash","✨ Ekspert Yechimini Olish","Gapiring, raqamlarni ayting yoki rasm yuklang...","AI Yordamchi","Saqlanganlar","VOXA PRO","Kirim (+)","Chiqim (-)","Tejash"],
+      cards: {
+        fin: ["Og'zaki Kalkulyator & Tejash","Gapirib kirim-chiqim, soliq va tejashni hisoblovchi AI."],
+        cv: ["Rezyume (CV) Yaratuvchi","12 tilda 1 daqiqada xalqaro standartdagi tayyor CV."],
+        car: ["Avto Mexanik AI","OBD2 kodlar, motor ovozi va detal bozor narxi."],
+        home: ["Uy & Texnika Ustasi","Kir mashina, konditsioner kodlari va santexnika."],
+        edu: ["1-11 Sinf & PhD Tutor","Rasmdan masala yechish, formulalar va ilmiy ish."],
+        health: ["Salomatlik & Aqlli Oshxona","Analiz tahlili, muzlatgichdan retsept va kaloriya."],
+        law: ["Yurist, CV & Biznes","Shartnoma xavf tahlili, ariza yozish va biznes reja."],
+        travel: ["12-Til Ovozli Tarjimon","Strelkali jonli tarjimon va IELTS 9.0 murabbiyi."]
+      },
+      notes: {
+        fin: "🎙️ 'Savdo 2 mln, benzin 150 ming' deng — kirim, chiqim va tejashni o'zi hisoblaydi!",
+        cv: "📄 Ismingiz, kasbingiz va tajribangizni ayting — tayyor rezyume!",
+        car: "🚗 Usta aldamasligi uchun detal bozor narxi va ta'mir haqi statistikasi.",
+        home: "🛠️ Kir mashina/konditsioner kodlari va usta haqi statistikasi.",
+        edu: "🎓 Misollarni rasmga oling yoki mavzu yozing.",
+        health: "🩺 Tibbiy analiz varaqasi yoki muzlatgich ichini rasmga oling.",
+        law: "⚖️ Shartnomadagi zararli bandlarni darrov topib beramiz.",
+        travel: "🌍 Tillarni almashtirib (⇄) jonli tarjima va talaffuz oling."
+      },
+      chips: {
+        fin: ["🎙️ Og'zaki Kirim-Chiqim","🏦 Tejash Rejasi (20%)","📊 Oylik Statistika","🧾 Soliq & Foyda %"],
+        cv: ["📝 Tezkor Rezyume (CV)","🌍 Inglizcha CV (EU/US)","💼 Ishga Kirish Xati","🎯 Suhbat Savollari"],
+        car: ["🔌 OBD2 Xato Kodi","🔊 Dvigatel Ovozi","💵 Detal Bozor Narxi","⛽ Yoqilg'i Xarajati"],
+        home: ["🧺 Kir mashina / Konditsioner","⚡ Santexnika & Elektr","💰 Usta Narxi Statistikasi","📸 Detalni Aniqlash"],
+        edu: ["📸 Foto Masala Yechish","📚 Insho & Dissertatsiya","📐 Formulalar Bazasi","📝 Imtihon Testi"],
+        health: ["🧪 Analiz Tahlili","🧊 Muzlatgichdan Retsept","🔥 Kaloriya Kalkulyatori","🥗 Sog'lom Parhez"],
+        law: ["🔍 Shartnoma Xavf Tahlili","📄 Ariza & Da'vo Yozish","💼 Biznes Reja & ROI","📑 Rasmiy Xat"],
+        travel: ["🌐 Tarjima + Talaffuz","🗣️ IELTS Speaking","✍️ IELTS Writing","📖 Reading & Listening"]
+      }
+    },
+    ru: {
+      ui: ["🚀 Поделиться","🧠 Универсальный ИИ Мозг","👑 3 Дня БЕСПЛАТНО","Напишите вопрос, код ошибки или говорите...","✨ Получить Ответ ИИ","🎙️ Голосовой Ввод","📷 Сканировать Фото","✨ Получить Решение Эксперта","Продиктуйте цифры, опишите проблему или загрузите фото...","ИИ Помощник","Сохраненное","VOXA PRO","Доход (+)","Расход (-)","Накопления"],
+      cards: {
+        fin: ["Голосовой Калькулятор","Диктуйте доходы и расходы — ИИ считает прибыль."],
+        cv: ["Создатель Резюме (CV)","Готовое резюме на 12 языках за 1 минуту."],
+        car: ["Автомеханик Эксперт ИИ","Коды OBD2, звук мотора и рыночные цены запчастей."],
+        home: ["Домашний Мастер & Коды","Ошибки стиральных машин, кондиционеров и сантехника."],
+        edu: ["Репетитор 1-11 Класс & PhD","Решение задач по фото, формулы и научные работы."],
+        health: ["Здоровье & Умный Шеф","Расшифровка анализов, рецепты из холодильника и калории."],
+        law: ["Юрист, Резюме и Бизнес","Проверка рисков в договорах, заявления и бизнес-планы."],
+        travel: ["Голосовой Переводчик 12 Яз.","Живой перевод и тренажер IELTS 9.0."]
+      },
+      notes: {
+        fin: "🎙️ Скажите 'Выручка 50000, бензин 2500' — ИИ посчитает доход, расход и накопления!",
+        cv: "📄 Назовите имя, опыт и профессию — готовое резюме за 1 минуту!",
+        car: "🚗 Узнайте рыночную стоимость детали и работы мастера до визита в сервис.",
+        home: "🛠️ Коды ошибок стиральных машин, кондиционеров и цены мастеров.",
+        edu: "🎓 Сфотографируйте задачу или напишите тему.",
+        health: "🩺 Загрузите фото анализов или продуктов в холодильнике.",
+        law: "⚖️ Загрузите договор — ИИ выделит опасные пункты.",
+        travel: "🌍 Меняйте языки (⇄) для живого перевода с произношением."
+      },
+      chips: {
+        fin: ["🎙️ Голосовой Учет","🏦 План Накоплений (20%)","📊 Статистика за Месяц","🧾 Налоги и Прибыль %"],
+        cv: ["📝 Быстрое Резюме (CV)","🌍 Резюме на Английском","💼 Сопроводительное Письмо","🎯 Вопросы Собеседования"],
+        car: ["🔌 Код Ошибки OBD2","🔊 Звук Двигателя","💵 Рыночная Цена Детали","⛽ Расход Топлива"],
+        home: ["🧺 Стиралка / Кондиционер","⚡ Электрика и Сантехника","💰 Статистика Цен","📸 Определить Деталь"],
+        edu: ["📸 Решение по Фото","📚 Эссе и Диссертация","📐 База Формул","📝 Тест для Проверки"],
+        health: ["🧪 Расшифровка Анализов","🧊 Рецепт из Холодильника","🔥 Калькулятор Калорий","🥗 План Питания"],
+        law: ["🔍 Проверка Договора","📄 Заявление / Иск","💼 Бизнес-план и ROI","📑 Официальное Письмо"],
+        travel: ["🌐 Перевод + Произношение","🗣️ IELTS Speaking","✍️ IELTS Writing","📖 Reading & Listening"]
+      }
+    },
+    ar: {
+      ui: ["🚀 مشاركة","🧠 عقل الذكاء الاصطناعي","👑 3 أيام مجاناً","اكتب سؤالاً، أدخل رمز الخطأ، أو تحدث...","✨ احصل على إجابة فورية","🎙️ إدخال صوتي","📷 مسح صورة","✨ احصل على حل الخبير","تحدث بالأرقام أو صف المشكلة أو أرفق صورة...","المساعد الذكي","المحفوظات","VOXA PRO","الدخل (+)","المصاريف (-)","التوفير"],
+      cards: {
+        fin: ["الحاسبة الصوتية والتوفير","تحدث بالدخل والمصاريف ليحسب الذكاء الاصطناعي الأرباح."],
+        cv: ["منشئ السيرة الذاتية (CV)","سيرة ذاتية احترافية بـ 12 لغة في دقيقة واحدة."],
+        car: ["خبير ميكانيكا السيارات","أكواد OBD2 وأصوات المحرك وأسعار قطع الغيار."],
+        home: ["إصلاح المنزل والأجهزة","رموز أعطال الغسالات والمكيفات والسباكة والكهرباء."],
+        edu: ["معلم المدارس والدكتوراه","حل المسائل بالصورة والقوانين والأبحاث العلمية."],
+        health: ["الصحة والطاهي الذكي","شرح التحاليل الطبية، وصفات من الثلاجة والسعرات."],
+        law: ["المحامي والسيرة الذاتية","فحص مخاطر العقود وصياغة المستندات وخطط العمل."],
+        travel: ["مترجم صوتي لـ 12 لغة","مترجم فوري ومدرب محادثة IELTS 9.0."]
+      },
+      notes: {
+        fin: "🎙️ تحدث في الميكروفون وسيتم حساب الدخل والمصاريف والتوفير فوراً!",
+        cv: "📄 اذكر اسمك ومهنتك وخبرتك للحصول على سيرة ذاتية جاهزة!",
+        car: "🚗 تحقق من الأسعار الحقيقية لقطع الغيار وأجور الصيانة.",
+        home: "🛠️ أدخل رمز العطل للغسالة أو المكيف أو التقط صورة.",
+        edu: "🎓 صور المسألة أو اكتب الموضوع.",
+        health: "🩺 امسح التحاليل الطبية أو مكونات الثلاجة.",
+        law: "⚖️ امسح أي عقد لاكتشاف البنود الخطرة.",
+        travel: "🌍 بدّل اللغات (⇄) للترجمة الفورية مع النطق."
+      },
+      chips: {
+        fin: ["🎙️ حاسبة الدخل والمصاريف","🏦 خطة التوفير (20%)","📊 إحصائيات شهرية","🧾 الضرائب والأرباح"],
+        cv: ["📝 سيرة ذاتية سريعة","🌍 سيرة ذاتية بالإنجليزية","💼 خطاب تقديم","🎯 أسئلة المقابلة"],
+        car: ["🔌 فحص كود OBD2","🔊 صوت المحرك","💵 أسعار القطع","⛽ استهلاك الوقود"],
+        home: ["🧺 غسالة / مكيف","⚡ كهرباء وسباكة","💰 أسعار الصيانة","📸 تحديد القطعة"],
+        edu: ["📸 حل بالصورة","📚 مقالات وأبحاث","📐 قاعدة القوانين","📝 اختبار تجريبي"],
+        health: ["🧪 شرح التحاليل","🧊 وصفة من الثلاجة","🔥 حاسبة السعرات","🥗 نظام غذائي"],
+        law: ["🔍 فحص العقود","📄 صياغة خطاب قانوني","💼 خطة عمل","📑 إشعار رسمي"],
+        travel: ["🌐 ترجمة + نطق","🗣️ IELTS Speaking","✍️ IELTS Writing","📖 Reading & Listening"]
+      }
+    },
+    de: {
+      ui: ["🚀 Teilen","🧠 Universelles KI-Gehirn","👑 3 Tage GRATIS","Frage eingeben, Fehlercode tippen oder sprechen...","✨ Sofortige KI-Antwort","🎙️ Spracheingabe","📷 Foto scannen","✨ Expertenlösung erhalten","Zahlen sprechen, Problem beschreiben oder Foto anhängen...","KI-Assistent","Gespeichert","VOXA PRO","Einnahmen (+)","Ausgaben (-)","Ersparnis"],
+      cards: {
+        fin: ["Sprachrechner & Sparen","Einnahmen & Ausgaben sprechen — KI berechnet Gewinn."],
+        cv: ["Lebenslauf (CV) Generator","Professioneller Lebenslauf in 12 Sprachen in 1 Minute."],
+        car: ["KFZ-Meister KI","OBD2-Codes, Motorgeräusche & Ersatzteilpreise."],
+        home: ["Haus & Geräte-Reparatur","Fehlercodes für Waschmaschine, Klima & Sanitär."],
+        edu: ["Schul- & PhD-Tutor","Foto-Mathelöser, Formeln & wissenschaftliche Arbeiten."],
+        health: ["Gesundheit & Smart-Koch","Laborwerte erklären, Kühlschrank-Rezepte & Kalorien."],
+        law: ["Anwalt, CV & Business","Vertragsrisiko-Check, Rechtstexte & Businessplan."],
+        travel: ["12-Sprachen-Dolmetscher","Live-Übersetzer & IELTS 9.0 Speaking Coach."]
+      },
+      notes: {
+        fin: "🎙️ Sprechen Sie ins Mikrofon — Einnahmen, Ausgaben & Ersparnis werden berechnet!",
+        cv: "📄 Nennen Sie Name, Beruf und Erfahrung für Ihren fertigen CV!",
+        car: "🚗 Prüfen Sie faire Werkstattpreise vor der Reparatur.",
+        home: "🛠️ Fehlercode eingeben oder Foto machen.",
+        edu: "🎓 Aufgabe fotografieren oder Thema eingeben.",
+        health: "🩺 Laborwerte oder Kühlschrankinhalt scannen.",
+        law: "⚖️ Vertrag scannen, um versteckte Risiken zu finden.",
+        travel: "🌍 Sprachen wechseln (⇄) für Live-Übersetzung mit Aussprache."
+      },
+      chips: {
+        fin: ["🎙️ Sprach-Buchhaltung","🏦 Sparplan (20%)","📊 Monatsstatistik","🧾 Steuer & Gewinn"],
+        cv: ["📝 Sofort-Lebenslauf","🌍 Internationaler CV","💼 Anschreiben","🎯 Vorstellungsgespräch"],
+        car: ["🔌 OBD2-Code prüfen","🔊 Motorgeräusch","💵 Ersatzteil-Preise","⛽ Kraftstoff-Rechner"],
+        home: ["🧺 Waschmaschine / Klima","⚡ Elektrik & Sanitär","💰 Handwerker-Preise","📸 Teil erkennen"],
+        edu: ["📸 Foto-Mathelöser","📚 Aufsatz & Thesis","📐 Formelsammlung","📝 Prüfungstest"],
+        health: ["🧪 Laborwerte-Check","🧊 Kühlschrank-Rezept","🔥 Kalorienrechner","🥗 Ernährungsplan"],
+        law: ["🔍 Vertrags-Check","📄 Rechtsschreiben","💼 Businessplan & ROI","📑 Offizielles Schreiben"],
+        travel: ["🌐 Live-Übersetzung + Aussprache","🗣️ IELTS Speaking","✍️ IELTS Writing","📖 Reading & Listening"]
+      }
+    },
+    tr: {
+      ui: ["🚀 Paylaş","🧠 Evrensel AI Beyni","👑 3 Gün ÜCRETSİZ","Soru yazın, hata kodu girin veya konuşun...","✨ Anında AI Yanıtı Al","🎙️ Sesli Giriş","📷 Fotoğraf Tara","✨ Uzman Çözümü Al","Rakamları söyleyin, sorunu yazın veya fotoğraf ekleyin...","AI Asistan","Kaydedilenler","VOXA PRO","Gelir (+)","Gider (-)","Tasarruf"],
+      cards: {
+        fin: ["Sesli Hesap Makinesi","Gelir ve giderleri söyleyin — AI kârı ve tasarrufu hesaplasın."],
+        cv: ["Özgeçmiş (CV) Oluşturucu","12 dilde 1 dakikada hazır profesyonel CV."],
+        car: ["Oto Tamir Uzmanı AI","OBD2 kodları, motor sesi ve yedek parça piyasa fiyatları."],
+        home: ["Ev & Cihaz Tamircisi","Çamaşır makinesi, klima hata kodları ve tesisat."],
+        edu: ["1-11. Sınıf & PhD Eğitmen","Fotoğraftan matematik çözücü, formüller ve tez yardımı."],
+        health: ["Sağlık & Akıllı Şef","Tahlil yorumlama, buzdolabından tarif ve kalori."],
+        law: ["Avukat, CV & İş Planı","Sözleşme risk analizi, dilekçe ve iş planı."],
+        travel: ["12 Dilli Sesli Tercüman","Canlı oklu tercüman ve IELTS 9.0 konuşma koçu."]
+      },
+      notes: {
+        fin: "🎙️ Mikrofona konuşun — gelir, gider ve tasarruf otomatik hesaplansın!",
+        cv: "📄 Adınızı, mesleğinizi ve deneyiminizi söyleyin — CV hazır!",
+        car: "🚗 Tamire gitmeden önce gerçek parça ve işçilik fiyatlarını görün.",
+        home: "🛠️ Cihaz hata kodunu girin veya bozuk parçayı tarayın.",
+        edu: "🎓 Sorunun fotoğrafını çekin veya konuyu yazın.",
+        health: "🩺 Tahlil sonuçlarını veya buzdolabını tarayın.",
+        law: "⚖️ Riskli maddeleri bulmak için sözleşmeyi tarayın.",
+        travel: "🌍 Canlı çeviri ve telaffuz için dilleri değiştirin (⇄)."
+      },
+      chips: {
+        fin: ["🎙️ Sesli Gelir/Gider","🏦 Tasarruf Planı (%20)","📊 Aylık İstatistik","🧾 Vergi & Kâr %"],
+        cv: ["📝 Hızlı Özgeçmiş (CV)","🌍 Uluslararası CV","💼 Ön Yazı","🎯 Mülakat Hazırlığı"],
+        car: ["🔌 OBD2 Hata Kodu","🔊 Motor Sesi AI","💵 Parça Piyasa Fiyatı","⛽ Yakıt Hesaplayıcı"],
+        home: ["🧺 Çamaşır / Klima Kodu","⚡ Elektrik & Tesisat","💰 Usta Fiyat İstatistiği","📸 Parça Tanımla"],
+        edu: ["📸 Fotoğraf Matematik","📚 Makale & Tez","📐 Formül Veritabanı","📝 Deneme Sınavı"],
+        health: ["🧪 Tahlil Yorumlama","🧊 Buzdolabından Tarif","🔥 Kalori Hesaplayıcı","🥗 Diyet Planı"],
+        law: ["🔍 Sözleşme Riski","📄 Resmi Dilekçe","💼 İş Planı & ROI","📑 Resmi Bildirim"],
+        travel: ["🌐 Canlı Çeviri + Telaffuz","🗣️ IELTS Speaking","✍️ IELTS Writing","📖 Reading & Listening"]
+      }
+    }
+  };
+})();
+</script>
+<script>
+(function() {
+  const MORE_6 = {
+    es: {
+      ui: ["🚀 Compartir","🧠 Cerebro AI Universal","👑 3 Días GRATIS","Escribe o habla tu pregunta...","✨ Generar Respuesta IA","🎙️ Entrada de Voz","📷 Escanear Foto","✨ Solución Experta","Habla números o describe el problema...","Copiloto IA","Guardados","VOXA PRO","Ingresos (+)","Gastos (-)","Ahorros"],
+      cards: {
+        fin: ["Calculadora de Voz","Habla ingresos y gastos — la IA calcula tus ahorros."],
+        cv: ["Creador de Currículum (CV)","CV profesional en 12 idiomas listo en 1 minuto."],
+        car: ["Mecánico Automotriz IA","Códigos OBD2, sonido del motor y precios de repuestos."],
+        home: ["Reparación del Hogar","Códigos de lavadora, aire acondicionado y plomería."],
+        edu: ["Tutor 1-11 Grado y PhD","Solucionador matemático por foto, fórmulas y tesis."],
+        health: ["Salud y Chef Inteligente","Análisis médicos, recetas de tu nevera y calorías."],
+        law: ["Abogado, CV y Negocios","Escáner de riesgos en contratos, cartas y plan ROI."],
+        travel: ["Traductor de Voz 12 Idiomas","Traductor en vivo con flechas y coach IELTS 9.0."]
+      },
+      notes: {
+        fin: "🎙️ Di ingresos y gastos — ¡la IA calcula tus ahorros automáticamente!",
+        cv: "📄 Di tu nombre, puesto y experiencia — ¡CV listo en 1 minuto!",
+        car: "🚗 Consulta precios reales de repuestos y mano de obra.",
+        home: "🛠️ Ingresa el código de error o escanea la pieza dañada.",
+        edu: "🎓 Toma una foto del problema o escribe el tema.",
+        health: "🩺 Escanea análisis médicos o ingredientes de tu nevera.",
+        law: "⚖️ Escanea cualquier contrato para detectar cláusulas riesgosas.",
+        travel: "🌍 Cambia idiomas (⇄) para traducción en vivo y pronunciación."
+      },
+      chips: {
+        fin: ["🎙️ Ingresos/Gastos por Voz","🏦 Plan de Ahorro (20%)","📊 Estadística Mensual","🧾 Impuestos y Ganancia %"],
+        cv: ["📝 Currículum Rápido","🌍 CV Formato Internacional","💼 Carta de Presentación","🎯 Entrevista Laboral"],
+        car: ["🔌 Código OBD2","🔊 Sonido del Motor","💵 Precio Justo Repuestos","⛽ Gasto de Combustible"],
+        home: ["🧺 Lavadora / Aire Acond.","⚡ Plomería y Electricidad","💰 Precios de Reparación","📸 Identificar Pieza"],
+        edu: ["📸 Resolver por Foto","📚 Ensayo y Tesis","📐 Base de Fórmulas","📝 Examen de Práctica"],
+        health: ["🧪 Explicar Análisis","🧊 Receta de la Nevera","🔥 Contador de Calorías","🥗 Plan de Dieta"],
+        law: ["🔍 Riesgos de Contrato","📄 Carta Legal","💼 Plan de Negocios","📑 Aviso Oficial"],
+        travel: ["🌐 Traducir + Pronunciación","🗣️ IELTS Speaking","✍️ IELTS Writing","📖 Reading & Listening"]
+      }
+    },
+    fr: {
+      ui: ["🚀 Partager","🧠 Cerveau IA Universel","👑 3 Jours GRATUITS","Écrivez ou parlez votre question...","✨ Réponse IA Instantanée","🎙️ Entrée Vocale","📷 Scanner Photo","✨ Solution d'Expert","Dictez les chiffres ou décrivez le problème...","Copilote IA","Sauvegardés","VOXA PRO","Revenus (+)","Dépenses (-)","Épargne"],
+      cards: {
+        fin: ["Calculatrice Vocale","Dictez revenus et dépenses — l'IA calcule l'épargne."],
+        cv: ["Créateur de CV Pro","CV gagnant en 12 langues prêt en 1 minute."],
+        car: ["Mécanicien Auto IA","Codes OBD2, bruit moteur et prix des pièces."],
+        home: ["Réparation Maison","Codes erreur lave-linge, clim, plomberie et électricité."],
+        edu: ["Tuteur Primaire au PhD","Résolution maths par photo, formules et thèses."],
+        health: ["Santé & Chef Intelligent","Analyses médicales, recettes frigo et calories."],
+        law: ["Avocat, CV & Business","Analyse de contrats, lettres et business plan ROI."],
+        travel: ["Traducteur Vocal 12 Langues","Traducteur en direct et coach IELTS 9.0."]
+      },
+      notes: {
+        fin: "🎙️ Dictez revenus et dépenses — l'IA calcule votre épargne!",
+        cv: "📄 Donnez votre nom, poste et expérience — CV prêt!",
+        car: "🚗 Vérifiez les vrais prix des pièces et de la main-d'œuvre.",
+        home: "🛠️ Entrez le code erreur ou scannez la pièce cassée.",
+        edu: "🎓 Prenez en photo un exercice ou écrivez le sujet.",
+        health: "🩺 Scannez vos analyses ou le contenu du frigo.",
+        law: "⚖️ Scannez un contrat pour détecter les clauses risquées.",
+        travel: "🌍 Inversez les langues (⇄) pour traduction et prononciation."
+      },
+      chips: {
+        fin: ["🎙️ Revenus/Dépenses Vocaux","🏦 Plan Épargne (20%)","📊 Stats Mensuelles","🧾 Taxes & Bénéfice %"],
+        cv: ["📝 CV Instantané","🌍 CV Format International","💼 Lettre de Motivation","🎯 Prépa Entretien"],
+        car: ["🔌 Code OBD2","🔊 Bruit Moteur IA","💵 Prix Pièces Auto","⛽ Suivi Carburant"],
+        home: ["🧺 Lave-linge / Clim","⚡ Plomberie & Électricité","💰 Tarifs Réparation","📸 Identifier Pièce"],
+        edu: ["📸 Maths par Photo","📚 Essai & Thèse","📐 Base de Formules","📝 Examen Blanc"],
+        health: ["🧪 Analyses Médicales","🧊 Recette du Frigo","🔥 Compteur Calories","🥗 Régime Santé"],
+        law: ["🔍 Audit Contrat","📄 Lettre Juridique","💼 Business Plan","📑 Avis Officiel"],
+        travel: ["🌐 Traduction + Prononciation","🗣️ IELTS Speaking","✍️ IELTS Writing","📖 Reading & Listening"]
+      }
+    },
+    ko: {
+      ui: ["🚀 공유하기","🧠 범용 AI 브레인","👑 3일 무료 PRO","질문을 입력하거나 말하세요...","✨ 즉시 AI 답변 받기","🎙️ 음성 입력","📷 사진 스캔","✨ 전문가 해결책","숫자를 말하거나 문제를 설명하세요...","AI 코파일럿","보관함","VOXA PRO","수입 (+)","지출 (-)","저축"],
+      cards: {
+        fin: ["음성 계산기 & 저축","수입과 지출을 말하면 AI가 세금과 저축을 계산합니다."],
+        cv: ["프로 이력서(CV) 생성기","12개 언어로 1분 만에 완성되는 맞춤형 이력서."],
+        car: ["자동차 정비 마스터 AI","OBD2 코드, 엔진 소리 및 부품 시세 통계."],
+        home: ["가정 및 가전 수리 AI","세탁기, 에어컨 에러 코드 및 수리비 시세."],
+        edu: ["초중고 & 대학원 튜터","사진 수학 풀이, 공식 및 논문 작성 도우미."],
+        health: ["건강 & 스마트 셰프","건강검진 해석, 냉장고 레시피 및 칼로리."],
+        law: ["변호사, 이력서 & 비즈니스","계약서 위험 분석, 법률 문서 및 사업계획서."],
+        travel: ["12개국어 음성 통역기","양방향 실시간 번역기 및 IELTS 9.0 코치."]
+      },
+      notes: {
+        fin: "🎙️ 수입과 지출을 말씀하세요 — AI가 자동으로 계산합니다!",
+        cv: "📄 이름, 직무, 경력을 말하면 이력서가 즉시 완성됩니다!",
+        car: "🚗 정비소 방문 전 정확한 부품 및 공임 시세를 확인하세요.",
+        home: "🛠️ 가전제품 에러 코드를 입력하거나 고장 부위를 스캔하세요.",
+        edu: "🎓 수학 문제를 사진으로 찍거나 주제를 입력하세요.",
+        health: "🩺 검사 결과지나 냉장고 재료를 스캔하세요.",
+        law: "⚖️ 계약서를 스캔하여 불리한 조항을 찾아내세요.",
+        travel: "🌍 언어를 전환(⇄)하여 실시간 번역과 발음을 확인하세요."
+      },
+      chips: {
+        fin: ["🎙️ 음성 수입/지출","🏦 저축 플랜 (20%)","📊 월간 통계","🧾 세금 및 수익 %"],
+        cv: ["📝 즉시 이력서 작성","🌍 영문/해외 이력서","💼 자기소개서","🎯 면접 준비"],
+        car: ["🔌 OBD2 코드 확인","🔊 엔진 소리 분석","💵 부품 시세 조회","⛽ 연비 계산기"],
+        home: ["🧺 세탁기 / 에어컨 코드","⚡ 배관 및 전기 수리","💰 수리비 시세 통계","📸 부품 식별"],
+        edu: ["📸 사진 수학 풀이","📚 에세이 및 논문","📐 공식 데이터베이스","📝 모의고사"],
+        health: ["🧪 검사 결과 해석","🧊 냉장고 파먹기 레시피","🔥 칼로리 계산기","🥗 식단 플래너"],
+        law: ["🔍 계약서 위험 스캔","📄 법률 서한 작성","💼 사업계획서 & ROI","📑 공식 통지서"],
+        travel: ["🌐 실시간 번역 + 발음","🗣️ IELTS Speaking","✍️ IELTS Writing","📖 Reading & Listening"]
+      }
+    },
+    ja: {
+      ui: ["🚀 共有","🧠 ユニバーサルAI","👑 3日間無料PRO","質問を入力または話す...","✨ AI回答を即座に生成","🎙️ 音声入力","📷 写真スキャン","✨ 専門家の解決策","数字を話すか問題を説明してください...","AIアシスタント","保存済み","VOXA PRO","収入 (+)","支出 (-)","貯蓄"],
+      cards: {
+        fin: ["音声電卓＆貯蓄管理","収入と支出を話すだけでAIが利益と貯蓄を計算。"],
+        cv: ["履歴書(CV)作成AI","12言語対応、1分でプロ仕様の履歴書を作成。"],
+        car: ["自動車整備士AI","OBD2コード、エンジン音、部品の相場価格統計。"],
+        home: ["住宅・家電修理AI","洗濯機・エアコンのエラーコードと修理相場。"],
+        edu: ["小中高・大学院チューター","写真で数学解説、公式集、論文サポート。"],
+        health: ["健康＆スマートシェフ","検査結果の解説、冷蔵庫レシピ、カロリー計算。"],
+        law: ["弁護士・CV・ビジネス","契約書リスク診断、法的文書、事業計画書。"],
+        travel: ["12言語音声通訳機","双方向リアルタイム翻訳＆IELTS 9.0コーチ。"]
+      },
+      notes: {
+        fin: "🎙️ マイクに話しかけると収入・支出・貯蓄を自動計算します！",
+        cv: "📄 名前・職種・経験を話すと履歴書が即完成します！",
+        car: "🚗 修理前に部品と工賃の適正相場をチェックしましょう。",
+        home: "🛠️ 家電のエラーコードを入力するか故障箇所を撮影。",
+        edu: "🎓 問題の写真を撮るかテーマを入力してください。",
+        health: "🩺 検査結果や冷蔵庫の食材をスキャンしてください。",
+        law: "⚖️ 契約書をスキャンして危険な条項を特定します。",
+        travel: "🌍 言語を切り替え(⇄)て翻訳と発音を確認できます。"
+      },
+      chips: {
+        fin: ["🎙️ 音声収支入力","🏦 貯蓄プラン (20%)","📊 月間統計","🧾 税金・利益率 %"],
+        cv: ["📝 即時履歴書作成","🌍 英文レジュメ","💼 職務経歴書・添え状","🎯 面接対策"],
+        car: ["🔌 OBD2コード診断","🔊 エンジン音分析","💵 部品相場価格","⛽ 燃費計算"],
+        home: ["🧺 洗濯機・エアコン","⚡ 水道・電気修理","💰 修理費用相場","📸 部品を特定"],
+        edu: ["📸 写真で数学解答","📚 レポート・論文","📐 公式データベース","📝 模擬試験"],
+        health: ["🧪 検査結果の解説","🧊 冷蔵庫レシピ","🔥 カロリー計算","🥗 食事プラン"],
+        law: ["🔍 契約リスク診断","📄 法的文書作成","💼 事業計画・ROI","📑 公式通知"],
+        travel: ["🌐 翻訳＋発音ガイド","🗣️ IELTS Speaking","✍️ IELTS Writing","📖 Reading & Listening"]
+      }
+    },
+    zh: {
+      ui: ["🚀 分享","🧠 通用AI大脑","👑 免费3天PRO","输入问题或说话...","✨ 立即获取AI回答","🎙️ 语音输入","📷 扫描照片","✨ 获取专家方案","说出数字或描述问题...","AI助手","已保存","VOXA PRO","收入 (+)","支出 (-)","储蓄"],
+      cards: {
+        fin: ["语音计算器与理财","说出收支，AI自动计算利润、税务与储蓄。"],
+        cv: ["专业简历(CV)生成器","支持12种语言，1分钟生成高分简历。"],
+        car: ["汽车维修大师AI","OBD2故障码、发动机异响及配件市场均价。"],
+        home: ["家居与家电维修","洗衣机、空调故障代码及水电维修报价。"],
+        edu: ["1-11年级及博士导师","拍照解题、公式大全及学术论文辅导。"],
+        health: ["健康与智能大厨","体检报告解读、冰箱食材食谱及卡路里。"],
+        law: ["律师、简历与商业","合同风险扫描、法律文书及商业计划书。"],
+        travel: ["12国语言语音翻译","双向实时翻译器及IELTS 9.0口语教练。"]
+      },
+      notes: {
+        fin: "🎙️ 对着麦克风说出收支，AI自动为您统计储蓄！",
+        cv: "📄 说出您的姓名、职位和经验，立即生成简历！",
+        car: "🚗 修车前先查配件和工时费市场真实价格。",
+        home: "🛠️ 输入家电故障代码或拍摄损坏部件。",
+        edu: "🎓 拍摄数学题照片或输入学习主题。",
+        health: "🩺 扫描体检报告或冰箱里的食材。",
+        law: "⚖️ 扫描合同，快速识别隐藏风险条款。",
+        travel: "🌍 切换语言(⇄)获取实时翻译与发音指导。"
+      },
+      chips: {
+        fin: ["🎙️ 语音记账","🏦 储蓄计划 (20%)","📊 月度统计","🧾 税务与利润 %"],
+        cv: ["📝 快速生成简历","🌍 国际英文简历","💼 求职信","🎯 面试辅导"],
+        car: ["🔌 OBD2故障码","🔊 发动机声音诊断","💵 配件市场价","⛽ 油耗统计"],
+        home: ["🧺 洗衣机/空调代码","⚡ 水电维修","💰 维修价格统计","📸 识别零件"],
+        edu: ["📸 拍照解题","📚 论文与作文","📐 公式库","📝 模拟测试"],
+        health: ["🧪 体检报告解读","🧊 冰箱食谱","🔥 卡路里计算","🥗 饮食计划"],
+        law: ["🔍 合同风险扫描","📄 法律函件","💼 商业计划书","📑 正式通知"],
+        travel: ["🌐 实时翻译+发音","🗣️ IELTS口语","✍️ IELTS写作","📖 阅读与听力"]
+      }
+    },
+    hi: {
+      ui: ["🚀 साझा करें","🧠 यूनिवर्सल AI ब्रेन","👑 3 दिन मुफ़्त PRO","प्रश्न लिखें या बोलें...","✨ तुरंत AI उत्तर पाएं","🎙️ वॉयस इनपुट","📷 फोटो स्कैन","✨ विशेषज्ञ समाधान पाएं","संख्या बोलें या समस्या बताएं...","AI कोपायलट","सहेजा गया","VOXA PRO","आय (+)","खर्च (-)","बचत"],
+      cards: {
+        fin: ["वॉयस कैलकुलेटर और बचत","आय और खर्च बोलें — AI टैक्स और बचत गिनेगा।"],
+        cv: ["प्रो रिज्यूमे (CV) निर्माता","12 भाषाओं में 1 मिनट में शानदार CV बनाएं।"],
+        car: ["मास्टर कार मैकेनिक AI","OBD2 कोड, इंजन की आवाज़ और पार्ट्स के बाज़ार भाव।"],
+        home: ["होम और एरर कोड फिक्सर","वॉशिंग मशीन, AC एरर कोड और मरम्मत की कीमतें।"],
+        edu: ["कक्षा 1-11 और PhD ट्यूटर","फोटो से गणित हल, फॉर्मूले और रिसर्च सहायता।"],
+        health: ["स्वास्थ्य और स्मार्ट शेफ","लैब रिपोर्ट व्याख्या, फ्रिज रेसिपी और कैलोरी।"],
+        law: ["वकील, CV और बिज़नेस","कॉन्ट्रैक्ट जोखिम स्कैन, कानूनी पत्र और बिज़नेस प्लान।"],
+        travel: ["12-भाषा वॉयस अनुवादक","लाइव अनुवादक और IELTS 9.0 स्पीकिंग कोच।"]
+      },
+      notes: {
+        fin: "🎙️ माइक में आय और खर्च बोलें — AI तुरंत बचत की गणना करेगा!",
+        cv: "📄 अपना नाम, पद और अनुभव बोलें — रिज्यूमे तैयार!",
+        car: "🚗 मरम्मत से पहले पार्ट्स और लेबर की सही कीमत जांचें।",
+        home: "🛠️ उपकरण का एरर कोड डालें या टूटे हिस्से को स्कैन करें।",
+        edu: "🎓 गणित के सवाल की फोटो लें या विषय लिखें।",
+        health: "🩺 लैब रिपोर्ट या फ्रिज की सामग्री स्कैन करें।",
+        law: "⚖️ जोखिम भरी शर्तों को पकड़ने के लिए कॉन्ट्रैक्ट स्कैन करें।",
+        travel: "🌍 लाइव अनुवाद और उच्चारण के लिए भाषा बदलें (⇄)।"
+      },
+      chips: {
+        fin: ["🎙️ वॉयस आय/खर्च","🏦 बचत योजना (20%)","📊 मासिक आंकड़े","🧾 टैक्स और लाभ %"],
+        cv: ["📝 तुरंत रिज्यूमे (CV)","🌍 अंतर्राष्ट्रीय CV","💼 कवर लेटर","🎯 इंटरव्यू तैयारी"],
+        car: ["🔌 OBD2 कोड जांच","🔊 इंजन साउंड AI","💵 पार्ट्स बाज़ार भाव","⛽ ईंधन ट्रैकर"],
+        home: ["🧺 वॉशिंग मशीन / AC","⚡ प्लंबिंग और बिजली","💰 मरम्मत रेट लिस्ट","📸 पार्ट पहचानें"],
+        edu: ["📸 फोटो गणित हल","📚 निबंध और थीसिस","📐 फॉर्मूला डेटाबेस","📝 प्रैक्टिस टेस्ट"],
+        health: ["🧪 लैब रिपोर्ट जांच","🧊 फ्रिज से रेसिपी","🔥 कैलोरी काउंटर","🥗 डाइट प्लान"],
+        law: ["🔍 कॉन्ट्रैक्ट जोखिम","📄 कानूनी पत्र","💼 बिज़नेस प्लान","📑 आधिकारिक नोटिस"],
+        travel: ["🌐 अनुवाद + उच्चारण","🗣️ IELTS Speaking","✍️ IELTS Writing","📖 Reading & Listening"]
+      }
+    }
+  };
+
+  Object.assign(window.VOXA_DICT_12 || {}, MORE_6);
+
+  function getCurCode() {
+    const raw = (document.getElementById('curLangBtn')?.innerText || '').toLowerCase();
+    return ['uz','ru','ar','de','tr','es','fr','ko','ja','zh','hi'].find(k => raw.includes(k)) || 'en';
+  }
+
+  function applyFull12() {
+    const ALL = window.VOXA_DICT_12 || MORE_6;
+    const code = getCurCode();
+    const D = ALL[code] || ALL.en;
+    if (!D) return;
+
+    document.documentElement.dir = (code === 'ar') ? 'rtl' : 'ltr';
+
+    const sh = document.querySelector('.share-btn'); if (sh) sh.innerText = D.ui;
+    const br = document.querySelector('.box-top span'); if (br) br.innerText = D.ui;
+    const fr = document.querySelectorAll('.box-top span'); if (fr) fr.innerText = D.ui;
+    const mTa = document.querySelector('#mainView textarea'); if (mTa) mTa.placeholder = D.ui;
+    const mAsk = document.querySelector('#mainView .ask-btn'); if (mAsk) mAsk.innerText = D.ui;
+
+    const navs = document.querySelectorAll('.nav-btn');
+    if (navs.length >= 3) {
+      if (navs.querySelectorAll('span')) navs.querySelectorAll('span').innerText = D.ui;
+      if (navs.querySelectorAll('span')) navs.querySelectorAll('span').innerText = D.ui;
+      if (navs.querySelectorAll('span')) navs.querySelectorAll('span').innerText = D.ui;
+    }
+
+    const fC = document.getElementById('card_finance');
+    if (fC) { fC.querySelector('.card-title').innerText = D.cards.fin; fC.querySelector('.card-desc').innerText = D.cards.fin; }
+    const rC = document.getElementById('card_resume');
+    if (rC) { rC.querySelector('.card-title').innerText = D.cards.cv; rC.querySelector('.card-desc').innerText = D.cards.cv; }
+
+    document.querySelectorAll('.grid .card').forEach(card => {
+      if (card.id === 'card_finance' || card.id === 'card_resume') return;
+      const t = card.querySelector('.card-title'), d = card.querySelector('.card-desc');
+      if (!t || !d) return;
+      let k = card.dataset.vKey;
+      if (!k) {
+        const s = t.innerText.toLowerCase();
+        if (s.includes('car') || s.includes('avto') || s.includes('авто') || s.includes('kfz') || s.includes('oto')) k = 'car';
+        else if (s.includes('home') || s.includes('uy') || s.includes('домаш') || s.includes('haus') || s.includes('ev')) k = 'home';
+        else if (s.includes('grade') || s.includes('sinf') || s.includes('репет') || s.includes('schul') || s.includes('sınıf')) k = 'edu';
+        else if (s.includes('health') || s.includes('salomat') || s.includes('здоров') || s.includes('gesund') || s.includes('sağlık')) k = 'health';
+        else if (s.includes('lawyer') || s.includes('yurist') || s.includes('юрист') || s.includes('anwalt') || s.includes('avukat')) k = 'law';
+        else if (s.includes('interp') || s.includes('tarjim') || s.includes('перевод') || s.includes('dolmet') || s.includes('tercüman')) k = 'travel';
+        if (k) card.dataset.vKey = k;
+      }
+      if (k && D.cards[k]) {
+        t.innerText = D.cards[k];
+        d.innerText = D.cards[k];
+      }
+    });
+
+    const modal = document.querySelector('.modal.active');
+    if (!modal || modal.id === 'langModal' || modal.id === 'proModal') return;
+    const sheet = modal.querySelector('.sheet');
+    const h3 = sheet.querySelector('h3');
+    const rawH = (h3?.innerText || '').toLowerCase();
+
+    let type = modal.dataset.voxaType || '';
+    if (!type) {
+      if (rawH.includes('ielts') || rawH.includes('travel') || rawH.includes('tarjim') || rawH.includes('перевод') || rawH.includes('interp') || rawH.includes('tercüman') || rawH.includes('dolmet')) type = 'travel';
+      else if (rawH.includes('car') || rawH.includes('avto') || rawH.includes('авто') || rawH.includes('kfz') || rawH.includes('oto')) type = 'car';
+      else if (rawH.includes('home') || rawH.includes('uy') || rawH.includes('домаш') || rawH.includes('haus') || rawH.includes('ev')) type = 'home';
+      else if (rawH.includes('lawyer') || rawH.includes('yurist') || rawH.includes('юрист') || rawH.includes('anwalt') || rawH.includes('avukat')) type = 'law';
+      else if (rawH.includes('health') || rawH.includes('salomat') || rawH.includes('здоров') || rawH.includes('gesund') || rawH.includes('sağlık')) type = 'health';
+      else if (rawH.includes('grade') || rawH.includes('sinf') || rawH.includes('репет') || rawH.includes('schul') || rawH.includes('sınıf')) type = 'edu';
+    }
+
+    if (h3 && type && D.cards[type]) {
+      const ico = h3.innerText.split(' ');
+      h3.innerText = ico + ' ' + D.cards[type];
+    }
+
+    const tb = sheet.querySelectorAll('.tool-btn');
+    if (tb.length >= 2) { tb.innerText = D.ui; tb.innerText = D.ui; }
+    const ma = sheet.querySelector('.ask-btn'); if (ma) ma.innerText = D.ui;
+    const ta = sheet.querySelector('textarea'); if (ta) ta.placeholder = D.ui;
+
+    const cBox = sheet.querySelector('.voxa-clean-chips');
+    if (cBox && type && D.chips[type]) {
+      const sig = code + '_' + type;
+      if (cBox.dataset.fullSig !== sig) {
+        cBox.dataset.fullSig = sig;
+        cBox.innerHTML = `<div style="width:100%;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.4);color:#fde68a;padding:7px 10px;border-radius:10px;font-size:11.5px;margin-bottom:6px;">${D.notes[type]}</div>` +
+          D.chips[type].map((c, idx) => `<div class="chip ${idx===0?'active':''}" onclick="voxaPickChip(this, '${c}')">${c}</div>`).join('');
+      }
+    }
+
+    const fSpans = sheet.querySelectorAll('.voxa-fin-panel span');
+    if (fSpans.length >= 3) {
+      fSpans.innerText = D.ui;
+      fSpans.innerText = D.ui;
+      fSpans.innerText = D.ui;
+    }
+  }
+
+  document.addEventListener('click', () => setTimeout(applyFull12, 30));
+  setTimeout(applyFull12, 200);
+})();
+</script>
 
 </body>
 </html>
