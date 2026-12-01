@@ -3867,6 +3867,36 @@ renderLangs();
   setTimeout(cleanCards, 50);
 })();
 </script>
+<script>
+(function() {
+  function finalClean() {
+    // 1. Eng tepada qolib ketgan "..." qatorlarini olib tashlash
+    document.querySelectorAll('body > div, body > p, body > span').forEach(el => {
+      if (el.innerText && el.innerText.trim() === '...') {
+        el.remove();
+      }
+    });
+
+    // 2. "English" selected="selected" yozuvini tozalash
+    document.querySelectorAll('#trFrom option, #trTo option').forEach(opt => {
+      if (opt.textContent.includes('selected')) {
+        opt.textContent = '🇺🇸 English';
+      }
+    });
+
+    // 3. Pastki 2 ta kartochkadagi vergul bilan birlashgan matnni ajratish
+    document.querySelectorAll('.grid .card').forEach(card => {
+      const t = card.querySelector('.card-title');
+      if (t && t.innerText.includes(',')) {
+        t.innerText = t.innerText.split(',').at(0).trim();
+      }
+    });
+  }
+
+  document.addEventListener('click', () => setTimeout(finalClean, 20));
+  setTimeout(finalClean, 50);
+})();
+</script>
 
 </body>
 </html>
