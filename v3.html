@@ -3602,6 +3602,96 @@ renderLangs();
   setTimeout(applyClean12, 150);
 })();
 </script>
+<script>
+(function() {
+  const st = document.createElement('style');
+  st.innerHTML = `.voxa-clean-chips .chip.active { background: #10b981 !important; border-color: #10b981 !important; color: #fff !important; box-shadow: 0 0 12px rgba(16,185,129,0.5); }`;
+  document.head.appendChild(st);
+
+  window.voxaPickChip = function(el, txt) {
+    const box = el.closest('.chips');
+    if (box) box.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+    el.classList.add('active');
+    const sheet = el.closest('.sheet');
+    const ta = sheet ? sheet.querySelector('textarea') : null;
+    const trBar = document.getElementById('trBar');
+    if (ta) {
+      ta.value = (trBar && trBar.style.display === 'flex')
+        ? '(' + document.getElementById('trFrom').value + ' ⇄ ' + document.getElementById('trTo').value + ' - ' + txt + '): '
+        : (txt + ': ');
+    }
+  };
+
+  function getCurCode() {
+    const raw = (document.getElementById('curLangBtn')?.innerText || '').toLowerCase();
+    return ['uz','ru','ar','de','tr','es','fr','ko','ja','zh','hi'].find(k => raw.includes(k)) || 'en';
+  }
+
+  function applyClean12() {
+    const ALL = window.VOXA_DICT_12 || {};
+    const code = getCurCode();
+    const D = ALL.uz && code === 'uz' ? ALL.uz : ALL.ru && code === 'ru' ? ALL.ru : ALL.ar && code === 'ar' ? ALL.ar : ALL.de && code === 'de' ? ALL.de : ALL.tr && code === 'tr' ? ALL.tr : ALL.es && code === 'es' ? ALL.es : ALL.fr && code === 'fr' ? ALL.fr : ALL.ko && code === 'ko' ? ALL.ko : ALL.ja && code === 'ja' ? ALL.ja : ALL.zh && code === 'zh' ? ALL.zh : ALL.hi && code === 'hi' ? ALL.hi : ALL.en;
+    if (!D || !D.ui) return;
+
+    document.documentElement.dir = (code === 'ar') ? 'rtl' : 'ltr';
+
+    const sh = document.querySelector('.share-btn'); if (sh) sh.innerText = D.ui.at(0);
+    const bSpans = document.querySelectorAll('.box-top span');
+    if (bSpans.length >= 2) { bSpans.item(0).innerText = D.ui.at(1); bSpans.item(1).innerText = D.ui.at(2); }
+    const mTa = document.querySelector('#mainView textarea'); if (mTa) mTa.placeholder = D.ui.at(3);
+    const mAsk = document.querySelector('#mainView .ask-btn'); if (mAsk) mAsk.innerText = D.ui.at(4);
+
+    const navs = document.querySelectorAll('.nav-btn');
+    if (navs.length >= 3) {
+      const s0 = navs.item(0).querySelectorAll('span'); if (s0.length >= 2) s0.item(1).innerText = D.ui.at(9);
+      const s1 = navs.item(1).querySelectorAll('span'); if (s1.length >= 2) s1.item(1).innerText = D.ui.at(10);
+      const s2 = navs.item(2).querySelectorAll('span'); if (s2.length >= 2) s2.item(1).innerText = D.ui.at(11);
+    }
+
+    const fC = document.getElementById('card_finance');
+    if (fC && D.cards.fin) { fC.querySelector('.card-title').innerText = D.cards.fin.at(0); fC.querySelector('.card-desc').innerText = D.cards.fin.at(1); }
+    const rC = document.getElementById('card_resume');
+    if (rC && D.cards.cv) { rC.querySelector('.card-title').innerText = D.cards.cv.at(0); rC.querySelector('.card-desc').innerText = D.cards.cv.at(1); }
+
+    const modal = document.querySelector('.modal.active');
+    if (!modal || modal.id === 'langModal' || modal.id === 'proModal') return;
+    const sheet = modal.querySelector('.sheet');
+    const h3 = sheet.querySelector('h3');
+    const rawH = (h3?.innerText || '').toLowerCase();
+
+    let type = modal.dataset.voxaType || '';
+    if (!type) {
+      if (rawH.includes('ielts') || rawH.includes('travel') || rawH.includes('tarjim') || rawH.includes('перевод') || rawH.includes('interp') || rawH.includes('tercüman') || rawH.includes('dolmet')) type = 'travel';
+      else if (rawH.includes('car') || rawH.includes('avto') || rawH.includes('авто') || rawH.includes('kfz') || rawH.includes('oto')) type = 'car';
+      else if (rawH.includes('home') || rawH.includes('uy') || rawH.includes('домаш') || rawH.includes('haus') || rawH.includes('ev')) type = 'home';
+      else if (rawH.includes('lawyer') || rawH.includes('yurist') || rawH.includes('юрист') || rawH.includes('anwalt') || rawH.includes('avukat')) type = 'law';
+      else if (rawH.includes('health') || rawH.includes('salomat') || rawH.includes('здоров') || rawH.includes('gesund') || rawH.includes('sağlık')) type = 'health';
+      else if (rawH.includes('grade') || rawH.includes('sinf') || rawH.includes('репет') || rawH.includes('schul') || rawH.includes('sınıf')) type = 'edu';
+    }
+
+    const tb = sheet.querySelectorAll('.tool-btn');
+    if (tb.length >= 2) { tb.item(0).innerText = D.ui.at(5); tb.item(1).innerText = D.ui.at(6); }
+    const ma = sheet.querySelector('.ask-btn'); if (ma) ma.innerText = D.ui.at(7);
+    const ta = sheet.querySelector('textarea'); if (ta) ta.placeholder = D.ui.at(8);
+
+    const cBox = sheet.querySelector('.voxa-clean-chips');
+    const cList = type === 'fin' ? D.chips.fin : type === 'cv' ? D.chips.cv : type === 'car' ? D.chips.car : type === 'home' ? D.chips.home : type === 'law' ? D.chips.law : type === 'health' ? D.chips.health : type === 'edu' ? D.chips.edu : D.chips.travel;
+    const nText = type === 'fin' ? D.notes.fin : type === 'cv' ? D.notes.cv : type === 'car' ? D.notes.car : type === 'home' ? D.notes.home : type === 'law' ? D.notes.law : type === 'health' ? D.notes.health : type === 'edu' ? D.notes.edu : D.notes.travel;
+
+    if (cBox && type && cList) {
+      const sig = code + '_' + type;
+      if (cBox.dataset.fullSig !== sig) {
+        cBox.dataset.fullSig = sig;
+        cBox.innerHTML = `<div style="width:100%;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.4);color:#fde68a;padding:7px 10px;border-radius:10px;font-size:11.5px;margin-bottom:6px;">${nText}</div>` +
+          cList.map((c, idx) => `<div class="chip ${idx===0?'active':''}" onclick="voxaPickChip(this, '${c}')">${c}</div>`).join('');
+      }
+    }
+  }
+
+  document.addEventListener('click', () => setTimeout(applyClean12, 30));
+  setTimeout(applyClean12, 150);
+})();
+</script>
 
 </body>
 </html>
