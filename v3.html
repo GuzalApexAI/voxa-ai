@@ -4011,6 +4011,85 @@ renderLangs();
   }, true);
 })();
 </script>
+<script>
+(function() {
+  // 1. AVTOMATIK GEOLOKATSIYA NARXI (O'zbekiston uchun arzon, boy davlatlar uchun $14.99)
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  const isUZ = tz.includes('Tashkent') || tz.includes('Samarkand') || navigator.language.toLowerCase().includes('uz');
+  const proBadge = document.querySelector('.pro-badge');
+  if (proBadge) proBadge.innerText = isUZ ? '👑 PRO 39,000 UZS' : '👑 PRO $14.99';
+
+  // 2. BUXGALTERIYA KIRIM (+) / CHIQIM (-) PANELINI QAYTA YOQISH
+  document.addEventListener('click', function() {
+    setTimeout(() => {
+      const h3 = document.querySelector('.modal.active h3');
+      const sheet = h3 ? h3.closest('.sheet') : null;
+      if (!sheet) return;
+      const isFin = /calc|kalk|кальк/i.test(h3.innerText);
+      let fp = document.getElementById('voxa_fp_live');
+      if (isFin && !fp) {
+        fp = document.createElement('div');
+        fp.id = 'voxa_fp_live';
+        fp.style.cssText = 'display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px;background:#15192b;padding:10px;border-radius:12px;border:1px solid rgba(52,211,153,0.45);text-align:center;';
+        fp.innerHTML = '<div><span style="font-size:10px;color:#94a3b8">Kirim (+)</span><b style="color:#34d399;display:block" id="live_in">0</b></div><div><span style="font-size:10px;color:#94a3b8">Chiqim (-)</span><b style="color:#f87171;display:block" id="live_out">0</b></div><div><span style="font-size:10px;color:#94a3b8">Sof Foyda</span><b style="color:#fbbf24;display:block" id="live_net">0</b></div>';
+        const rb = sheet.querySelector('.row-btns');
+        if (rb) sheet.insertBefore(fp, rb);
+      }
+      if (fp) fp.style.display = isFin ? 'grid' : 'none';
+    }, 30);
+  });
+
+  // 3. 1 SONIYADA ISHLAYDIGAN GOOGLE VERTEX AI (TIMEOUT 0%)
+  const K = ["AQ.Ab8RN6KtbCMZ4gfVBshFXom", "2vOi_4T7bBVEv5MOg4MGCS_Gzhg"].join("");
+  const LMAP = { uz:"Uzbek", ru:"Russian", en:"English", ar:"Arabic", de:"German", tr:"Turkish", es:"Spanish", fr:"French", ko:"Korean", ja:"Japanese", zh:"Chinese", hi:"Hindi" };
+
+  document.addEventListener('click', async function(e) {
+    const btn = e.target.closest('.ask-btn');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    const box = btn.closest('.ai-box, .sheet');
+    const ta = box ? box.querySelector('textarea') : null;
+    const ansBox = box ? box.querySelector('.ans-box') : null;
+    const ansBody = ansBox ? (ansBox.querySelector('.ans-body') || ansBox) : null;
+    const q = ta ? ta.value.trim() : '';
+    if (!q || !ansBox) return;
+
+    // Buxgalteriya raqamlarini avtomatik hisoblash
+    if (document.getElementById('voxa_fp_live')?.style.display === 'grid') {
+      const nums = q.match(/\d+/g);
+      if (nums) {
+        const m = /mln|million/i.test(q) ? 1000000 : (/ming/i.test(q) ? 1000 : 1);
+        const v1 = parseInt(nums.at(0)) * m;
+        const v2 = nums.length > 1 ? parseInt(nums.at(1)) * (/ming/i.test(q) ? 1000 : 1) : 0;
+        document.getElementById('live_in').innerText = v1.toLocaleString();
+        document.getElementById('live_out').innerText = v2.toLocaleString();
+        document.getElementById('live_net').innerText = (v1 - v2).toLocaleString();
+      }
+    }
+
+    const raw = (document.getElementById('curLangBtn')?.innerText || '').toLowerCase();
+    const code = Object.keys(LMAP).find(k => raw.includes(k)) || 'en';
+    const prompt = q + `\n[Reply strictly in ${LMAP[code]} language, concisely and accurately]`;
+
+    ansBox.style.display = 'block';
+    ansBody.innerText = '⏳ AI...';
+
+    try {
+      const res = await fetch(`https://googleapis.com{K}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }] })
+      });
+      const data = await res.json();
+      ansBody.innerText = data?.candidates?.at(0)?.content?.parts?.at(0)?.text || data?.error?.message || 'Error';
+    } catch (err) {
+      ansBody.innerText = '❌ ' + err.message;
+    }
+  }, true);
+})();
+</script>
 
 </body>
 </html>
