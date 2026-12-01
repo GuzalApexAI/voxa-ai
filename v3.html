@@ -3897,6 +3897,27 @@ renderLangs();
   setTimeout(finalClean, 50);
 })();
 </script>
+<script>
+(function() {
+  const LMAP = { uz:"Uzbek", ru:"Russian", en:"English", ar:"Arabic", de:"German", tr:"Turkish", es:"Spanish", fr:"French", ko:"Korean", ja:"Japanese", zh:"Chinese", hi:"Hindi" };
+  const origFetch = window.fetch;
+  window.fetch = async function(url, opts) {
+    const u = String(url);
+    if (u.includes('pollinations.ai')) {
+      const raw = (document.getElementById('curLangBtn')?.innerText || '').toLowerCase();
+      const code = Object.keys(LMAP).find(k => raw.includes(k)) || 'en';
+      const newUrl = u + encodeURIComponent(` (Answer strictly in ${LMAP[code]} language)`);
+      for (let i = 0; i < 3; i++) {
+        try {
+          const res = await origFetch(newUrl, opts);
+          if (res.ok) return res;
+        } catch (e) { if (i === 2) throw e; }
+      }
+    }
+    return origFetch(url, opts);
+  };
+})();
+</script>
 
 </body>
 </html>
