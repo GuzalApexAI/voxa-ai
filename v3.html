@@ -3918,6 +3918,31 @@ renderLangs();
   };
 })();
 </script>
+<script>
+(function() {
+  const LMAP = { uz:"Uzbek", ru:"Russian", en:"English", ar:"Arabic", de:"German", tr:"Turkish", es:"Spanish", fr:"French", ko:"Korean", ja:"Japanese", zh:"Chinese", hi:"Hindi" };
+  const origFetch = window.fetch;
+  window.fetch = async function(url, opts) {
+    const u = String(url);
+    if (u.includes('pollinations.ai')) {
+      const raw = (document.getElementById('curLangBtn')?.innerText || '').toLowerCase();
+      const code = Object.keys(LMAP).find(k => raw.includes(k)) || 'en';
+      const promptText = decodeURIComponent(u.split('pollinations.ai/').pop() || '');
+      const cleanOpts = Object.assign({}, opts);
+      delete cleanOpts.signal; // Timeout uzib qo'yishini o'chirish
+      return origFetch('https://pollinations.ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'openai',
+          messages: [{ role: 'user', content: promptText + `\n[Answer strictly in ${LMAP[code]} language]` }]
+        })
+      });
+    }
+    return origFetch(url, opts);
+  };
+})();
+</script>
 
 </body>
 </html>
