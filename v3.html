@@ -4251,6 +4251,43 @@ renderLangs();
   }, true);
 })();
 </script>
+<script>
+(function() {
+  // 1. LISTEN TUGMASI BOSILGANDA 100% OVOZ CHIQISHI UCHUN (Android fallback)
+  document.addEventListener('click', function(e) {
+    const lBtn = e.target.closest('button');
+    if (!lBtn || !/listen|eshit|слуш/i.test(lBtn.innerText)) return;
+    e.stopImmediatePropagation();
+    const box = lBtn.closest('.ans-box');
+    const body = box ? (box.querySelector('.ans-body') || box) : null;
+    if (!body) return;
+    const cleanText = body.innerText.replace(/Listen|Stop|Save|VOXA PRO ENGINE|CHIEF ENGINEER \/ PROFESSOR/gi, '').trim();
+    if (!cleanText) return;
+
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(cleanText);
+    const voices = speechSynthesis.getVoices();
+    const hasUz = voices.some(v => v.lang.includes('uz'));
+    const hasRu = voices.some(v => v.lang.includes('ru'));
+    const isCyrillic = /[а-яА-ЯёЁ]/.test(cleanText);
+    u.lang = hasUz ? 'uz-UZ' : (isCyrillic && hasRu ? 'ru-RU' : 'en-US');
+    speechSynthesis.speak(u);
+  }, true);
+
+  // 2. O'ZBEKCHA SAVOLLARNI WIKIPEDIA ORQALI ANIQ TOPISH ("qayerda joylashgan", "kim u" ni tozalash)
+  const origFetch = window.fetch;
+  window.fetch = function(url, opts) {
+    let u = String(url);
+    if (u.includes('wikipedia.org/api/rest_v1/page/summary/')) {
+      const parts = u.split('/summary/');
+      let q = decodeURIComponent(parts.at(1) || '');
+      q = q.replace(/qayerda joylashgan|haqida ma'lumot|kim u|nima u|qachon|nechta|30224030 co/gi, '').trim();
+      u = parts.at(0) + '/summary/' + encodeURIComponent(q);
+    }
+    return origFetch(u, opts);
+  };
+})();
+</script>
 
 </body>
 </html>
