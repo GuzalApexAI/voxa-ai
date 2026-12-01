@@ -3771,6 +3771,51 @@ renderLangs();
   setTimeout(fixAllNow, 150);
 })();
 </script>
+<script>
+(function() {
+  // 1. Oldingi barcha xato miltillashlarni to'xtatish
+  for (let i = 1; i < 9999; i++) clearInterval(i);
+
+  // 2. Mikrofonni chap tomondagi tanlangan tilga (masalan Uzbek -> uz-UZ) qat'iy ulash
+  const RealSR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (RealSR) {
+    const SmartSR = function() {
+      const r = new RealSR();
+      const trBar = document.getElementById('trBar');
+      const isTrOpen = trBar && trBar.style.display !== 'none';
+      const src = isTrOpen
+        ? (document.getElementById('trFrom')?.value || 'uz')
+        : (document.getElementById('curLangBtn')?.innerText || 'en');
+      const s = src.toLowerCase();
+      r.lang = s.includes('uz') ? 'uz-UZ' : s.includes('ru') ? 'ru-RU' : s.includes('ar') ? 'ar-SA' : s.includes('tr') ? 'tr-TR' : s.includes('de') ? 'de-DE' : s.includes('fr') ? 'fr-FR' : s.includes('es') ? 'es-ES' : s.includes('ko') ? 'ko-KR' : s.includes('ja') ? 'ja-JP' : s.includes('zh') ? 'zh-CN' : s.includes('hi') ? 'hi-IN' : 'en-US';
+      return r;
+    };
+    window.SpeechRecognition = SmartSR;
+    window.webkitSpeechRecognition = SmartSR;
+  }
+
+  // 3. Birikib qolgan kartochka sarlavhalarini va tarjimon matnini tozalash
+  function polishUI() {
+    const fC = document.getElementById('card_finance');
+    if (fC) {
+      const t = fC.querySelector('.card-title');
+      if (t && t.innerText.includes(',')) t.innerText = t.innerText.split(',').at(0);
+    }
+    const rC = document.getElementById('card_resume');
+    if (rC) {
+      const t = rC.querySelector('.card-title');
+      if (t && t.innerText.includes(',')) t.innerText = t.innerText.split(',').at(0);
+    }
+    const mH3 = document.querySelector('#catModal h3, .modal.active h3');
+    if (mH3 && mH3.innerText.includes(',')) {
+      mH3.innerText = mH3.innerText.split(',').at(0);
+    }
+  }
+
+  document.addEventListener('click', () => setTimeout(polishUI, 20));
+  setTimeout(polishUI, 100);
+})();
+</script>
 
 </body>
 </html>
