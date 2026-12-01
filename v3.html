@@ -2465,6 +2465,163 @@ renderLangs();
   }, 300);
 })();
 </script>
+<script>
+(function() {
+  const TR = {
+    ru: {
+      fin: ["Голосовой Калькулятор", "Диктуйте доходы и расходы — ИИ считает прибыль."],
+      cv: ["Создатель Резюме (CV)", "Готовое резюме на русском, английском и узбекском за 1 мин."],
+      car: ["Автомеханик Эксперт ИИ", "Коды OBD2, звук мотора и рыночные цены запчастей."],
+      home: ["Домашний Мастер & Коды", "Ошибки стиральных машин, кондиционеров и сантехника."],
+      edu: ["Репетитор 1-11 Класс & PhD", "Математика, наука и пошаговое объяснение."],
+      health: ["Здоровье & Умный Шеф", "Рецепты из холодильника, калории и расшифровка анализов."],
+      law: ["Юрист, Резюме и Бизнес", "Проверка договоров, заявления и бизнес-планы."],
+      travel: ["Голосовой Переводчик 12 Яз.", "Живой перевод и тренажер IELTS Speaking."],
+      fIn: "Доход (+)", fOut: "Расход (-)", fNet: "Накопления",
+      notes: {
+        finance: "🎙️ Голосовой Калькулятор: Скажите (напр: 'Выручка 50000, бензин 2500') — ИИ посчитает сам!",
+        resume: "📄 Профессиональное CV: Назовите имя, опыт и профессию — готовое резюме за 1 минуту!",
+        car: "🚗 Проверка Цен: Узнайте рыночную стоимость детали и работы мастера.",
+        home: "🛠️ Бытовая Техника: Коды ошибок стиральных машин, кондиционеров и цены.",
+        lawyer: "⚖️ Юрист & Бизнес: Проверка рисков в договорах и составление заявлений.",
+        health: "🩺 Здоровье & Кухня: Расшифровка анализов и рецепты из холодильника.",
+        edu: "🎓 Учеба & PhD: Решение задач по фото и база формул.",
+        travel: "🌍 Живой Переводчик (⇄) и IELTS 9.0: Перевод с транскрипцией и произношением."
+      },
+      chips: {
+        finance: ["🎙️ Голосовой Учет", "🏦 План Накоплений (20%)", "📊 Статистика за Месяц", "🧾 Чеки и Налоги %"],
+        resume: ["📝 Быстрое Резюме (CV)", "🌍 Резюме на Английском", "💼 Сопроводительное Письмо", "🎯 Вопросы Собеседования"],
+        car: ["🔌 Код Ошибки OBD2", "🔊 Звук Двигателя", "💵 Рыночная Цена Детали", "⛽ Расход Топлива"],
+        home: ["🧺 Стиралка / Кондиционер", "⚡ Электрика и Сантехника", "💰 Статистика Цен", "📸 Определить Деталь"],
+        lawyer: ["🔍 Проверка Договора", "📄 Заявление / Иск", "💼 Бизнес-план и ROI", "📑 Официальное Письмо"],
+        health: ["🧪 Расшифровка Анализов", "🧊 Рецепт из Холодильника", "🔥 Калькулятор Калорий", "🥗 План Питания"],
+        edu: ["📸 Решение по Фото", "📚 Эссе и Диссертация", "📐 База Формул", "📝 Тест для Проверки"],
+        travel: ["🌐 Перевод + Произношение", "🗣️ IELTS Speaking", "✍️ IELTS Writing", "📖 IELTS Reading", "🎧 IELTS Listening"]
+      }
+    },
+    en: {
+      fin: ["Voice Calculator & Savings", "Speak income & expenses — AI calculates tax & savings."],
+      cv: ["Pro Resume (CV) Builder", "Create a job-winning CV in English, Russian, or Uzbek."],
+      car: ["Master Car Mechanic AI", "OBD2 codes, engine sounds, lights & repair guide."],
+      home: ["Home & Error Code Fixer", "Washer, AC, fridge errors, plumbing & electrical fix."],
+      edu: ["1-11 Grade & PhD Tutor", "Math, science, history & step-by-step professor."],
+      health: ["Health, Chef & Recipes", "Fridge-to-recipe ideas, calories & wellness info."],
+      law: ["Pro Lawyer, CV & Business", "Contracts, CVs, letters & startup business plans."],
+      travel: ["12-Lang Voice Interpreter", "Real-time translation & IELTS speaking coach."],
+      fIn: "Income (+)", fOut: "Expense (-)", fNet: "Savings / Net",
+      notes: {
+        finance: "🎙️ Voice Calculator: Say e.g. 'Sales 1200, fuel 45' — auto calculates income, expense & savings!",
+        resume: "📄 Pro Resume (CV): Say your name, role & experience — international CV ready!",
+        car: "🚗 Fair Market Prices: Check real part prices and average mechanic labor rates.",
+        home: "🛠️ Home Appliances: Washer & AC error codes plus fair repair price stats.",
+        lawyer: "⚖️ Law & Business: Scan contracts for risky clauses and draft legal letters.",
+        health: "🩺 Health & Smart Chef: Lab test analysis and recipes from your fridge.",
+        edu: "🎓 1-11 Grade & PhD: Photo math solver and formula database.",
+        travel: "🌍 Live Translator (⇄) & IELTS 9.0: Instant translation with pronunciation guide."
+      },
+      chips: {
+        finance: ["🎙️ Voice Income/Expense", "🏦 Savings Plan (20%)", "📊 Monthly Stats", "🧾 Receipt & Tax %"],
+        resume: ["📝 Instant Resume (CV)", "🌍 EU / US Format CV", "💼 Cover Letter", "🎯 Interview Prep"],
+        car: ["🔌 OBD2 Code Check", "🔊 Engine Sound AI", "💵 Fair Part Price Stats", "⛽ Fuel Cost Tracker"],
+        home: ["🧺 Washer / AC Codes", "⚡ Plumbing & Electric", "💰 Repair Price Stats", "📸 Identify Part"],
+        lawyer: ["🔍 Contract Risk Scan", "📄 Legal Letter Draft", "💼 Business Plan & ROI", "📑 Official Notice"],
+        health: ["🧪 Lab Test Explainer", "🧊 Fridge-to-Recipe", "🔥 Calorie Calculator", "🥗 Diet Planner"],
+        edu: ["📸 Photo Math Solver", "📚 Essay & Thesis", "📐 Formula Database", "📝 Practice Exam"],
+        travel: ["🌐 Live Translate + Pronunciation", "🗣️ IELTS Speaking", "✍️ IELTS Writing", "📖 IELTS Reading", "🎧 IELTS Listening"]
+      }
+    }
+  };
+
+  window.voxaPickChip = function(el, txt) {
+    el.parentElement.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+    el.classList.add('active');
+    const ta = el.closest('.sheet').querySelector('textarea');
+    if (ta) {
+      const f = document.getElementById('trFrom')?.value;
+      const t = document.getElementById('trTo')?.value;
+      ta.value = (f && t && document.getElementById('trBar')?.style.display !== 'none')
+        ? `[${f} ⇄ ${t} + Pronunciation]: ` : (txt + ': ');
+    }
+  };
+
+  window.swapTrLangs = function() {
+    const a = document.getElementById('trFrom'), b = document.getElementById('trTo');
+    if (a && b) { const tmp = a.value; a.value = b.value; b.value = tmp; }
+  };
+
+  setInterval(() => {
+    const raw = (document.getElementById('curLangBtn')?.innerText || '').toLowerCase();
+    const lang = raw.includes('uz') ? 'uz' : raw.includes('ru') ? 'ru' : 'en';
+    const D = TR[lang];
+
+    // 1. Kartochkalar matnini to'g'ri joylash (endi birlashib ketmaydi!)
+    if (D) {
+      const finC = document.getElementById('card_finance');
+      if (finC) { finC.querySelector('.card-title').innerText = D.fin; finC.querySelector('.card-desc').innerText = D.fin; }
+      const cvC = document.getElementById('card_resume');
+      if (cvC) { cvC.querySelector('.card-title').innerText = D.cv; cvC.querySelector('.card-desc').innerText = D.cv; }
+
+      document.querySelectorAll('.grid .card').forEach(card => {
+        if (card.id === 'card_finance' || card.id === 'card_resume') return;
+        const t = card.querySelector('.card-title');
+        const d = card.querySelector('.card-desc');
+        if (!t || !d) return;
+        const txt = t.innerText.toLowerCase();
+        if (txt.includes('car') || txt.includes('авто')) { t.innerText = D.car; d.innerText = D.car; }
+        else if (txt.includes('home') || txt.includes('домаш')) { t.innerText = D.home; d.innerText = D.home; }
+        else if (txt.includes('grade') || txt.includes('репет')) { t.innerText = D.edu; d.innerText = D.edu; }
+        else if (txt.includes('health') || txt.includes('здоров')) { t.innerText = D.health; d.innerText = D.health; }
+        else if (txt.includes('lawyer') || txt.includes('юрист')) { t.innerText = D.law; d.innerText = D.law; }
+        else if (txt.includes('interp') || txt.includes('перевод')) { t.innerText = D.travel; d.innerText = D.travel; }
+      });
+    }
+
+    // 2. Ichki oynadagi sariq eslatma, tugmalar va Strelkali Tarjimon panelini chiqarish
+    const modal = document.querySelector('.modal.active');
+    if (!modal || modal.id === 'langModal' || modal.id === 'proModal') return;
+    const sheet = modal.querySelector('.sheet');
+    const cBox = sheet?.querySelector('.voxa-chips-box');
+    const curType = cBox?.dataset.cur;
+
+    // Strelkali Tarjimon (From ⇄ To + Pronunciation) paneli
+    let trBar = document.getElementById('trBar');
+    if (!trBar && cBox) {
+      trBar = document.createElement('div');
+      trBar.id = 'trBar';
+      trBar.style.cssText = 'display:none;gap:6px;align-items:center;margin-bottom:10px;background:#15192b;padding:8px;border-radius:12px;border:1px solid rgba(139,92,246,0.4);';
+      const opts = '<option>🇺🇿 Uzbek</option><option selected>🇺🇸 English</option><option>🇷🇺 Russian</option><option>🇸🇦 Arabic</option><option>🇩🇪 German</option><option>🇹🇷 Turkish</option><option>🇰🇷 Korean</option><option>🇯🇵 Japanese</option><option>🇨🇳 Chinese</option><option>🇪🇸 Spanish</option><option>🇫🇷 French</option><option>🇮🇳 Hindi</option>';
+      trBar.innerHTML = `<select id="trFrom" style="flex:1;background:#0b0e1a;color:#fff;border:1px solid #334155;padding:7px;border-radius:8px;font-size:12px;">${opts.replace('selected','')}</select>
+        <button type="button" onclick="swapTrLangs()" style="background:#8b5cf6;border:none;color:#fff;padding:7px 11px;border-radius:8px;font-weight:900;cursor:pointer;">⇄</button>
+        <select id="trTo" style="flex:1;background:#0b0e1a;color:#fff;border:1px solid #334155;padding:7px;border-radius:8px;font-size:12px;">${opts}</select>`;
+      sheet.insertBefore(trBar, cBox);
+    }
+    if (trBar) trBar.style.display = (curType === 'travel') ? 'flex' : 'none';
+
+    if (cBox && curType) {
+      const sig = lang + '_' + curType;
+      if (D && D.chips[curType] && cBox.dataset.trSig !== sig) {
+        cBox.dataset.trSig = sig;
+        cBox.innerHTML = `<div class="voxa-stat-note">${D.notes[curType]}</div>` +
+          D.chips[curType].map((c, idx) => `<div class="chip ${idx===0?'active':''}" onclick="voxaPickChip(this, '${c}')">${c}</div>`).join('');
+      } else if (!D && cBox.dataset.trSig !== sig) {
+        cBox.dataset.trSig = sig;
+        cBox.querySelectorAll('.chip').forEach(ch => {
+          ch.onclick = function() { voxaPickChip(this, this.innerText); };
+        });
+      }
+    }
+
+    if (D) {
+      const fSpans = sheet?.querySelectorAll('.voxa-fin-panel span');
+      if (fSpans && fSpans.length >= 3) {
+        fSpans.innerText = D.fIn;
+        fSpans.innerText = D.fOut;
+        fSpans.innerText = D.fNet;
+      }
+    }
+  }, 300);
+})();
+</script>
 
 </body>
 </html>
