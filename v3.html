@@ -3969,6 +3969,47 @@ renderLangs();
     return origFetch(url, opts);
   };
 })();
+
+<script>
+(function() {
+  const K = ["AQ.Ab8RN6KtbCMZ4gfVBshFXom", "2vOi_4T7bBVEv5MOg4MGCS_Gzhg"].join("");
+  const LMAP = { uz:"Uzbek", ru:"Russian", en:"English", ar:"Arabic", de:"German", tr:"Turkish", es:"Spanish", fr:"French", ko:"Korean", ja:"Japanese", zh:"Chinese", hi:"Hindi" };
+
+  // Tugma bosilishi bilanoq eski sekin serverni to'xtatib, 1 soniyada Google AI dan javob olish!
+  document.addEventListener('click', async function(e) {
+    const btn = e.target.closest('.ask-btn');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    const box = btn.closest('.ai-box, .sheet');
+    const ta = box ? box.querySelector('textarea') : null;
+    const ansBox = box ? box.querySelector('.ans-box') : null;
+    const ansBody = ansBox ? (ansBox.querySelector('.ans-body') || ansBox) : null;
+    const q = ta ? ta.value.trim() : '';
+    if (!q || !ansBox) return;
+
+    const raw = (document.getElementById('curLangBtn')?.innerText || '').toLowerCase();
+    const code = Object.keys(LMAP).find(k => raw.includes(k)) || 'en';
+    const prompt = q + `\n[Reply strictly in ${LMAP[code]} language, concisely and accurately]`;
+
+    ansBox.style.display = 'block';
+    ansBody.innerText = '⏳ AI...';
+
+    try {
+      const res = await fetch(`https://googleapis.com{K}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }] })
+      });
+      const data = await res.json();
+      const text = data?.candidates?.at(0)?.content?.parts?.at(0)?.text || data?.error?.message || 'Javob topilmadi';
+      ansBody.innerText = text;
+    } catch (err) {
+      ansBody.innerText = '❌ Tarmoq xatosi: ' + err.message;
+    }
+  }, true);
+})();
 </script>
 
 </body>
