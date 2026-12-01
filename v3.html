@@ -3816,6 +3816,57 @@ renderLangs();
   setTimeout(polishUI, 100);
 })();
 </script>
+<script>
+(function() {
+  // 1. Eski sakraydigan va tugmalarni kattalashtiradigan barcha skriptlarni bloklash
+  for (let i = 1; i < 9999; i++) clearInterval(i);
+  window.VOXA_DICT_12 = null;
+
+  // 2. Tarjimon (Uzbek -> Turkish / Russian / English...) 100% tanlangan tilda javob berishi uchun
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('.ask-btn');
+    const trBar = document.getElementById('trBar');
+    if (btn && trBar && trBar.style.display !== 'none') {
+      const sheet = btn.closest('.sheet');
+      const ta = sheet ? sheet.querySelector('textarea') : null;
+      const fromLang = document.getElementById('trFrom')?.value || 'Uzbek';
+      const toLang = document.getElementById('trTo')?.value || 'Turkish';
+      if (ta && ta.value.trim() && !ta.value.startsWith('Translate from ')) {
+        ta.value = `Translate from ${fromLang} to ${toLang} (give exact translation in ${toLang} and pronunciation): "${ta.value.trim()}"`;
+      }
+    }
+  }, true);
+
+  // 3. Mikrofon chap tomondagi tilni aniq eshitishi uchun
+  const OrigSR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (OrigSR) {
+    const FixedSR = function() {
+      const r = new OrigSR();
+      const trBar = document.getElementById('trBar');
+      const isTr = trBar && trBar.style.display !== 'none';
+      const src = isTr ? (document.getElementById('trFrom')?.value || 'uz') : (document.getElementById('curLangBtn')?.innerText || 'en');
+      const s = src.toLowerCase();
+      r.lang = s.includes('uz') ? 'uz-UZ' : s.includes('ru') ? 'ru-RU' : s.includes('tr') ? 'tr-TR' : s.includes('ar') ? 'ar-SA' : s.includes('de') ? 'de-DE' : s.includes('fr') ? 'fr-FR' : s.includes('es') ? 'es-ES' : s.includes('ko') ? 'ko-KR' : s.includes('ja') ? 'ja-JP' : s.includes('zh') ? 'zh-CN' : s.includes('hi') ? 'hi-IN' : 'en-US';
+      return r;
+    };
+    window.SpeechRecognition = FixedSR;
+    window.webkitSpeechRecognition = FixedSR;
+  }
+
+  // 4. Kartochkalardagi birikib qolgan vergulli yozuvlarni tozalash
+  function cleanCards() {
+    document.querySelectorAll('.grid .card').forEach(card => {
+      const t = card.querySelector('.card-title');
+      if (t && t.innerText.includes(',')) {
+        t.innerText = t.innerText.split(',').at(0).trim();
+      }
+    });
+  }
+
+  document.addEventListener('click', () => setTimeout(cleanCards, 15));
+  setTimeout(cleanCards, 50);
+})();
+</script>
 
 </body>
 </html>
