@@ -3943,6 +3943,33 @@ renderLangs();
   };
 })();
 </script>
+<script>
+(function() {
+  const VERTEX_KEY = "AQ.Ab8RN6KtbCMZ4gfVBshFXom2vOi_4T7bBVEv5MOg4MGCS_Gzhg";
+  const LMAP = { uz:"Uzbek", ru:"Russian", en:"English", ar:"Arabic", de:"German", tr:"Turkish", es:"Spanish", fr:"French", ko:"Korean", ja:"Japanese", zh:"Chinese", hi:"Hindi" };
+  const origFetch = window.fetch;
+
+  window.fetch = async function(url, opts) {
+    const u = String(url);
+    if (u.includes('pollinations.ai')) {
+      const raw = (document.getElementById('curLangBtn')?.innerText || '').toLowerCase();
+      const code = Object.keys(LMAP).find(k => raw.includes(k)) || 'en';
+      const q = decodeURIComponent(u.split('pollinations.ai/').pop() || '');
+      const fullPrompt = q + `\n[Answer strictly in ${LMAP[code]} language, concisely and accurately]`;
+
+      const vRes = await origFetch(`https://googleapis.com{VERTEX_KEY}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: fullPrompt }] }] })
+      });
+      const vData = await vRes.json();
+      const ans = vData?.candidates?.at(0)?.content?.parts?.at(0)?.text || JSON.stringify(vData);
+      return new Response(ans, { status: 200 });
+    }
+    return origFetch(url, opts);
+  };
+})();
+</script>
 
 </body>
 </html>
